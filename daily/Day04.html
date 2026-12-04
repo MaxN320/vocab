@@ -8871,9 +8871,35 @@ let recallWrong=new Set();
 let meaningIdx=0, meaningRevealed=false;
 
 function normalizeAnswer(s){ return s.trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase(); }
-function recallAnswer(en,fallback){
+function recallSurface(en,fallback){
   const m=en.match(/<b>([\s\S]*?)<\/b>/i);
   return m?stripTags(m[1]).trim():fallback;
+}
+/* 词头始终可答；句中变形须由本卡语法解析明确关联，不能靠去后缀猜测。 */
+function recallAnswers(d){
+  const ex=d.wordExample||{};
+  const surface=recallSurface(ex.en||'',d.word);
+  const answers=new Set([normalizeAnswer(d.word)]);
+  const surfaceNorm=normalizeAnswer(surface);
+  if(surfaceNorm===answers.values().next().value) return answers;
+  const clauses=(ex.grammar&&Array.isArray(ex.grammar.clauses))?ex.grammar.clauses:[];
+  for(const clause of clauses){
+    const roles=clause&&Array.isArray(clause.roles)?clause.roles:[];
+    for(const role of roles){
+      if(!role||typeof role.text!=='string'||typeof role.form!=='string') continue;
+      const component=role.text.match(/^\s*(谓语|系动词)\s*[:：]\s*([\s\S]+)$/);
+      if(!component) continue;
+      const words=component[2].match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[];
+      if(!words.some(w=>normalizeAnswer(w)===surfaceNorm)) continue;
+      const form=role.form.trim();
+      const lemma=form.match(/^([^|]+)\|\s*原形\s*[:：]\s*([A-Za-z]+(?:['’-][A-Za-z]+)*)\b/);
+      const linked=lemma
+        ?normalizeAnswer(lemma[2])===normalizeAnswer(d.word)
+        :/^(?:原形|第三人称单数|过去式|过去分词|现在分词)$/.test(form);
+      if(linked) answers.add(surfaceNorm);
+    }
+  }
+  return answers;
 }
 function recallCloze(en){ return en.replace(/<b>([\s\S]*?)<\/b>/i,'<span class="cloze-blank">_____</span>'); }
 function wrongCards(){ return DATA.filter((d,i)=>recallWrong.has(i)); }
@@ -8907,7 +8933,8 @@ function renderRecall(){
   }
   if(recallIdx>=DATA.length){ renderRecallComplete(); return; }
   const d=DATA[recallIdx], ex=d.wordExample;
-  const answer=recallAnswer(ex.en,d.word);
+  const surface=recallSurface(ex.en,d.word);
+  const answers=recallAnswers(d);
   const finished=recallStatus!=='answering';
   progress.textContent='第 '+(recallIdx+1)+' / '+DATA.length+' 词 · 错词 '+recallWrong.size;
   const english=(finished||recallHelp)
@@ -8920,7 +8947,7 @@ function renderRecall(){
   if(!finished){
     controls=''
       +'<form id="recallForm">'
-      +'<label class="answer-label" for="recallInput">输入句中缺少的英文单词</label>'
+      +'<label class="answer-label" for="recallInput">输入你回忆起的英文单词（词头或句中词形均可）</label>'
       +'<div class="answer-row">'
       +'<input id="recallInput" class="answer-input'+(recallFeedback&&recallFeedback.type==='bad'?' answer-error':'')+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">'
       +'<button class="practice-btn primary" type="submit">检查</button>'
@@ -8930,9 +8957,9 @@ function renderRecall(){
       +'<button id="revealRecallBtn" class="practice-btn quiet" type="button">不会，显示答案</button>'
       +'</div>';
   }else{
-    const different=normalizeAnswer(answer)!==normalizeAnswer(d.word);
+    const different=normalizeAnswer(surface)!==normalizeAnswer(d.word);
     controls=''
-      +'<div class="practice-note">词头：'+esc(d.word)+(different?' · 句中词形：'+esc(answer):'')+'</div>'
+      +'<div class="practice-note">词头：'+esc(d.word)+(different?' · 句中词形：'+esc(surface):'')+'</div>'
       +'<div class="practice-actions"><button id="nextRecallBtn" class="practice-btn primary" type="button">'+(recallIdx===DATA.length-1?'完成':'下一词')+'</button></div>';
   }
   body.innerHTML='<div class="recall-zh">'+esc(ex.zh)+'</div>'+english+controls+feedback;
@@ -8952,7 +8979,7 @@ function renderRecall(){
       document.getElementById('recallInput').focus();
       return;
     }
-    if(normalizeAnswer(recallDraft)===normalizeAnswer(answer)){
+    if(answers.has(normalizeAnswer(recallDraft))){
       const wasWrong=recallWrong.has(recallIdx);
       recallStatus='correct';
       recallFeedback={type:'good',text:wasWrong?'这次对了；本词仍保留在错词汇总中。':'回答正确。'};
@@ -8974,7 +9001,7 @@ function renderRecall(){
   if(revealBtn) revealBtn.addEventListener('click',()=>{
     recallWrong.add(recallIdx);
     recallStatus='revealed';
-    recallFeedback={type:'info',text:'正确答案：'+answer};
+    recallFeedback={type:'info',text:'目标单词：'+d.word+(normalizeAnswer(surface)!==normalizeAnswer(d.word)?' · 句中词形：'+surface:'')};
     renderRecall();
   });
   const nextBtn=document.getElementById('nextRecallBtn');
