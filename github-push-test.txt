@@ -1,0 +1,6 @@
+GitHub push test succeeded.
+Repository: MaxN320/vocab
+Time: 2026-12-04 18:42 CST (UTC+8)
+Method: Git over SSH via ssh.github.com:443
+
+这是一个用于验证 GitHub 推送的测试文件。
