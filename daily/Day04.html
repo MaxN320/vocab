@@ -196,6 +196,54 @@
   .ex-en .w.on,.ex-en .w.playing{background:var(--accent-soft)}
   .mini.playing{border-color:var(--accent);color:var(--accent)}
 
+  /* ---- 三页模式与主动回忆 ---- */
+  .page-tabs{width:100%;display:flex;gap:8px;margin-bottom:12px}
+  .page-tab{flex:1;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-mute);border-radius:11px;padding:11px 14px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+  .page-tab:hover{border-color:var(--accent);color:var(--ink)}
+  .page-tab.active{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+  .page-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .page-panel{width:100%}
+  .practice-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:4px 0 14px}
+  .practice-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);margin-bottom:5px}
+  .practice-title{font-size:22px;line-height:1.2}
+  .practice-progress{font-family:var(--mono);font-size:12.5px;color:var(--ink-mute);white-space:nowrap}
+  .practice-card{min-height:360px;display:flex;flex-direction:column;justify-content:center}
+  .recall-zh{font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1.65;color:var(--ink);margin-bottom:22px}
+  .recall-help{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+  .recall-en{font-size:18px;line-height:1.7;color:var(--ink)}
+  .recall-en b{color:var(--accent)}
+  .cloze-blank{display:inline-block;min-width:110px;text-align:center;color:var(--accent);border-bottom:2px solid var(--accent);font-weight:700;letter-spacing:.08em}
+  .answer-label{display:block;font-size:12px;color:var(--ink-mute);margin:0 0 7px}
+  .answer-row{display:flex;gap:9px;align-items:stretch}
+  .answer-input{flex:1;min-width:0;appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 14px;font-family:var(--sans);font-size:20px;line-height:1.3;outline:none}
+  .answer-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .answer-input.answer-error{border-color:var(--rose)}
+  .answer-input:disabled{opacity:.7}
+  .practice-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+  .practice-btn{appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);border-radius:10px;padding:10px 16px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+  .practice-btn:hover:not(:disabled){border-color:var(--accent);color:var(--ink)}
+  .practice-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .practice-btn:disabled{opacity:.35;cursor:not-allowed}
+  .practice-btn.primary{background:var(--accent);border-color:var(--accent);color:#0d1018}
+  .practice-btn.quiet{background:transparent;color:var(--ink-mute)}
+  .practice-feedback{margin-top:15px;padding:11px 13px;border-radius:9px;font-size:14px;line-height:1.55}
+  .practice-feedback.good{color:var(--green);background:rgba(94,197,154,.09);border:1px solid rgba(94,197,154,.25)}
+  .practice-feedback.bad{color:var(--rose);background:rgba(224,138,160,.08);border:1px solid rgba(224,138,160,.25)}
+  .practice-feedback.info{color:var(--ink-soft);background:var(--card-2);border:1px solid var(--line)}
+  .practice-note{font-size:12.5px;color:var(--ink-mute);margin-top:10px;line-height:1.5}
+  .meaning-card{align-items:center;text-align:center;min-height:330px}
+  .meaning-word{font-size:clamp(42px,8vw,66px);font-weight:750;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.1}
+  .meaning-defs{width:100%;max-width:620px;margin-top:28px;text-align:left;border-top:1px solid var(--line);padding-top:20px}
+  .meaning-empty{color:var(--ink-mute);font-size:13px;margin-top:20px}
+  .completion{text-align:center}
+  .completion-title{font-size:30px;font-weight:700;margin-bottom:10px}
+  .completion-sub{color:var(--ink-soft);font-size:15px;line-height:1.6}
+  .wrong-list{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px auto;max-width:820px}
+  .wrong-token{border:1px solid rgba(224,138,160,.35);background:rgba(224,138,160,.08);color:var(--rose);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:13px}
+  .wrong-empty{color:var(--green);margin:22px 0}
+  .completion .practice-actions{justify-content:center}
+  .empty-practice{text-align:center;color:var(--ink-mute);padding:70px 0}
+
   /* toast */
   .toast{
     position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);
@@ -208,16 +256,18 @@
     .word{font-size:30px}
     .card{padding:20px 18px 22px}
     body{padding:18px 12px 50px}
+    .page-tab{padding:10px 7px;font-size:13px}
+    .practice-top{align-items:flex-start}
+    .practice-title{font-size:20px}
+    .practice-progress{font-size:11px}
+    .answer-row{flex-direction:column}
+    .answer-row .practice-btn{width:100%}
+    .meaning-word{font-size:44px}
   }
 
-  /* ── 收集按钮 + 提示 + 光晕 + 粒子 ── */
-  .collect{margin-right:4px;position:relative}
-  .collect.on{border-color:var(--accent)!important;color:var(--accent)!important;background:var(--accent-soft)!important}
-  .collect svg{width:16px;height:16px}
+  /* ── 状态提示 + 光晕 + 粒子 ── */
   .mode-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(30,35,50,.92);border:1px solid var(--line);border-radius:10px;color:var(--ink-soft);font-size:13px;padding:8px 18px;z-index:100;pointer-events:none;opacity:0;transition:opacity .3s,top .3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .mode-toast.show{opacity:1;top:24px}
-  .vocab-count{font-family:var(--mono);font-size:14px;color:var(--ink-mute);margin-left:10px}
-  .vocab-count b{color:var(--accent)}
   .aura{position:fixed;border-radius:50%;filter:blur(80px);opacity:.12;pointer-events:none;z-index:0}
   .aura.a1{width:320px;height:320px;background:radial-gradient(circle,#5c7cfa,#1c254100)}
   .aura.a2{width:280px;height:280px;background:radial-gradient(circle,#e08aa0,#1c254100)}
@@ -232,32 +282,56 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="counter"><b id="cur">1</b> / <span id="total">5</span></div>
-  <select id="jump" class="jump" aria-label="跳转到某个单词"></select>
-  <div class="nav">
-    <button id="collectBtn" class="icon collect" aria-label="收集模式" title="收集模式:关闭&#10;点击开启后,点例句单词可收藏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button id="ttsBtn" class="icon" aria-label="朗读设置" title="朗读设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></button>
-    <button id="prev" aria-label="上一个">‹ 上一个</button>
-    <button id="next" aria-label="下一个">下一个 ›</button>
-  </div>
+<div class="page-tabs" role="tablist" aria-label="单词学习模式">
+  <button class="page-tab active" data-page="learn" role="tab" aria-selected="true" aria-controls="learnPage">学习卡片</button>
+  <button class="page-tab" data-page="recall" role="tab" aria-selected="false" aria-controls="recallPage">中文回忆</button>
+  <button class="page-tab" data-page="meaning" role="tab" aria-selected="false" aria-controls="meaningPage">英文识义</button>
 </div>
 
 <div class="mode-toast" id="modeToast"></div>
-<div class="ttsbar" id="ttsbar" hidden>
-  <div class="tts-row">
-    <span class="tts-label">口音</span>
-    <button class="mini tscope on" data-s="gb">英音</button>
-    <button class="mini tscope" data-s="us">美音</button>
-  </div>
-  <div class="tts-row">
-    <span class="tts-label">单词</span>
-    <button class="mini on" id="ttsLoop">循环：开</button>
-  </div>
-  <div class="tts-hint">有道词典真人发音。音标旁边的英/美小喇叭固定口音；点击例句里的单词也可发音。</div>
-</div>
 
-<div class="card" id="card"></div>
+<section id="learnPage" class="page-panel">
+  <div class="topbar">
+    <div class="counter"><b id="cur">1</b> / <span id="total">5</span></div>
+    <select id="jump" class="jump" aria-label="跳转到某个单词"></select>
+    <div class="nav">
+      <button id="ttsBtn" class="icon" aria-label="朗读设置" title="朗读设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></button>
+      <button id="prev" aria-label="上一个">‹ 上一个</button>
+      <button id="next" aria-label="下一个">下一个 ›</button>
+    </div>
+  </div>
+
+  <div class="ttsbar" id="ttsbar" hidden>
+    <div class="tts-row">
+      <span class="tts-label">口音</span>
+      <button class="mini tscope on" data-s="gb">英音</button>
+      <button class="mini tscope" data-s="us">美音</button>
+    </div>
+    <div class="tts-row">
+      <span class="tts-label">单词</span>
+      <button class="mini on" id="ttsLoop">循环：开</button>
+    </div>
+    <div class="tts-hint">有道词典真人发音。音标旁边的英/美小喇叭固定口音；点击例句里的单词也可发音。</div>
+  </div>
+
+  <div class="card" id="card"></div>
+</section>
+
+<section id="recallPage" class="page-panel practice-page" hidden>
+  <div class="practice-top">
+    <div><div class="practice-kicker">中文 → 英文</div><h2 class="practice-title">中文回忆</h2></div>
+    <div class="practice-progress" id="recallProgress"></div>
+  </div>
+  <div class="card practice-card" id="recallBody"></div>
+</section>
+
+<section id="meaningPage" class="page-panel practice-page" hidden>
+  <div class="practice-top">
+    <div><div class="practice-kicker">英文 → 中文</div><h2 class="practice-title">英文识义</h2></div>
+    <div class="practice-progress" id="meaningProgress"></div>
+  </div>
+  <div class="card practice-card meaning-card" id="meaningBody"></div>
+</section>
 
 <div class="toast" id="toast">已复制</div>
 
@@ -8642,29 +8716,20 @@ const DATA = [
       }
     ],
     "contrast": null
-  },
-  {
-    "word": "__three__",
-    "words": []
   }
 ];
 
 /* ============ 数据区结束 ============ */
 
-/* ---------- 生词本定位与存储键（2026-08-14 修复） ---------- */
-// 原先靠数组末位下标认生词本，等于假设"最后一条必是生词本"。
-// Day02/Day03 没有 __three__ 占位，第 50 个单词就被当成生词本页吞掉了。
-// 改为按身份认：TIDX 是生词本下标，没有则为 -1；WCOUNT 是真实单词数。
-const TIDX = DATA.findIndex(d => d && d.word === '__three__');
-const WCOUNT = TIDX >= 0 ? TIDX : DATA.length;
-// 键名按文件名派生，否则各天共用 day01 的进度和生词本。
+/* ---------- 学习进度存储键 ---------- */
+const WCOUNT = DATA.length;
+// 键名按文件名派生，否则各天会共用学习进度。
 const DAY_KEY = (location.pathname.match(/Day\d+/i) || ['dayX'])[0].toLowerCase();
-const VOCAB_KEY = 'hermes-vocab-' + DAY_KEY;
 
 
 /* ---------- 发音：有道词典真人发音（单词） ---------- */
 const TTS={scope:'gb',loop:true};
-let curBtn=null, repTimer=null, repeating=false, audioEl=null;let collectMode=false;
+let curBtn=null, repTimer=null, repeating=false, audioEl=null;
 
 function stopAll(){
   repeating=false; clearTimeout(repTimer);
@@ -8673,593 +8738,22 @@ function stopAll(){
   document.querySelectorAll('.ex-en .w.on').forEach(x=>x.classList.remove('on'));
 }
 
-function getVocab(){ return TIDX>=0 ? DATA[TIDX] : null; }
-function isInVocab(word){ const w=word.toLowerCase(); return getVocab().words.some(e=>e.toLowerCase()===w); }
-function addToVocab(word){ if(isInVocab(word)) return false; getVocab().words.push(word); saveVocab(); return true; }
-function saveVocab(){ const v=getVocab(); if(!v) return; try{ localStorage.setItem(VOCAB_KEY,JSON.stringify(v.words)); }catch(e){} }
-function loadVocab(){ const v=getVocab(); if(!v) return; try{ const d=localStorage.getItem(VOCAB_KEY); if(d){ v.words=JSON.parse(d); } }catch(e){} }
+
 
 // ═══ 学习进度：记住上次看到第几个单词，下次打开从这里继续 ═══
 const PROGRESS_KEY='hermes-progress-'+DAY_KEY;
 function saveProgress(i){
-  if(i>=WCOUNT) return;   // 生词本不是单词，不作为学习进度记录
+  if(i>=WCOUNT) return;
   try{ localStorage.setItem(PROGRESS_KEY,String(i)); }catch(e){}
 }
 function loadProgress(){
   try{
     const v=parseInt(localStorage.getItem(PROGRESS_KEY),10);
-    // 越界保护：词表增删后旧进度可能失效，回退到第一个；上界排除生词本
+    // 越界保护：词表增删后旧进度可能失效，回退到第一个
     return (Number.isInteger(v)&&v>=0&&v<WCOUNT)?v:0;
   }catch(e){ return 0; }
 }
-function collectWord(word, el){ playWord(word, el); if(!collectMode) return; if(TIDX<0){ showModeToast('本文件无生词本'); return; } if(!addToVocab(word)){ showModeToast('已存在：'+word); return; } showModeToast('已收藏：'+word); if(idx===TIDX) renderThree(); }
 function showModeToast(msg){ const t=document.getElementById('modeToast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1200); }
-function renderThree(){
-  const vocab=getVocab();
-  if(window.__threeId){ cancelAnimationFrame(window.__threeId); window.__threeId=0; }
-  // 释放上一次的 WebGL 上下文。浏览器对同时存在的上下文有配额(约8-16个)，
-  // 每次打开生词本都新建而不释放的话，来回切换十几次后会渲染失败。
-  if(window.__threeRenderer){
-    try{ window.__threeRenderer.dispose(); window.__threeRenderer.forceContextLoss(); }catch(e){}
-    window.__threeRenderer=null;
-  }
-
-  let h='<div class="head" style="margin-bottom:8px"><div class="head-left"><div class="word">🌌 太空生词本</div><span class="vocab-count"><b>'+vocab.words.length+'</b> 个</span></div></div>';
-  h+='<div id="threeCanvas" style="touch-action:manipulation;width:100%;height:calc(100vh - 210px);min-height:460px;border-radius:18px;overflow:hidden;background:#05060c;cursor:grab;position:relative"></div>';
-  if(!vocab.words.length){
-    h+='<div style="margin-top:16px;color:var(--ink-mute);font-size:15px;text-align:center">还没有收藏单词。打开右上角 ⊕ 收集模式，点击例句中的单词即可收藏。</div>';
-  }else{
-    // 版本戳：用来判断手机上打开的到底是不是最新文件（浏览器缓存旧版时一眼可辨）
-    h+='<div style="margin-top:10px;font-size:13px;color:var(--ink-mute);text-align:center">🖱 拖拽旋转 · 滚轮缩放 · 轻点高亮 · 双击删除'
-      +'<span style="opacity:.45;font-size:11px;margin-left:8px">v2026.08.10</span></div>';
-  }
-  document.getElementById('card').innerHTML=h;
-  stopAll();
-
-  if(!vocab.words.length||typeof THREE==='undefined') return;
-  const container=document.getElementById('threeCanvas');
-  if(!container) return;
-  const W=container.clientWidth,H=container.clientHeight;
-
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x05060c,.008);
-  const camera=new THREE.PerspectiveCamera(45,W/H,.1,250);
-
-  // ═══ 自适应取景 ═══
-  // 45° 是「垂直」视角，水平可视范围 = 垂直 × 宽高比。手机竖屏宽高比 <1，
-  // 固定距离 16 只能看到 ±4.1，而词球簇横向到 ±7.95 —— 一半被裁掉。
-  // 所以距离必须由宽高比推出：横竖两个方向都装得下才行。
-  // 竖屏(宽高比<1)把词球簇「压窄拉高」贴合屏幕比例，
-  // 否则相机要退到 40+ 才装得下，上下会空掉一大片、词球也变得很小。
-  const PORTRAIT = W/H < 1;
-  const SPREAD_X = PORTRAIT ? .62 : 1;
-  const SPREAD_Y = PORTRAIT ? 1.55 : 1;
-  // 球径随词长变大（见下方词球部分），布局间距必须同步放大，否则球会挤成一团。
-  // 词表越长 SPACING 越大；普通长度的词 SPACING=1，布局与之前完全一致。
-  const avgLen = vocab.words.reduce((a,w)=>a+w.length,0)/Math.max(1,vocab.words.length);
-  const SPACING = Math.min(1.8,Math.max(1,avgLen/7));
-  // 余量 1.75 = 最大球径 .8*1.8 再乘光环的 1.15
-  const CLUSTER_X = 7.0*SPREAD_X*SPACING + 1.75;
-  const CLUSTER_Y = 3.2*SPREAD_Y*SPACING + 1.75;
-  const TAN_HALF_FOV = Math.tan(45*Math.PI/360);
-  function fitDistance(w,h){
-    const need=Math.max(CLUSTER_Y/TAN_HALF_FOV, CLUSTER_X/(TAN_HALF_FOV*(w/h)))*1.08;
-    return Math.max(16,Math.min(50,need));   // 下限 16 = 原桌面距离，宽屏观感完全不变
-  }
-  let baseDist=fitDistance(W,H);
-  camera.position.set(0,0,baseDist);
-  // alpha:false —— 画布不透明。原本 alpha:true + setClearColor(...,0) 让画布全透明，
-  // 而加色混合产生的 RGB 会远高于其 alpha，是非法的「预乘 alpha」值，
-  // 浏览器合成时会把星点压掉：帧缓冲里画得好好的，屏幕上却什么都没有。
-  // 容器自带 background:#05060c，本来就不需要透明画布。
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-  renderer.setSize(W,H);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.setClearColor(0x05060c,1);
-  window.__threeRenderer=renderer;      // 供下次进入时释放
-  container.appendChild(renderer.domElement);
-
-  // ═══ Bloom 后期处理 ═══
-  let composer=null,bloomPass=null;
-  if(THREE.EffectComposer){
-    composer=new THREE.EffectComposer(renderer);
-    composer.addPass(new THREE.RenderPass(scene,camera));
-    bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(W,H),1.2,.4,.85);
-    composer.addPass(bloomPass);
-  }
-
-  // ═══ 视口自适应：高度改为 vh 后必须跟随窗口/旋转变化 ═══
-  if(window.__threeResize) window.removeEventListener('resize',window.__threeResize);
-  window.__threeResize=function(){
-    const el=document.getElementById('threeCanvas');
-    if(!el){ window.removeEventListener('resize',window.__threeResize); window.__threeResize=null; return; }
-    const w=el.clientWidth,h=el.clientHeight;
-    if(!w||!h) return;
-    const nd=fitDistance(w,h);                       // 横竖屏切换后重新取景
-    camera.position.z=camera.position.z/baseDist*nd; // 按比例保留用户当前缩放
-    baseDist=nd;
-    camera.aspect=w/h; camera.updateProjectionMatrix();
-    renderer.setSize(w,h);
-    if(composer) composer.setSize(w,h);
-    if(bloomPass) bloomPass.setSize(w,h);
-  };
-  window.addEventListener('resize',window.__threeResize);
-
-  // ═══ 固定种子随机 ═══
-  // 星空原本用 Math.random()，导致每次打开生词本都是一片全新的天空。
-  // 换成定种子的 mulberry32：星星位置、浮动参数每次生成完全一致，
-  // 生词本看起来就是"同一片星空"而不是每次刷新。流星仍用真随机（本就该随机）。
-  let __seed=20260810;
-  function srand(){
-    __seed=__seed+0x6D2B79F5|0;
-    let t=Math.imul(__seed^__seed>>>15,1|__seed);
-    t=t+Math.imul(t^t>>>7,61|t)^t;
-    return ((t^t>>>14)>>>0)/4294967296;
-  }
-
-  // ═══ 星空：三层球形壳分布，铺满整个视野 ═══
-  // sizeAttenuation:false —— size 直接以「像素」为单位。
-  // 原本用世界单位 + 距离衰减，实际像素大小同时取决于相机距离、画布高度、
-  // 设备像素比，三个变量全都因设备而异；最小一层在手机上不足 1 像素，
-  // 移动 GPU 会直接丢弃亚像素点，表现就是「一颗星星都没有」。
-  // 改成像素单位后，任何设备、任何相机距离下星点大小都是确定的。
-  function makeStars(count,size,opacity,speed,hue){
-    const geo=new THREE.BufferGeometry();
-    const pos=new Float32Array(count*3);
-    for(let i=0;i<count;i++){
-      const r=30+srand()*60;                       // 球壳半径 30-90，四面八方都有星
-      const theta=srand()*Math.PI*2;
-      const phi=Math.acos(2*srand()-1);
-      pos[i*3]=r*Math.sin(phi)*Math.cos(theta);
-      pos[i*3+1]=r*Math.sin(phi)*Math.sin(theta);
-      pos[i*3+2]=r*Math.cos(phi);
-    }
-    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    const col=new THREE.Color('hsl('+hue+',65%,78%)');
-    const mat=new THREE.PointsMaterial({color:col,size,sizeAttenuation:false,transparent:true,opacity,blending:THREE.AdditiveBlending,fog:false,depthWrite:false});
-    const pts=new THREE.Points(geo,mat);
-    scene.add(pts);
-    return {pts,speed,baseOpacity:opacity};
-  }
-  const starLayers=[
-    makeStars(3400,1.1,.5,.0001,210),    // size 现在是像素
-    makeStars(1600,1.7,.8,.0003,220),
-    makeStars(700,2.6,1,.0005,230),
-  ];
-
-  // ═══ 流星 ═══
-  // 每颗是一条 14 段的线，顶点色从头部亮到尾部黑；配合加色混合，
-  // 黑色端等于透明，于是自然形成一条越拖越淡的尾巴。
-  const METEOR_N=7, TRAIL=14, METEOR_Z=-42;   // 同屏最多 7 颗
-  const meteors=[];
-  for(let i=0;i<METEOR_N;i++){
-    const g=new THREE.BufferGeometry();
-    const pos=new Float32Array(TRAIL*3), col=new Float32Array(TRAIL*3);
-    for(let j=0;j<TRAIL;j++){
-      const k=Math.pow(1-j/(TRAIL-1),1.6);   // 头 1 → 尾 0，非线性衰减更像真流星
-      col[j*3]=k; col[j*3+1]=k*.93; col[j*3+2]=k*.85;
-    }
-    g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    g.setAttribute('color',new THREE.BufferAttribute(col,3));
-    const m=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
-    const line=new THREE.Line(g,m);
-    line.frustumCulled=false;              // 端点常在视锥外，关掉剔除免得整条消失
-    scene.add(line);
-    meteors.push({pos:g.attributes.position,mat:m,t:0,
-      delay:1+Math.random()*6,active:false,
-      from:new THREE.Vector3(),dir:new THREE.Vector3(),speed:1,len:1,life:1});
-  }
-  function spawnMeteor(mt){
-    // 按流星所在深度处的实际可视范围投放，保证在任何屏幕比例下都划过画面内
-    const dist=baseDist-METEOR_Z;
-    const halfH=dist*TAN_HALF_FOV, halfW=halfH*(W/H);
-    mt.from.set((Math.random()*1.6-.8)*halfW, halfH*(.45+Math.random()*.5), METEOR_Z+(Math.random()*16-8));
-    mt.dir.set(-.5-Math.random()*.9, -1, (Math.random()-.5)*.35).normalize();
-    mt.speed=halfH*(.75+Math.random()*.5);   // 约 1.2 秒横穿,随画面大小自动缩放
-    mt.len=halfH*(.14+Math.random()*.1);
-    mt.life=1.1+Math.random()*.7;
-    mt.t=0; mt.active=true;
-  }
-  function updateMeteors(dt){
-    for(const mt of meteors){
-      if(!mt.active){ mt.delay-=dt; if(mt.delay<=0) spawnMeteor(mt); continue; }
-      mt.t+=dt;
-      const a=mt.pos.array, s=mt.speed*mt.t;
-      for(let j=0;j<TRAIL;j++){
-        const back=s-(j/(TRAIL-1))*mt.len;
-        a[j*3]  =mt.from.x+mt.dir.x*back;
-        a[j*3+1]=mt.from.y+mt.dir.y*back;
-        a[j*3+2]=mt.from.z+mt.dir.z*back;
-      }
-      mt.pos.needsUpdate=true;
-      const fadeIn=.12;
-      mt.mat.opacity = mt.t<fadeIn ? mt.t/fadeIn : Math.max(0,(mt.life-mt.t)/(mt.life-fadeIn));
-      if(mt.t>=mt.life){ mt.active=false; mt.mat.opacity=0; mt.delay=2.5+Math.random()*7; }
-    }
-  }
-
-  // ═══ 球内流星 ═══
-  // 和场景流星同样的"顶点色渐变 + 加色混合"手法，但尺度按球半径换算，
-  // 并挂在球体下面(mesh 的子对象)，所以会跟着球一起自转、浮动、缩放。
-  const innerMeteors=[];
-  function makeInnerMeteors(parent,rad,n){
-    for(let k=0;k<n;k++){
-      const T=8, g=new THREE.BufferGeometry();
-      const pos=new Float32Array(T*3), col=new Float32Array(T*3);
-      for(let j=0;j<T;j++){
-        const q=Math.pow(1-j/(T-1),1.5);
-        col[j*3]=q; col[j*3+1]=q*.96; col[j*3+2]=q*.9;
-      }
-      g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      g.setAttribute('color',new THREE.BufferAttribute(col,3));
-      const mt=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0,
-        blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
-      const line=new THREE.Line(g,mt);
-      line.frustumCulled=false;
-      line.renderOrder=1;                    // 与球内星尘同层：先画，再让半透明球面盖上
-      parent.add(line);
-      innerMeteors.push({pos:g.attributes.position,mat:mt,T:T,rad:rad,
-        t:0,delay:srand()*5,active:false,
-        from:new THREE.Vector3(),dir:new THREE.Vector3(),speed:1,len:1,life:1});
-    }
-  }
-  function spawnInner(mt){
-    const R=mt.rad*.82;
-    // 从球内壳面出发，大致朝对侧穿过去，再加一点偏移免得每条都正穿球心
-    const a=srand()*Math.PI*2, b=Math.acos(2*srand()-1);
-    mt.from.set(R*Math.sin(b)*Math.cos(a),R*Math.sin(b)*Math.sin(a),R*Math.cos(b));
-    mt.dir.copy(mt.from).multiplyScalar(-1).normalize();
-    mt.dir.x+=(srand()-.5)*.8; mt.dir.y+=(srand()-.5)*.8; mt.dir.z+=(srand()-.5)*.8;
-    mt.dir.normalize();
-    mt.speed=R*(1.0+srand()*.9);
-    mt.len=R*(.28+srand()*.26);
-    mt.life=1.3+srand()*1.1;
-    mt.t=0; mt.active=true;
-  }
-  function stepInner(dt){
-    for(const mt of innerMeteors){
-      if(!mt.active){ mt.delay-=dt; if(mt.delay<=0) spawnInner(mt); continue; }
-      mt.t+=dt;
-      const a=mt.pos.array, s0=mt.speed*mt.t;
-      for(let j=0;j<mt.T;j++){
-        const back=s0-(j/(mt.T-1))*mt.len;
-        a[j*3]  =mt.from.x+mt.dir.x*back;
-        a[j*3+1]=mt.from.y+mt.dir.y*back;
-        a[j*3+2]=mt.from.z+mt.dir.z*back;
-      }
-      mt.pos.needsUpdate=true;
-      const fi=.14;
-      mt.mat.opacity=(mt.t<fi ? mt.t/fi : Math.max(0,(mt.life-mt.t)/(mt.life-fi)))*.95;
-      if(mt.t>=mt.life){ mt.active=false; mt.mat.opacity=0; mt.delay=1.5+srand()*5; }
-    }
-  }
-
-  // ═══ 星云 ═══
-  const nebula=new THREE.Mesh(
-    new THREE.PlaneGeometry(80,50),
-    // depthWrite:false —— 这两片星云是 80x50 的大平面,横在 z=-15,
-    // 默认会写深度缓冲。视锥里的星星几乎都在 z≈-30/-60/-90(球壳的 -z 极点),
-    // 全在它后面,深度测试直接被丢弃 —— 它自己只有 0.05 不透明度看不见,
-    // 却把整片星空挡光了。这就是「一颗星星都没有」的真正原因。
-    new THREE.MeshBasicMaterial({color:0x1a1540,transparent:true,opacity:.05,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false})
-  );
-  nebula.position.z=-15;scene.add(nebula);
-  const nebula2=new THREE.Mesh(
-    new THREE.PlaneGeometry(60,40),
-    new THREE.MeshBasicMaterial({color:0x401a30,transparent:true,opacity:.03,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false})
-  );
-  nebula2.position.set(8,-5,-12);nebula2.rotation.y=.3;scene.add(nebula2);
-
-  // ═══ 词球 ═══
-  const group=new THREE.Group();scene.add(group);
-  const meshes=[];const labels=[];
-  const hues=[210,240,195,285,170,315]; // 蓝 紫 青 粉 绿 玫红
-  const sat=[80,75,70,75,70,80];
-
-  vocab.words.forEach((w,i)=>{
-    const hi=i%hues.length;
-    const col=new THREE.Color('hsl('+hues[hi]+','+sat[hi]+'%,55%)');
-
-    // Canvas — sharp text
-    const cv=document.createElement('canvas');
-    cv.width=512;cv.height=256;
-    const ctx=cv.getContext('2d');
-    // 球面画成「星球」而不是贴单词：文字绕过曲面会被截断成半截，看着像出错，
-    // 而完整单词已由 CSS 标签清晰显示，贴图上再放一遍是重复的。
-    const HU=hues[hi], SA=sat[hi];
-    // 1) 底色：上亮下暗的竖直渐变，像被斜上方光源照到
-    const g0=ctx.createLinearGradient(0,0,0,256);
-    g0.addColorStop(0,  'hsl('+HU+','+SA+'%,40%)');
-    g0.addColorStop(.5, 'hsl('+HU+','+SA+'%,20%)');
-    g0.addColorStop(1,  'hsl('+((HU+20)%360)+','+SA+'%,7%)');
-    ctx.fillStyle=g0;ctx.fillRect(0,0,512,256);
-    // 2) 云带：几条横向柔和亮带，转动时像气态行星的纹理
-    for(let b=0;b<5;b++){
-      const by=25+srand()*205, bh=6+srand()*26;
-      const gb=ctx.createLinearGradient(0,by-bh,0,by+bh);
-      gb.addColorStop(0,  'hsla('+HU+','+SA+'%,60%,0)');
-      gb.addColorStop(.5, 'hsla('+((HU+srand()*30-15+360)%360)+','+SA+'%,'+(45+srand()*25)+'%,.22)');
-      gb.addColorStop(1,  'hsla('+HU+','+SA+'%,60%,0)');
-      ctx.fillStyle=gb;ctx.fillRect(0,by-bh,512,bh*2);
-    }
-    // 3) 高光：左上一团柔光，给出体积感
-    const g1=ctx.createRadialGradient(150,58,4,150,58,125);
-    g1.addColorStop(0,'hsla('+HU+','+SA+'%,90%,.5)');
-    g1.addColorStop(1,'hsla('+HU+','+SA+'%,90%,0)');
-    ctx.fillStyle=g1;ctx.fillRect(0,0,512,256);
-    // 4) 细碎质感颗粒
-    for(let k=0;k<90;k++){
-      ctx.fillStyle='hsla('+HU+','+SA+'%,'+(70+srand()*25)+'%,'+(.05+srand()*.14).toFixed(3)+')';
-      ctx.fillRect(srand()*512,srand()*256,1+srand()*2,1+srand()*2);
-    }
-
-    const tex=new THREE.CanvasTexture(cv);
-    tex.colorSpace=THREE.SRGBColorSpace;
-
-    const mat=new THREE.MeshStandardMaterial({
-      map:tex,
-      roughness:.55,metalness:.15,   // 压低金属度,避免反光糊成一片
-      emissive:col,emissiveIntensity:.18,
-      emissiveMap:tex,
-      transparent:true,opacity:.58   // 半透明,才能看见球体内部的星尘
-    });
-    // 球径随单词长度增大：短词维持原来的 .8，长词最多放大到 1.8 倍，
-    // 这样单词始终装得进自己的球，而不必把字缩到看不清、或把标签挪出球外。
-    const rad=.8*Math.min(1.8,Math.max(1,w.length/7));
-    const mesh=new THREE.Mesh(new THREE.SphereGeometry(rad,48,48),mat);
-    const phi=(i/vocab.words.length)*Math.PI*2;
-    const r=(5.5+Math.sin(i*1.7)*1.5)*SPACING;
-    const y=Math.sin(i*.9)*3.2*SPACING;
-    mesh.position.set(Math.cos(phi)*r*SPREAD_X,y*SPREAD_Y,Math.sin(phi)*r*.55);
-    mesh.userData={word:w,ix:i,baseY:y,rad:rad};
-    group.add(mesh);meshes.push(mesh);
-
-    // 球内星尘：点云装在球体内部，转动时能看到里面的星星在视差移动。
-    // cbrt 让点在球体内均匀分布，否则会全堆在球心。
-    const isg=new THREE.BufferGeometry();
-    const IN=70, ip=new Float32Array(IN*3);
-    for(let k=0;k<IN;k++){
-      const rr=rad*.84*Math.cbrt(srand());
-      const th=srand()*Math.PI*2, ph=Math.acos(2*srand()-1);
-      ip[k*3]  =rr*Math.sin(ph)*Math.cos(th);
-      ip[k*3+1]=rr*Math.sin(ph)*Math.sin(th);
-      ip[k*3+2]=rr*Math.cos(ph);
-    }
-    isg.setAttribute('position',new THREE.BufferAttribute(ip,3));
-    const inner=new THREE.Points(isg,new THREE.PointsMaterial({
-      color:0xffffff,size:1.7,sizeAttenuation:false,transparent:true,opacity:.9,
-      blending:THREE.AdditiveBlending,depthWrite:false}));
-    inner.renderOrder=1;          // 先画星尘,再让半透明球面盖上去
-    mesh.add(inner);
-    mesh.renderOrder=2;
-    makeInnerMeteors(mesh,rad,1+Math.floor(srand()*3));   // 每颗球 1-3 颗球内流星
-
-    // （原来这里有个 TorusGeometry 光环 —— 就是球外那圈发白的细线，已移除。
-    //   球体轮廓现在由下面的菲涅尔边缘光提供，更贴合球面也更自然。）
-
-    // 大气层：略大一圈、只渲染背面的加色球壳 —— 沿球体边缘形成一圈辉光。
-    // （原来那颗「内发光球」半径只有 .44，整个包在不透明球体内部，永远看不见。）
-    // 菲涅尔边缘光：算视线方向与球面法线的夹角,越掠过边缘越亮。
-    // 这是「能量球」质感的来源 —— 纯贴图做不出随视角变化的轮廓光。
-    const fresnelMat=(c,power,intensity)=>new THREE.ShaderMaterial({
-      uniforms:{uColor:{value:c},uPower:{value:power},uInt:{value:intensity}},
-      vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vP=mv.xyz;gl_Position=projectionMatrix*mv;}',
-      fragmentShader:'uniform vec3 uColor;uniform float uPower;uniform float uInt;varying vec3 vN;varying vec3 vP;void main(){float f=pow(1.0-abs(dot(normalize(vN),normalize(-vP))),uPower);gl_FragColor=vec4(uColor*f*uInt,f);}',
-      transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.FrontSide
-    });
-    const rim=new THREE.Mesh(new THREE.SphereGeometry(rad*1.02,32,32),fresnelMat(col,2.6,1.9));
-    rim.renderOrder=3;
-    mesh.add(rim);
-    mesh.userData.rim=rim;        // 供选中高亮使用(不再靠 children[0] 取)
-    // 外层柔和光晕,让轮廓光向星空里渗出一点
-    mesh.add(new THREE.Mesh(new THREE.SphereGeometry(rad*1.16,24,24),
-      new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.07,
-        side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false})));
-
-    // CSS label
-    const lbl=document.createElement('div');
-    lbl.textContent=w;
-    lbl.style.cssText='position:absolute;color:#f0f2f8;font-size:14px;font-weight:600;pointer-events:none;'
-      +'white-space:nowrap;transform:translate(-50%,-50%);'
-      +'text-shadow:0 0 12px hsla('+hues[hi]+','+sat[hi]+'%,60%,.9);'
-      +'font-family:-apple-system,sans-serif;letter-spacing:-.01em';
-    container.appendChild(lbl);
-    // 记下 14px 下的自然宽度，之后每帧按词球的屏幕半径反推该用多大字号
-    labels.push({el:lbl,mesh:mesh,w14:lbl.offsetWidth||w.length*8.2});
-  });
-
-  // ═══ 星座连线 ═══
-  if(meshes.length>1){
-    const lineMat=new THREE.LineBasicMaterial({color:0x5566aa,transparent:true,opacity:.12,blending:THREE.AdditiveBlending});
-    const lineGeo=new THREE.BufferGeometry();
-    const linePos=[];
-    for(let i=0;i<meshes.length;i++){
-      for(let j=i+1;j<meshes.length;j++){
-        if(meshes[i].position.distanceTo(meshes[j].position)<6){
-          linePos.push(meshes[i].position.x,meshes[i].position.y,meshes[i].position.z);
-          linePos.push(meshes[j].position.x,meshes[j].position.y,meshes[j].position.z);
-        }
-      }
-    }
-    if(linePos.length){
-      lineGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(linePos),3));
-      group.add(new THREE.LineSegments(lineGeo,lineMat));
-    }
-  }
-
-  // ═══ 灯光 ═══
-  scene.add(new THREE.AmbientLight(0x223355,1.3));
-  const keyLight=new THREE.PointLight(0x8899ff,3,40);
-  keyLight.position.set(10,6,14);scene.add(keyLight);
-  const fillLight=new THREE.PointLight(0xff88aa,2.5,30);
-  fillLight.position.set(-8,-4,-8);scene.add(fillLight);
-  const rimLight=new THREE.PointLight(0x66ddaa,2,22);
-  rimLight.position.set(0,0,-12);scene.add(rimLight);
-
-  // ═══ 交互 ═══
-  const raycaster=new THREE.Raycaster();
-  const mouse=new THREE.Vector2();
-  let dragging=false,px=0,py=0,dist=0,hovered=null;
-  // 从上次的视角继续（删除单词会重建场景，不希望视角突然归位）
-  let autoRotY=(window.__threeRot?window.__threeRot.y:0),
-      autoRotX=(window.__threeRot?window.__threeRot.x:12);
-  group.rotation.x=autoRotX*Math.PI/180;
-
-  // 射线坐标必须相对画布自身换算：原来用 e.clientX/container.clientWidth，
-  // 漏掉了画布在页面中的偏移(实际在 x≈31,y≈195)，导致命中位置整体偏移。
-  function updateMouse(e){
-    const r=renderer.domElement.getBoundingClientRect();
-    mouse.x=((e.clientX-r.left)/r.width)*2-1;
-    mouse.y=-((e.clientY-r.top)/r.height)*2+1;
-  }
-  // 手机上轻点不产生 pointermove，若只在 move 里更新坐标，点击就会用上一次的旧坐标。
-  const onDown=e=>{dragging=false;px=e.clientX;py=e.clientY;dist=0;updateMouse(e);renderer.domElement.style.cursor='grab';e.preventDefault();};
-  const onMove=e=>{
-    const dx=e.clientX-px,dy=e.clientY-py;
-    dist+=Math.abs(dx)+Math.abs(dy);
-    if(dist>3)dragging=true;
-    if(dragging){
-      renderer.domElement.style.cursor='grabbing';
-      autoRotY+=dx*.12;autoRotX-=dy*.12;
-      autoRotX=Math.max(-35,Math.min(50,autoRotX));
-      group.rotation.y=autoRotY*.003;group.rotation.x=autoRotX*.003;
-    }
-    px=e.clientX;py=e.clientY;
-    updateMouse(e);
-    raycaster.setFromCamera(mouse,camera);
-    const hits=raycaster.intersectObjects(meshes,false);  // false=不递归子对象：辉光壳比球更大,会挡在前面且没有 userData.word
-    // 桌面端的悬停预览；已选中的球不被悬停逻辑改写
-    if(hovered&&(!hits.length||hits[0].object!==hovered)){
-      if(hovered!==selected) hovered.material.emissiveIntensity=.18;
-      hovered=null;
-    }
-    if(hits.length&&hits[0].object!==hovered){
-      hovered=hits[0].object;
-      if(hovered!==selected) hovered.material.emissiveIntensity=.75;
-    }
-  };
-  const onUp=()=>{renderer.domElement.style.cursor='grab';};
-
-  // ═══ 选中高亮 ═══
-  // 原本高亮只在 hover 时触发，而手机没有 hover —— 等于这个效果在手机上从不出现。
-  // 改成两段式：第一次点选中并高亮，再点同一颗才跳转。
-  let selected=null;
-  function setSelected(m){
-    if(selected===m) return;
-    if(selected){
-      selected.material.emissiveIntensity=.18;
-      selected.material.opacity=.58;
-      selected.scale.setScalar(1);
-      if(selected.userData.rim) selected.userData.rim.material.uniforms.uInt.value=1.9;
-    }
-    selected=m;
-    if(selected){
-      selected.material.emissiveIntensity=1.0;
-      selected.material.opacity=.78;
-      selected.scale.setScalar(1.16);
-      if(selected.userData.rim) selected.userData.rim.material.uniforms.uInt.value=4.5;
-    }
-  }
-
-  // 从生词本里删掉这个词并重建场景
-  function removeWord(m){
-    const w=m.userData.word;
-    const arr=getVocab().words;
-    const i=arr.findIndex(x=>String(x).toLowerCase()===String(w).toLowerCase());
-    if(i<0) return;
-    arr.splice(i,1);
-    saveVocab();
-    showModeToast('已删除：'+w);
-    window.__threeRot={y:autoRotY,x:autoRotX};   // 记住视角,重建后接着用
-    renderThree();
-  }
-
-  // 单击 = 选中高亮（球体继续自转/浮动）；双击同一颗 = 删除。
-  // 手机上 dblclick 常被"双击缩放"抢走，所以自己按时间间隔判定。
-  let lastTapT=0,lastTapObj=null;
-  const onClick=e=>{
-    if(dist>8)return;                       // 拖拽旋转不算点击
-    updateMouse(e);                         // 用本次点击的真实坐标,不依赖此前的 move
-    raycaster.setFromCamera(mouse,camera);
-    const hits=raycaster.intersectObjects(meshes,false);  // false=不递归子对象：辉光壳比球更大,会挡在前面且没有 userData.word
-    if(!hits.length){ setSelected(null); lastTapObj=null; return; }   // 点空白处取消选中
-    const m=hits[0].object, now=Date.now();
-    if(m===lastTapObj && now-lastTapT<420){  // 双击同一颗 → 删除
-      lastTapObj=null; lastTapT=0;
-      removeWord(m);
-      return;
-    }
-    lastTapT=now; lastTapObj=m;
-    setSelected(m);                          // 单击 → 只高亮
-  };
-
-  container.addEventListener('pointerdown',onDown);
-  container.addEventListener('pointermove',onMove);
-  container.addEventListener('pointerup',onUp);
-  container.addEventListener('click',onClick);
-  container.addEventListener('wheel',e=>{
-    camera.position.z+=e.deltaY*.008;
-    camera.position.z=Math.max(baseDist*.5,Math.min(baseDist*1.9,camera.position.z));
-    e.preventDefault();
-  },{passive:false});
-
-  // ═══ 动画 ═══
-  const bobSpeed=meshes.map((_,i)=>(.5+srand()*.7)*(.7+i*.08));
-  const floatAmp=meshes.map(()=>.25+srand()*.35);
-
-  function animate(){
-    if(!document.getElementById('threeCanvas'))return;
-    window.__threeId=requestAnimationFrame(animate);
-    const t=Date.now()*.001;
-
-    starLayers.forEach((s,si)=>{
-      s.pts.rotation.y+=s.speed;s.pts.rotation.x+=s.speed*.3;
-      s.pts.material.opacity=s.baseOpacity*(.85+.15*Math.sin(t*(.8+si*.35)+si*2));
-    });
-
-    // 用真实帧间隔驱动流星，掉帧时速度不会跟着变慢
-    const dt=Math.min(.05,t-(window.__lastT||t)); window.__lastT=t;
-    updateMeteors(dt);
-    stepInner(dt);
-
-    if(!dragging){
-      autoRotY+=.02;
-      group.rotation.y=autoRotY*.003;
-      group.rotation.x=autoRotX*.003;
-    }
-
-    meshes.forEach((m,i)=>{
-      m.position.y=m.userData.baseY+Math.sin(t*bobSpeed[i]+i)*floatAmp[i];
-      const ring=m.children[0];
-      if(ring){
-        ring.material.opacity=.25+Math.sin(t*2+i)*.12;
-        ring.rotation.z=t*.5;
-      }
-    });
-
-    labels.forEach(l=>{
-      const wp=l.mesh.getWorldPosition(new THREE.Vector3());
-      const edge=wp.clone().setY(wp.y+l.mesh.userData.rad);   // 球心 + 该球自己的半径
-      wp.project(camera); edge.project(camera);
-      if(wp.z>1){l.el.style.opacity='0';return;}
-      const x=(wp.x*.5+.5)*container.clientWidth;
-      const y=(-wp.y*.5+.5)*container.clientHeight;
-      // 字号跟着这颗球在屏幕上的实际半径走：近大远小、滚轮缩放都同步。
-      // 可用宽度取直径的 85%（2R*.85 = 1.70R），下限 10px 保证可读。
-      const R=Math.abs((edge.y-wp.y)*.5*container.clientHeight);
-      l.el.style.fontSize=Math.max(10,Math.min(14,14*(R*1.70)/l.w14)).toFixed(1)+'px';
-      l.el.style.left=x+'px';l.el.style.top=y+'px';l.el.style.opacity='1';
-    });
-
-    keyLight.position.x=10*Math.cos(t*.3);
-    keyLight.position.z=10*Math.sin(t*.3);
-    fillLight.position.x=-8*Math.cos(t*.25);
-    fillLight.position.z=-8*Math.sin(t*.25);
-
-    if(composer) composer.render(); else renderer.render(scene,camera);
-  }
-  animate();
-}
-
 function playWord(word, btn, acc){
   if(curBtn===btn){ stopAll(); return; }
   stopAll();
@@ -9316,16 +8810,6 @@ function wrapWords(el){
   if(lp) lp.addEventListener('click',()=>{ TTS.loop=!TTS.loop; lp.textContent='循环：'+(TTS.loop?'开':'关'); lp.classList.toggle('on',TTS.loop); if(!TTS.loop) repeating=false; });
 })();
 
-(function(){
-  const cb=document.getElementById('collectBtn');
-  if(!cb) return;
-  cb.addEventListener('click',()=>{
-    collectMode=!collectMode;
-    cb.classList.toggle('on',collectMode);
-    showModeToast(collectMode?'收集模式已开启，点击例句单词即可收藏':'收集模式已关闭');
-  });
-})();
-
 /* ---------- 复制 ---------- */
 function copy(text){
   if(navigator.clipboard&&window.isSecureContext){
@@ -9379,6 +8863,177 @@ const SVG_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function stripTags(s){return s.replace(/<\/?b>/g,'');}
+
+/* ---------- 三页切换：学习 / 中文回忆 / 英文识义 ---------- */
+let currentPage='learn';
+let recallIdx=0, recallDraft='', recallHelp=false, recallStatus='answering', recallFeedback=null;
+let recallWrong=new Set();
+let meaningIdx=0, meaningRevealed=false;
+
+function normalizeAnswer(s){ return s.trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase(); }
+function recallAnswer(en,fallback){
+  const m=en.match(/<b>([\s\S]*?)<\/b>/i);
+  return m?stripTags(m[1]).trim():fallback;
+}
+function recallCloze(en){ return en.replace(/<b>([\s\S]*?)<\/b>/i,'<span class="cloze-blank">_____</span>'); }
+function wrongCards(){ return DATA.filter((d,i)=>recallWrong.has(i)); }
+
+function switchPage(page){
+  if(!['learn','recall','meaning'].includes(page)) return;
+  currentPage=page;
+  stopAll();
+  document.querySelectorAll('.page-tab').forEach(b=>{
+    const on=b.dataset.page===page;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-selected',String(on));
+  });
+  ['learn','recall','meaning'].forEach(name=>{
+    document.getElementById(name+'Page').hidden=(name!==page);
+  });
+  if(page==='recall') renderRecall();
+  if(page==='meaning') renderMeaning();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.page-tab').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+
+/* ---------- 中文回忆：中文整句 → 可选英文语境 → 输入目标词 ---------- */
+function renderRecall(){
+  const body=document.getElementById('recallBody');
+  const progress=document.getElementById('recallProgress');
+  if(!DATA.length){
+    progress.textContent='0 / 0';
+    body.innerHTML='<div class="empty-practice">当前文件还没有单词数据</div>';
+    return;
+  }
+  if(recallIdx>=DATA.length){ renderRecallComplete(); return; }
+  const d=DATA[recallIdx], ex=d.wordExample;
+  const answer=recallAnswer(ex.en,d.word);
+  const finished=recallStatus!=='answering';
+  progress.textContent='第 '+(recallIdx+1)+' / '+DATA.length+' 词 · 错词 '+recallWrong.size;
+  const english=(finished||recallHelp)
+    ?'<div class="recall-help"><div class="recall-en">'+(finished?ex.en:recallCloze(ex.en))+'</div></div>'
+    :'';
+  const feedback=recallFeedback
+    ?'<div class="practice-feedback '+recallFeedback.type+'">'+esc(recallFeedback.text)+'</div>'
+    :'';
+  let controls='';
+  if(!finished){
+    controls=''
+      +'<form id="recallForm">'
+      +'<label class="answer-label" for="recallInput">输入句中缺少的英文单词</label>'
+      +'<div class="answer-row">'
+      +'<input id="recallInput" class="answer-input'+(recallFeedback&&recallFeedback.type==='bad'?' answer-error':'')+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">'
+      +'<button class="practice-btn primary" type="submit">检查</button>'
+      +'</div></form>'
+      +'<div class="practice-actions">'
+      +'<button id="recallHelpBtn" class="practice-btn" type="button">'+(recallHelp?'隐藏帮助':'帮助')+'</button>'
+      +'<button id="revealRecallBtn" class="practice-btn quiet" type="button">不会，显示答案</button>'
+      +'</div>';
+  }else{
+    const different=normalizeAnswer(answer)!==normalizeAnswer(d.word);
+    controls=''
+      +'<div class="practice-note">词头：'+esc(d.word)+(different?' · 句中词形：'+esc(answer):'')+'</div>'
+      +'<div class="practice-actions"><button id="nextRecallBtn" class="practice-btn primary" type="button">'+(recallIdx===DATA.length-1?'完成':'下一词')+'</button></div>';
+  }
+  body.innerHTML='<div class="recall-zh">'+esc(ex.zh)+'</div>'+english+controls+feedback;
+
+  const input=document.getElementById('recallInput');
+  if(input){
+    input.value=recallDraft;
+    input.addEventListener('input',()=>{ recallDraft=input.value; });
+  }
+  const form=document.getElementById('recallForm');
+  if(form) form.addEventListener('submit',e=>{
+    e.preventDefault();
+    recallDraft=input.value;
+    if(!normalizeAnswer(recallDraft)){
+      recallFeedback={type:'info',text:'请先输入你回忆起的单词。'};
+      renderRecall();
+      document.getElementById('recallInput').focus();
+      return;
+    }
+    if(normalizeAnswer(recallDraft)===normalizeAnswer(answer)){
+      const wasWrong=recallWrong.has(recallIdx);
+      recallStatus='correct';
+      recallFeedback={type:'good',text:wasWrong?'这次对了；本词仍保留在错词汇总中。':'回答正确。'};
+    }else{
+      recallWrong.add(recallIdx);
+      recallFeedback={type:'bad',text:'还不对，再试一次；也可以点击“不会，显示答案”。'};
+    }
+    renderRecall();
+    const nextInput=document.getElementById('recallInput');
+    if(nextInput){ nextInput.focus(); nextInput.select(); }
+  });
+  const helpBtn=document.getElementById('recallHelpBtn');
+  if(helpBtn) helpBtn.addEventListener('click',()=>{
+    recallHelp=!recallHelp;
+    renderRecall();
+    const el=document.getElementById('recallInput'); if(el) el.focus();
+  });
+  const revealBtn=document.getElementById('revealRecallBtn');
+  if(revealBtn) revealBtn.addEventListener('click',()=>{
+    recallWrong.add(recallIdx);
+    recallStatus='revealed';
+    recallFeedback={type:'info',text:'正确答案：'+answer};
+    renderRecall();
+  });
+  const nextBtn=document.getElementById('nextRecallBtn');
+  if(nextBtn) nextBtn.addEventListener('click',()=>{
+    recallIdx++;
+    recallDraft=''; recallHelp=false; recallStatus='answering'; recallFeedback=null;
+    renderRecall();
+  });
+}
+
+function renderRecallComplete(){
+  const body=document.getElementById('recallBody');
+  const wrong=wrongCards();
+  document.getElementById('recallProgress').textContent=DATA.length+' / '+DATA.length+' 词 · 错词 '+wrong.length;
+  const words=wrong.length
+    ?'<div class="wrong-list">'+wrong.map(d=>'<span class="wrong-token">'+esc(d.word)+'</span>').join('')+'</div>'
+    :'<div class="wrong-empty">本轮没有需要整理的错词。</div>';
+  body.innerHTML=''
+    +'<div class="completion"><div class="completion-title">本轮完成</div>'
+    +'<div class="completion-sub">答错或选择“不会”的词已汇总在这里。</div>'
+    +words
+    +'<div class="practice-actions">'
+    +'<button id="copyWrongBtn" class="practice-btn primary" type="button"'+(wrong.length?'':' disabled')+'>复制全部错词</button>'
+    +'<button id="restartRecallBtn" class="practice-btn" type="button">再练一遍</button>'
+    +'</div></div>';
+  const copyBtn=document.getElementById('copyWrongBtn');
+  if(copyBtn&&wrong.length) copyBtn.addEventListener('click',()=>copy(wrong.map(d=>d.word).join('\n')));
+  document.getElementById('restartRecallBtn').addEventListener('click',()=>{
+    recallIdx=0; recallDraft=''; recallHelp=false; recallStatus='answering'; recallFeedback=null; recallWrong=new Set();
+    renderRecall();
+  });
+}
+
+/* ---------- 英文识义：初始只有词头，展开后只看核心中文释义 ---------- */
+function renderMeaning(){
+  const body=document.getElementById('meaningBody');
+  const progress=document.getElementById('meaningProgress');
+  if(!DATA.length){
+    progress.textContent='0 / 0';
+    body.innerHTML='<div class="empty-practice">当前文件还没有单词数据</div>';
+    return;
+  }
+  const d=DATA[meaningIdx];
+  progress.textContent='第 '+(meaningIdx+1)+' / '+DATA.length+' 词';
+  const defs=meaningRevealed
+    ?'<div class="meaning-defs"><div class="defs">'+d.defs.map(x=>'<div class="def-row"><span class="pos">'+esc(x.pos)+'</span>'+(x.trans?'<span class="trans">'+esc(x.trans)+'</span>':'')+'<span class="def-zh">'+esc(x.zh)+'</span></div>').join('')+'</div></div>'
+    :'';
+  body.innerHTML=''
+    +'<div class="meaning-word">'+esc(d.word)+'</div>'
+    +defs
+    +'<div class="practice-actions">'
+    +'<button id="meaningPrevBtn" class="practice-btn" type="button"'+(meaningIdx===0?' disabled':'')+'>上一个</button>'
+    +'<button id="meaningRevealBtn" class="practice-btn primary" type="button">'+(meaningRevealed?'收起含义':'显示含义')+'</button>'
+    +'<button id="meaningNextBtn" class="practice-btn" type="button"'+(meaningIdx===DATA.length-1?' disabled':'')+'>下一个</button>'
+    +'</div>';
+  document.getElementById('meaningRevealBtn').addEventListener('click',()=>{ meaningRevealed=!meaningRevealed; renderMeaning(); });
+  document.getElementById('meaningPrevBtn').addEventListener('click',()=>{ if(meaningIdx>0){meaningIdx--;meaningRevealed=false;renderMeaning();} });
+  document.getElementById('meaningNextBtn').addEventListener('click',()=>{ if(meaningIdx<DATA.length-1){meaningIdx++;meaningRevealed=false;renderMeaning();} });
+}
 
 function spk(word, acc){
   const t = acc==='us' ? '美音发音' : (acc==='gb' ? '英音发音' : '点击发音');
@@ -9436,12 +9091,9 @@ function renderExample(ex,label){
 function render(i){
   if(!DATA.length) return;   // 原始模板 DATA 为空,直接打开时不报错
   saveProgress(i);   // 所有翻页入口(按钮/下拉/键盘)最终都走这里,只需在此存一次
-  // 计数器与导航按钮必须在生词本的提前返回之前更新,
-  // 否则进入生词本时它们会停在上一个单词的状态。
-  document.getElementById('cur').textContent=(i===TIDX)?'🌌':(i+1);
+  document.getElementById('cur').textContent=i+1;
   document.getElementById('prev').disabled=(i===0);
-  document.getElementById('next').disabled=(i===DATA.length-1);
-  if(i===TIDX){ renderThree(); return; }
+  document.getElementById('next').disabled=(i===WCOUNT-1);
   const d=DATA[i];
   let h='';
   // head
@@ -9492,7 +9144,7 @@ function render(i){
     el.querySelectorAll('.w').forEach(sp=>{
       const w=sp.dataset.word; if(!w) return;
       sp.title='点击朗读这个词';
-      sp.addEventListener('click',()=>collectWord(w,sp));
+      sp.addEventListener('click',()=>playWord(w,sp));
     });
   });
   // bind speakers
@@ -9508,30 +9160,29 @@ function render(i){
     copy(buildStruct(DATA[parseInt(card.querySelector('[data-struct]').getAttribute('data-struct'))]));
   });
 
-  // counter + nav 已移至函数开头统一处理（生词本分支也需要更新）
   const _j=document.getElementById('jump'); if(_j) _j.value=i;   // 同步跳转下拉框选中项
 }
 
 /* ---------- nav ---------- */
 let idx=0;
-// DATA 末项是生词本(__three__)本身，不是单词，不计入总数
+// 总数只包含普通单词卡
 document.getElementById('total').textContent=WCOUNT;
 document.getElementById('prev').addEventListener('click',()=>{ if(idx>0){idx--;render(idx);} });
-document.getElementById('next').addEventListener('click',()=>{ if(idx<DATA.length-1){idx++;render(idx);} });
+document.getElementById('next').addEventListener('click',()=>{ if(idx<WCOUNT-1){idx++;render(idx);} });
 // 跳转下拉框：填充全部单词，选择即跳转（复用同一 idx / render）
 const _jump=document.getElementById('jump');
 if(_jump){
-  _jump.innerHTML=DATA.map((d,i)=>'<option value="'+i+'">'+(d.word==='__three__'?'🌌 太空生词本':((i+1)+'. '+esc(d.word)))+'</option>').join('');
+  _jump.innerHTML=DATA.map((d,i)=>'<option value="'+i+'">'+((i+1)+'. '+esc(d.word))+'</option>').join('');
   _jump.addEventListener('change',()=>{ idx=parseInt(_jump.value,10); render(idx); });
 }
 document.addEventListener('keydown',e=>{
+  if(currentPage!=='learn') return;
   if(e.key==='ArrowLeft'&&idx>0){idx--;render(idx);}
-  if(e.key==='ArrowRight'&&idx<DATA.length-1){idx++;render(idx);}
+  if(e.key==='ArrowRight'&&idx<WCOUNT-1){idx++;render(idx);}
 });
 // 恢复上次的学习进度
-// 存储自检：某些浏览器/隐私模式/本地文件协议下 localStorage 不可用，
-// 此前 saveVocab 用 catch(e){} 静默吞掉了错误 —— 表现就是"存了但没存上"却毫无提示。
-// 这里主动测一次读写，失败就明确告诉用户，而不是让数据悄悄丢失。
+// 存储自检：某些浏览器/隐私模式/本地文件协议下 localStorage 不可用。
+// 主动测一次读写，失败就明确提示学习进度无法保存。
 function storageOK(){
   try{
     const k='__probe_'+Date.now();
@@ -9543,22 +9194,14 @@ function storageOK(){
 }
 const STORAGE_OK=storageOK();
 
-// 载入已收藏的生词。saveVocab() 一直在写 localStorage，但此前没有任何地方
-// 调用 loadVocab() 读回来，导致每次打开生词本都是空的 —— 词没丢，只是没载入。
-loadVocab();
 idx=loadProgress();
 if(_jump) _jump.value=String(idx);
 render(idx);
-if(!STORAGE_OK) setTimeout(()=>showModeToast('⚠ 此浏览器无法保存生词与进度'),900);
+if(!STORAGE_OK) setTimeout(()=>showModeToast('⚠ 此浏览器无法保存学习进度'),900);
 else if(idx>0) setTimeout(()=>showModeToast('已回到上次：第 '+(idx+1)+' 个'),400);
 </script>
 <div class="aura a1" style="top:15%;left:-5%"></div>
 <div class="aura a2" style="bottom:10%;right:-8%"></div>
 <div class="particles" id="particles"></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.157/build/three.min.js"></script>
-<!-- 已移除三个后期处理脚本：three.js r150+ 删掉了 examples/js/ 目录，
-     这三个 URL 一直是 404，EffectComposer 从未加载成功，bloom 也从未生效。
-     代码里的 if(THREE.EffectComposer) 判断为假，自动走普通渲染，无副作用。
-     若日后要启用泛光，需改用 examples/jsm/ 的 ES 模块写法。 -->
 </body>
 </html>
