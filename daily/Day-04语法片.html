@@ -1,0 +1,240 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 04 语法片｜初级语法 Unit 18–23</title><style>
+:root{color-scheme:dark;--paper:#0f1714;--card:#18231f;--ink:#edf4f0;--muted:#a5b4ac;--accent:#58c9a4;--accent-dark:#8bddc0;--accent-soft:#20382f;--line:#304139;--blue-soft:#171f24;--warning:#efbd75;--warning-soft:#34291b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d3228 0,transparent 28rem),var(--paper);color:var(--ink);font:16px/1.82 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:20}.reading-progress span{display:block;width:0;height:100%;background:#53b895}
+main{max-width:860px;margin:auto;padding:24px clamp(18px,4vw,32px) 72px}
+a{color:var(--accent)}
+main>a{display:inline-flex;align-items:center;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:650;text-decoration:none}
+main>a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,42px);border-radius:28px;background:linear-gradient(140deg,#143c32,#216651);box-shadow:0 18px 50px rgba(0,0,0,.28);color:#fff}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-105px;top:-120px;border:42px solid rgba(255,255,255,.055);border-radius:50%;pointer-events:none}
+h1{position:relative;z-index:1;margin:0;line-height:1.25;letter-spacing:-.02em}
+h1:before{content:"90 DAYS · ENGLISH GRAMMAR";display:block;margin-bottom:20px;color:#a9d7c5;font-size:11px;font-weight:750;letter-spacing:.16em}
+h1 .day{display:block;font-size:clamp(2.8rem,9vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.055em}
+h1 .kind{display:inline-block;margin-top:15px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#d7eee4;font-size:12px;font-weight:700;letter-spacing:.12em}
+h1 .sep{display:none}
+h1 .title{display:block;max-width:680px;margin-top:14px;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:700;line-height:1.45;letter-spacing:0}
+.hero>p{position:relative;z-index:1;margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);color:#dcebe5;font-size:14px;line-height:1.85}
+nav{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.09);color:#f2faf6;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.17)}
+.unit{margin:48px 0 0}
+.unit-heading{padding:0 4px}
+.unit-heading h2{position:relative;margin:0 0 18px;padding:0 0 0 17px;border:0;color:var(--ink);font-size:clamp(1.25rem,4vw,1.65rem);font-weight:760;line-height:1.45;letter-spacing:-.02em}
+.unit-heading h2:before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:5px;background:var(--accent)}
+.knowledge{margin:0 0 20px;padding:clamp(20px,4vw,32px);border:1px solid rgba(65,85,75,.72);border-radius:22px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+h3{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--accent-dark);font-size:clamp(1.05rem,3.5vw,1.22rem);font-weight:750;line-height:1.55}
+p{margin:14px 0}
+b{color:#79d8b5;font-weight:720}
+.note{margin:16px 0;padding:13px 16px;border-left:3px solid #628d7b;border-radius:0 12px 12px 0;background:#1b2822}
+.note.formula{border-left-color:#58b596;background:var(--accent-soft)}
+.note.why{border-left-color:#719fba;background:#19262e}
+.note.compare{border-left-color:#9a8ed0;background:#252234}
+.note.warning{border-left-color:#d89b4e;background:var(--warning-soft)}
+.note.warning:before{content:"别踩坑";display:block;margin-bottom:3px;color:var(--warning);font-size:11px;font-weight:800;letter-spacing:.12em}
+ul{margin:22px 0 0;padding:0;list-style:none}
+ul.examples{padding:8px 18px 10px;border:1px solid #2d3b44;border-radius:16px;background:var(--blue-soft);counter-reset:example}
+ul.examples:before{content:"原创例句 · EXAMPLES";display:block;padding:9px 0 7px 32px;color:#9bb0bd;font-size:10px;font-weight:800;letter-spacing:.13em}
+ul.examples li{position:relative;padding:13px 0 13px 32px;border:0;counter-increment:example;color:#e7eef2;font-size:15.5px;line-height:1.65}
+ul.examples li+li{border-top:1px solid #2d3a42}
+ul.examples li:before{content:counter(example,decimal-leading-zero);position:absolute;left:0;top:15px;color:#879eac;font-size:10px;font-weight:700;letter-spacing:.02em}
+li span{display:block;margin-top:4px;color:#a9b8c0;font-size:13.5px;line-height:1.65}
+ul.concept-list{padding:6px 18px;border:1px solid var(--line);border-radius:14px;background:#1b2621}
+ul.concept-list li{padding:11px 0;list-style:none}
+ul.concept-list li+li{border-top:1px solid var(--line)}
+.exercise .unit-heading h2{padding-left:17px}
+.essay-intro{margin:0 4px 14px;color:var(--muted);font-size:14px}
+.essay{padding:clamp(21px,4vw,34px);border:1px solid #423b2e;border-radius:22px;background:#242119;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.essay p{margin:0;color:#eee8dc;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.95}
+.essay p+p{margin-top:18px;padding-top:18px;border-top:1px dashed #4a4233}
+.complex-guide{margin-top:20px;padding:clamp(20px,4vw,30px);border:1px solid #2d3e48;border-radius:22px;background:#172229}
+.complex-guide h3{border-bottom-color:#30434e;color:#9ecce0}
+ul.complex-list{padding:0;counter-reset:complex}
+ul.complex-list li{position:relative;padding:14px 0 14px 32px;counter-increment:complex;color:#dce8ed;font-size:15px}
+ul.complex-list li+li{border-top:1px solid #2d3e47}
+ul.complex-list li:before{content:counter(complex);position:absolute;left:0;top:15px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a414e;color:#c0dbe7;font-size:10px;font-weight:750}
+.answers{margin-top:22px}
+button{width:100%;min-height:52px;padding:13px 20px;border:0;border-radius:14px;background:#247e63;box-shadow:0 7px 18px rgba(23,107,86,.18);color:#fff;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .2s}
+button:hover{background:#2b9373;transform:translateY(-1px)}
+button:disabled{background:#3b4a43;box-shadow:none;cursor:default;transform:none}
+article{margin:12px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #65b99c;border-radius:14px;background:#1a2621;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+article>b{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent-dark);font-size:12px}
+article p{margin:8px 0;font-size:14px;line-height:1.75}
+article p:first-of-type{color:#dfa696}
+article p:nth-of-type(2){color:#82d9b6}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ main{padding:16px 13px 56px}
+ .hero{border-radius:22px}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ .unit{margin-top:38px}
+ .unit-heading h2{font-size:20px}
+ .knowledge{border-radius:18px}
+ ul.examples{padding-left:14px;padding-right:14px}
+ ul.examples li{font-size:15px}
+ .essay p{font-size:16.5px}
+}
+@media(min-width:760px){.knowledge:nth-of-type(odd){}.hero>p{font-size:15px}}
+@media print{:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#17231f;--muted:#65716b;--accent:#176b56;--accent-dark:#124d3f;--accent-soft:#e8f3ed;--line:#dfe6e0;--blue-soft:#f2f6f9;--warning:#a86019;--warning-soft:#fff7e9}body{background:#fff;color:#17231f}.reading-progress,nav,button{display:none}.hero{box-shadow:none}.knowledge,.essay{box-shadow:none;break-inside:avoid}article[hidden]{display:block!important}}
+</style><div class="reading-progress" aria-hidden="true"><span></span></div><main><a href="../index.html#daily">← 每日打怪</a><header class="hero"><h1><span class="day">Day 04</span><span class="kind">语法片</span><span class="sep">｜</span><span class="title">从过去持续到现在、完成时与过去式、被动语态</span></h1>
+<p>教材：《剑桥初级英语语法》Unit 18–23（PDF 页 55–66）。今天先学会用 How long 问「多久」，分清 for / since / ago，再把现在完成时和一般过去时放到同一条时间线上比较；后半部分学习被动语态，并用 be / have / do 三组结构总复习。</p>
+<nav aria-label="本页目录"><a href="#part1">Unit 18</a><a href="#part2">Unit 19</a><a href="#part3">Unit 20</a><a href="#part4">Unit 21</a><a href="#part5">Unit 22</a><a href="#part6">Unit 23</a><a href="#part7">找错短文</a></nav></header><section class="unit"><div class="unit-heading"><h2 id="part1">Unit 18 · How long have you ... ?（现在完成时 4）</h2></div><section class="knowledge"><h3>知识点 A｜How long + have/has + 过去分词：问状态持续多久</h3><p><b>How long</b> 在这里不是问物体「多长」，而是问事情「持续多久」。如果一种状态从过去开始，一直到说话现在仍然存在，就用现在完成时把过去和现在接起来。</p>
+<p class="note formula">问句公式：<b>How long + have/has + 主语 + 过去分词 + 其他？</b> 陈述句公式：<b>主语 + have/has + 过去分词 + for/since 短语</b>。I/we/you/they 用 have，he/she/it 用 has；过去分词就是动词的第三种形态，如 be–was/were–<b>been</b>、know–knew–<b>known</b>、live–lived–<b>lived</b>、have–had–<b>had</b>。</p>
+<p class="note why">为什么不能只说一般现在时？<b>She lives downtown.</b> 只拍下了「她现在住市中心」这一张快照；<b>She has lived downtown for six years.</b> 则说出「六年前开始 → 现在还住」这一整段路。know、live、have（拥有）、be（处于某状态）都可以这样使用。</p>
+<p class="note warning">对照两条完整路径：问「你们现在是什么关系」可以说 <b>Are you married?</b>；问「这种关系维持多久了」必须说 <b>How long have you been married?</b>。典型错误：✗ How long do you know her? → How long have you known her?；✗ I know her for six years. → I have known her for six years.</p>
+<ul class="examples" id="examples-01">
+<li>How long have you known my cousin? <span>— I've known her since primary school. — 你认识我表姐多久了？从小学就认识。</span></li>
+<li>We've lived downtown for six years. <span>— 我们已经在市中心住了六年，现在还住在这里。</span></li>
+<li>How long has your sister had that wardrobe? <span>— 你姐姐那个衣柜用了多久了？</span></li>
+<li>This café has been here since 2022. <span>— 这家咖啡馆从 2022 年起就在这里。</span></li>
+<li>How long have they been married? <span>— They've been married for twelve years. — 他们结婚多久了？十二年了。</span></li>
+<li>I've had this razor for two years. <span>— 这把剃须刀我已经用了两年。</span></li>
+<li>How long has the shop been closed? <span>— 这家店关门多久了？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜have/has been + 动词-ing：动作从过去一直做到现在</h3><p>如果说话人想强调「一个动作一直在进行」，而不只是某种状态存在，就用<b>现在完成进行时</b>。名称很长，拆开就懂：have/has 表示「从过去接到现在」，been 是 be 的过去分词，动词-ing 表示「动作正在进行」。</p>
+<p class="note formula">句式：<b>主语 + have/has been + 动词-ing + for/since 短语</b>。问句：<b>How long + have/has + 主语 + been + 动词-ing？</b> 例如 <b>I have been reviewing the menu for an hour.</b>：我一个小时前开始看菜单，现在还在看，重点在「一路看过来」。</p>
+<p class="note warning">为什么不能只用现在进行时？<b>I am reviewing the menu.</b> 只说「此刻正在看」；<b>I have been reviewing the menu for an hour.</b> 才同时交代「已经看了一小时」。典型错误：✗ I am reviewing the menu for an hour. → I have been reviewing the menu for an hour.；✗ She has been cook for three hours. → She has been cooking for three hours.</p>
+<p class="note why">状态和动作要分开选：know 表示「知道、认识」这种状态，通常说 <b>I have known her for years</b>，不说 ✗ I have been knowing her。cook、wait、work、learn、rain 这类动作或过程，则可以自然地说 have been cooking / waiting / working / learning / raining。</p>
+<ul class="examples" id="examples-02">
+<li>I've been cooking since nine o'clock. <span>— 我从九点起就一直在做饭。</span></li>
+<li>How long have you been using that saucepan? <span>— 那口炖锅你用了多久了？</span></li>
+<li>She has been learning English for six months. <span>— 她六个月来一直在学英语。</span></li>
+<li>We've been waiting for the delivery for forty minutes. <span>— 我们等送货已经等了四十分钟。</span></li>
+<li>He has been working in the kitchen all morning. <span>— 他整个上午都在厨房忙活。</span></li>
+<li>You look tired. Have you been sleeping well? <span>— 你看着很累，最近睡得好吗？</span></li>
+<li>It has been raining outside since lunchtime. <span>— 午饭时间开始，外面就一直在下雨。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part2">Unit 19 · for / since / ago</h2></div><section class="knowledge"><h3>知识点 A｜for 看长度，since 找起点</h3><p>for 和 since 都能回答「多久」，但它们看时间轴的方向不同。<b>for + 一段时间的长度</b>，回答「总共跨了多久」；<b>since + 一段时间的起点</b>，回答「从哪一刻算起」。</p>
+<p class="note formula">句式一：<b>主语 + 持续性结构 + for + 时长</b>。时长可以成组记：for ten minutes / an hour / three days / a week / six months / five years / a long time。它们都是一段可以测量的长度。</p>
+<p class="note formula">句式二：<b>主语 + 持续性结构 + since + 起点</b>。起点可以成组记：since 7 o'clock / Monday / 24 July / January / 2022 / Christmas。since 后还可以接一个交代起点的短句，短句里的动作用一般过去式：since <b>I was ten</b>、since <b>we moved downtown</b>。</p>
+<p class="note why">为什么 ✗ since three days 不对？因为 three days 是长度，不是起点，要改成 <b>for three days</b>。为什么 ✗ for Monday 不对？因为 Monday 是起点，要改成 <b>since Monday</b>。对照同一件事：<b>We have waited for two hours.</b> 强调「等了两小时」；<b>We have waited since 9 o'clock.</b> 强调「从九点等到现在」。</p>
+<ul class="examples" id="examples-03">
+<li>We've used this microwave for three years. <span>— 这台微波炉我们已经用了三年。</span></li>
+<li>This café has been closed since Monday. <span>— 这家咖啡馆从星期一起就关门了。</span></li>
+<li>I've had this mug for a long time. <span>— 这个马克杯我已经用了很久。</span></li>
+<li>She has been vegetarian since January. <span>— 她从一月起开始吃素。</span></li>
+<li>We've been waiting outside since half past eight. <span>— 我们从八点半起就一直在外面等。</span></li>
+<li>He has worked downtown for five years. <span>— 他在市中心工作已经五年了。</span></li>
+<li>I've known her since we were children. <span>— 从我们还是孩子时起，我就认识她了。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜时间段 + ago：从现在往过去数，配一般过去时</h3><p><b>ago = 从现在往前数「……以前」</b>。它把事情的完成时间钉在过去，所以和一般过去式连用。句式：<b>主语 + 动词过去式 + 时间段 + ago</b>。问句常用 <b>When did ... ?</b>，回答可以说 <b>Ten minutes ago.</b></p>
+<p class="note why">为什么不能用现在完成时？<b>I have checked the freezer.</b> 只关心现在结果；<b>I checked the freezer ten minutes ago.</b> 明确报告十分钟前完成的动作。<b>ago 一出现，时间就已经封口</b>，因此不能说 ✗ I have checked the freezer ten minutes ago.</p>
+<p class="note compare">同一件事能有两条问法：<b>When did she arrive? — She arrived three days ago.</b> 问的是「什么时候到」；<b>How long has she been here? — She has been here for three days.</b> 问的是「待了多久」。ago 指回完成时刻，for 描述从那时延续到现在的长度，不要把两套结构混成 ✗ She has arrived three days ago.</p>
+<ul class="examples" id="examples-04">
+<li>I checked the freezer ten minutes ago. <span>— 我十分钟前检查过冷冻柜。</span></li>
+<li>She moved downtown two years ago. <span>— 她两年前搬到了市中心。</span></li>
+<li>When did you buy this saucepan? <span>— I bought it a month ago. — 你什么时候买的这口炖锅？一个月前。</span></li>
+<li>We reviewed the menu last night. <span>— 我们昨晚检查过菜单。</span></li>
+<li>It started to rain an hour ago. <span>— 一小时前开始下雨了。</span></li>
+<li>He called the helpline five minutes ago. <span>— 他五分钟前打过求助热线。</span></li>
+<li>I took a shower half an hour ago. <span>— 我半小时前洗过澡。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part3">Unit 20 · I have done（现在完成时）与 I did（一般过去时）比较</h2></div><section class="knowledge"><h3>知识点 A｜已经结束的时间 + 一般过去式</h3><p>看到 yesterday、last night、last week、last year、two days ago、in 2022、on Monday、at 9 o'clock 这类<b>已经结束的明确时间</b>，动词用一般过去式。肯定句：<b>主语 + 动词过去式 + 结束时间</b>；否定句：<b>主语 + didn't + 动词原形 + 结束时间</b>；问句：<b>Did + 主语 + 动词原形 + 结束时间？</b></p>
+<p class="note why">为什么现在完成时不能和这些时间连用？现在完成时把过去接到「现在」，而 yesterday、last year、ago 已经把那段时间关上了。两条时间线不能同时出现在同一个结构里，所以要说 <b>I reviewed the menu yesterday</b>，不说 ✗ I have reviewed the menu yesterday.</p>
+<p class="note warning">问 <b>When ... ? / What time ... ?</b> 也是在追问一个过去时刻，通常走同一条路线：<b>When did you buy this cooker?</b>、<b>What time did they leave?</b>。典型错误：✗ When have you bought this cooker? → When did you buy this cooker?；✗ We didn't had dinner last night. → We didn't have dinner last night.（didn't 已经扛走过去标记，have 用原形。）</p>
+<ul class="examples" id="examples-05">
+<li>I washed the dishes last night. <span>— 我昨晚洗了碗。</span></li>
+<li>She bought these strawberries two days ago. <span>— 她两天前买了这些草莓。</span></li>
+<li>We didn't eat dinner until nine o'clock yesterday. <span>— 我们昨天直到九点才吃晚饭。</span></li>
+<li>Did you review the menu on Monday? <span>— 你星期一检查菜单了吗？</span></li>
+<li>When did they move downtown? <span>— 他们什么时候搬到市中心的？</span></li>
+<li>He dropped his mug this morning. <span>— 他今天早上把马克杯摔了。</span></li>
+<li>What time did the guests arrive last night? <span>— 客人昨晚几点到的？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜看「现在结果」还是看「过去完成时刻」</h3><p>两种时态真正的差别，不是「动作离现在远不远」，而是说话人想把注意力放在哪里。<b>现在完成时看现在</b>：过去的事情留下当前结果，或一段状态持续到现在。<b>一般过去时看当时</b>：事情在已经结束的时间里发生，和现在结果拉开距离。</p>
+<p class="note compare">完整路径一：现在结果 → <b>主语 + have/has + 过去分词</b>，不和 yesterday/ago 连用。<b>I've lost my room key.</b> 的重点是「我现在进不去」。完整路径二：过去时刻 → <b>主语 + 动词过去式 + 结束时间</b>。<b>I lost my room key yesterday, but I found it later.</b> 的重点是「昨天丢了、后来找到了」这件往事。</p>
+<p class="note warning">持续状态也要看有没有结束：<b>She has lived downtown for six years, and she still lives there.</b> 说明「现在还住」；<b>She lived downtown for six years, but now she lives elsewhere.</b> 说明「那段生活已经结束」。典型错误：✗ She lived downtown for six years, and she still lives there. → She <b>has lived</b> downtown for six years, and she still lives there.</p>
+<ul class="examples" id="examples-06">
+<li>I've lost my comb. <span>— I can't find it anywhere now. — 我的梳子丢了，现在哪儿也找不到。</span></li>
+<li>I lost my comb yesterday, but it was under the towel. <span>— 我昨天以为梳子丢了，后来发现它在毛巾下面。</span></li>
+<li>Tom has gone to the supermarket. <span>— He isn't back yet. — 汤姆去超市了，还没回来。</span></li>
+<li>Tom went to the supermarket an hour ago. <span>— 汤姆一小时前去了超市。（只报告当时的动作）</span></li>
+<li>We've had this freezer since 2023. <span>— 我们从 2023 年起一直用这台冷冻柜。</span></li>
+<li>We had our old freezer for ten years, but we replaced it last week. <span>— 旧冷冻柜我们用了十年，上周把它换掉了。</span></li>
+<li>I've reviewed the menu, so it's ready now. <span>— 我已经检查过菜单，现在可以用了。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part4">Unit 21 · is done / was done（被动语态 1）</h2></div><section class="knowledge"><h3>知识点 A｜am/is/are + 过去分词：一般现在时的被动</h3><p><b>主动语态</b>让「做事的人」当主语，如 <b>The cook washes the dishes.</b>；<b>被动语态</b>把「承受动作的东西」放到主语位置，如 <b>The dishes are washed.</b>。说话人关心碗是否被洗，或者谁洗并不重要时，就可以走被动路线。</p>
+<p class="note formula">句式：<b>动作承受者 + am/is/are（+ not）+ 过去分词</b>。承受者是单数用 is，复数或 you 用 are，I 用 am。原主动句的宾语变成新主语，主动句的时态不变：every day 表示一般现在，be 就用 am/is/are；主要动词改成过去分词，如 wash–washed、make–made、do–done、build–built、take–taken。</p>
+<p class="note warning">如果要补充「谁做的」，句尾加 <b>by + 动作执行者</b>：<b>The dishes are washed by the cook.</b> 但不知道或不关心谁做时，不必硬加 by。典型错误：✗ The vegetables are chop every morning. → The vegetables are <b>chopped</b> every morning.；✗ The mugs is washed every day. → The mugs <b>are washed</b> every day.（复数 mugs 要配 are。）</p>
+<ul class="examples" id="examples-07">
+<li>The dishes are washed after dinner. <span>— 晚饭后碗碟会被清洗。</span></li>
+<li>The freezer is cleaned once a week. <span>— 冷冻柜每周清理一次。</span></li>
+<li>These strawberries are grown by local farmers. <span>— 这些草莓由当地农民种植。</span></li>
+<li>Is pasta made from wheat? <span>— 意大利面是小麦做的吗？</span></li>
+<li>I am often asked to review the menu. <span>— 我经常被请去检查菜单。</span></li>
+<li>The cupboards are wiped every morning. <span>— 橱柜每天早上都会被擦拭。</span></li>
+<li>This outstanding café is run by my cousin. <span>— 这家出色的咖啡馆由我表姐经营。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜was/were + 过去分词：一般过去时的被动；was/were born</h3><p>事情发生在昨天、上周或某个过去时刻，被动结构里的 be 跟着变成过去式：<b>动作承受者 + was/were（+ not）+ 过去分词 + 过去时间</b>。I/he/she/it 和单数事物用 was；you/we/they 和复数事物用 were。疑问句把 Was/Were 提到句首：<b>Was the sink repaired? / Were the shelves installed?</b></p>
+<p class="note warning">为什么主要动词仍要用过去分词？was/were 只负责告诉读者「过去 + 单复数」，被动本身仍由过去分词承担。典型错误：✗ The shelves were install last week. → The shelves were <b>installed</b> last week.；✗ The sink were repaired yesterday. → The sink <b>was repaired</b> yesterday.</p>
+<p class="note warning"><b>was/were born = 出生</b>，是固定表达。出生已经发生，所以用过去式；被动结构里不用 do/did。典型错误：✗ I am born in 1998. → I <b>was born</b> in 1998.；✗ Where did you born? → Where <b>were you born</b>?</p>
+<ul class="examples" id="examples-08">
+<li>The sink was repaired yesterday. <span>— 水槽昨天修好了。</span></li>
+<li>These shelves were installed last week. <span>— 这些搁板是上周安装的。</span></li>
+<li>Was the cooker delivered this morning? <span>— 炉灶是今天上午送来的吗？</span></li>
+<li>I was born in a small rural town. <span>— 我出生在一个乡下小镇。</span></li>
+<li>The windows were broken during the storm. <span>— 这些窗户在暴风雨中被打破了。</span></li>
+<li>We weren't invited to the housewarming party. <span>— 我们没被邀请参加乔迁派对。</span></li>
+<li>This old teapot was made by my grandfather. <span>— 这把旧茶壶是我祖父做的。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part5">Unit 22 · is being done / has been done（被动语态 2）</h2></div><section class="knowledge"><h3>知识点 A｜am/is/are being + 过去分词：此刻正在被做</h3><p>主动句 <b>Someone is painting the outside wall.</b> 说「有人正在刷外墙」；把外墙放到主语位置，就变成 <b>The outside wall is being painted.</b>：外墙此刻正在被刷。说话人强调的是「现在正在进行」，不是每天如此。</p>
+<p class="note formula">句式有三个零件：<b>承受者 + am/is/are + being + 过去分词</b>。am/is/are 负责现在和单复数，being 负责「正在进行」，过去分词负责「被动」。少任何一个，意思或结构都会坏掉。否定是 <b>am/is/are not being + 过去分词</b>，疑问把 am/is/are 提前：<b>Is the wall being painted?</b></p>
+<p class="note warning">对照两种被动：<b>The kitchen is cleaned every morning.</b> 是每天的惯例；<b>The kitchen is being cleaned now.</b> 是此刻正在打扫。典型错误：✗ The outside wall is being paint. → The outside wall is being <b>painted</b>.；✗ The outside wall is been painted. → The outside wall is <b>being painted</b>.（进行时用 being，不是 been。）</p>
+<ul class="examples" id="examples-09">
+<li>The outside wall is being painted now. <span>— 外墙现在正在被人粉刷。</span></li>
+<li>The sink is being repaired at the moment. <span>— 水槽此刻正在维修。</span></li>
+<li>Are the dishes being washed? <span>— 碗碟正在清洗吗？</span></li>
+<li>The freezer is being cleaned, so don't open it. <span>— 冷冻柜正在清理，先别打开。</span></li>
+<li>The potatoes are being cut into small pieces. <span>— 土豆正在被切成小块。</span></li>
+<li>My bedroom is being painted this week. <span>— 我的卧室这周正在粉刷。</span></li>
+<li>The old cooker isn't being used any more. <span>— 那台旧炉灶已经不再被使用了。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜have/has been + 过去分词：已经被做，结果影响现在</h3><p>主动句 <b>Someone has emptied the bins.</b> 说「有人已经倒过垃圾桶」；把垃圾桶放到主语位置，就是 <b>The bins have been emptied.</b>：垃圾桶已经被倒空，现在不用再去倒。重点是过去动作留下的<b>现在结果</b>。</p>
+<p class="note formula">句式：<b>承受者 + have/has + been + 过去分词</b>。单数承受者用 has，复数、I/you/we/they 用 have；been 负责「从过去接到现在」，过去分词负责「被动」。否定是 <b>haven't/hasn't been + 过去分词</b>，疑问句把 Have/Has 提前：<b>Has the floor been washed?</b></p>
+<p class="note warning">和一般过去时的被动对比：<b>The floor has been washed.</b> 说「现在地已经干净」；<b>The floor was washed yesterday.</b> 只交代「昨天洗过」这个完成时刻。典型错误：✗ The bins have being emptied. → The bins have <b>been emptied</b>.（完成时固定用 been，being 用于进行时被动。）；✗ The floor has been wash. → The floor has been <b>washed</b>.（过去分词负责被动，不能用原形 wash。）</p>
+<ul class="examples" id="examples-10">
+<li>The bins have been emptied. <span>— 垃圾桶已经被倒空了。</span></li>
+<li>The floor has been washed, so be careful. <span>— 地已经洗过了，小心一点。</span></li>
+<li>Has the pasta been cooked yet? <span>— 意大利面已经煮好了吗？</span></li>
+<li>My towel has been taken by mistake. <span>— 我的毛巾被人误拿了。</span></li>
+<li>The cupboards have been wiped clean. <span>— 橱柜已经被擦干净了。</span></li>
+<li>Our reservation has been confirmed. <span>— 我们的预订已经确认了。</span></li>
+<li>The vegetables haven't been washed yet. <span>— 蔬菜还没洗。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part6">Unit 23 · 现在时与过去时中的 be / have / do</h2></div><section class="knowledge"><h3>知识点 A｜be 的两条路线：be + -ing 表进行，be + 过去分词表被动</h3><p class="note compare">be 有 am/is/are/was/were 等形式。它后面接不同形态，走的是两条完全不同的路：<b>be + 动词-ing = 主语正在做某事</b>；<b>be + 过去分词 = 主语承受某个动作</b>。先看 be 后面是什么，再判断意思，不要只看到 be 就翻译成一个固定的「是」。</p>
+<p class="note compare">对照同一组人物：<b>I am drying the dishes.</b> 是我在擦碗，主动、正在进行；<b>The dishes are dried after they are washed.</b> 是碗被擦干，被动。过去时也一样：<b>I was drying the dishes.</b> 是我当时正在擦；<b>The dishes were dried.</b> 是碗当时被擦干了。</p>
+<p class="note why">为什么 ✗ I am dry the dishes 不行？dry 直接放在 am 后面不能像动词-ing 那样表示正在进行；而且 <b>I am dry.</b> 的意思是「我身上是干的」。要表达「我正在擦碗」必须改成 <b>I am drying the dishes.</b> 要表达「碗被擦干」则说 <b>The dishes are dried.</b></p>
+<ul class="examples" id="examples-11">
+<li>I am drying the dishes now. <span>— 我现在正在擦碗碟。</span></li>
+<li>The dishes are dried and put in the cupboard. <span>— 碗碟被擦干后放进橱柜。</span></li>
+<li>She is combing her hair upstairs. <span>— 她正在楼上梳头。</span></li>
+<li>The bathroom floor was washed an hour ago. <span>— 浴室地板一小时前被洗过。</span></li>
+<li>We were waiting outside when the lights went out. <span>— 灯灭的时候我们正在外面等。</span></li>
+<li>These towels are washed after every use. <span>— 这些毛巾每次用完都会被清洗。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜have/has + 过去分词：完成时助手；have 表拥有则走 do 路线</h3><p>have/has 作<b>助动词</b>时，后面必须接过去分词，组成现在完成时：<b>主语 + have/has + 过去分词</b>。助动词只是帮忙搭结构，不表示「拥有」。否定用 <b>haven't/hasn't + 过去分词</b>，疑问把 Have/Has 提前：<b>Have you washed the mugs?</b></p>
+<p class="note why">为什么不能说 ✗ I have ate？因为 have 后面要第三种形态：eat–ate–<b>eaten</b>，所以改成 <b>I have eaten.</b> 也不能说 ✗ Do you have finished?：完成时的疑问直接把 Have 提前，改成 <b>Have you finished?</b>，不再请 do 来帮忙。</p>
+<p class="note compare">但 have 也能作实义动词，表示「拥有」。这时疑问和否定走 do 路线：<b>Do you have a mug? / I don't have a mug.</b> 对照完整路径：<b>Do you have a towel?</b> 问「你有毛巾吗」；<b>Have you washed the towel?</b> 问「毛巾洗过吗」。一个是实义动词 have + 名词，一个是助动词 have + 过去分词，不能混搭。</p>
+<ul class="examples" id="examples-12">
+<li>I've already eaten dinner. <span>— 我已经吃过晚饭了。</span></li>
+<li>Have you washed the mugs? <span>— 马克杯你洗过了吗？</span></li>
+<li>She has just reviewed the reservation. <span>— 她刚刚检查过预订。</span></li>
+<li>We haven't finished cleaning the kitchen. <span>— 我们还没打扫完厨房。</span></li>
+<li>Has he gone downstairs? <span>— 他下楼去了吗？</span></li>
+<li>Do you have a clean bowl? <span>— 你有干净的碗吗？</span></li>
+<li>Have you dried the bowl? <span>— 那个碗你擦干了吗？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜do/does/did + 动词原形：否定和疑问由助手扛变化</h3><p>实义动词的一般现在时和一般过去时，在否定句、疑问句里通常需要 do 家族帮忙。<b>I/you/we/they 用 do，he/she/it 用 does；所有人称的过去时都用 did。</b> 助手已经承担单三或过去变化，后面的主要动词必须用原形。</p>
+<p class="note formula">否定公式：<b>主语 + don't/doesn't/didn't + 动词原形</b>。疑问公式：<b>Do/Does/Did + 主语 + 动词原形 + 其他？</b> 例如 <b>Does she like pasta? / Did they bring the chopsticks? / I don't like icy drinks.</b></p>
+<p class="note warning">为什么要回原形？does 里的 -s 已经表示单三，did 已经表示过去，不能再让主要动词重复变化。典型错误：✗ Does she likes pasta? → Does she <b>like</b> pasta?；✗ Did you brought the chopsticks? → Did you <b>bring</b> the chopsticks?</p>
+<p>do 也可以是实义动词「做」。<b>What do you do after dinner?</b> 里，第一个 do 是疑问助手，第二个 do 才是「做」。判断时看它在句子里承担什么工作，不要只背一个中文意思。</p>
+<ul class="examples" id="examples-13">
+<li>Do you like mushrooms? <span>— 你喜欢蘑菇吗？</span></li>
+<li>Does she eat pasta? <span>— 她吃意大利面吗？</span></li>
+<li>I don't like icy drinks. <span>— 我不喜欢冰饮。</span></li>
+<li>He didn't bring a towel. <span>— 他没带毛巾。</span></li>
+<li>Did you bring the chopsticks? <span>— 你带筷子了吗？</span></li>
+<li>What does this word mean? <span>— 这个词是什么意思？</span></li>
+<li>What do you do after dinner? <span>— 你晚饭后做什么？</span></li>
+</ul></section></section><section class="unit exercise"><div class="unit-heading"><h2 id="part7">找错短文｜A Dinner at the Café</h2></div><p class="essay-intro">先读懂这件发生在表姐咖啡馆里的小事，再找出需要改的地方。不必改每一句。</p><div class="essay"><p>My cousin lived downtown for six years, and she still lives there. Her café is beside the underground station, and she has owned it since April. "How long do you know her?" Tom asked me. I have known her since we were ten. We have been close friends for years.</p><p>We are cooking for three hours because twenty guests are coming for dinner. The freezer has been broken since three days, so we bought bags of ice. I have reviewed the menu yesterday, but I changed it again this morning. The new cooker has arrived two weeks ago. When it arrived, the old one was taken away.</p><p>The vegetables are chop into small pieces every morning. The shelves were install last week while the dining room was closed. The outside wall is being paint now. The bins have being emptied, and the kitchen looks outstanding.</p><p>It is evening now. I am dry the dishes. The guests have ate already, so they are watching the fireworks outside. "Did you brought the chopsticks?" Tom asked. "Yes, and a handful of clean bowls," I said. If anyone hasn't eaten yet, I'll make extra pasta. We have been busy all day, but everyone is happy.</p></div><section class="complex-guide"><h3>复杂句简讲｜只看句子怎样连起来</h3><ul class="complex-list">
+<li>We are cooking for three hours because twenty guests are coming for dinner. <span>— 主句说我们已经做饭做了三小时；because 从句解释原因：二十位客人要来吃晚饭。</span></li>
+<li>When it arrived, the old one was taken away. <span>— when 从句点出新炉灶送到的时间；主句说旧炉灶在那时被搬走。</span></li>
+<li>The shelves were install last week while the dining room was closed. <span>— 主句说搁板上周安装；while 从句补充当时餐厅处于关闭状态。</span></li>
+<li>If anyone hasn't eaten yet, I'll make extra pasta. <span>— if 从句提出「如果有人还没吃」这个条件；主句说在这个条件下我会再做些意大利面。</span></li>
+</ul></section></section><section class="answers"><button id="next" type="button">查看下一处解析</button><div aria-live="polite"><article hidden><b>Unit 20 · B</b><p>原句：My cousin lived downtown for six years, and she still lives there.</p><p>可以改成：My cousin has lived downtown for six years, and she still lives there.</p><p>still lives there 明确说明她现在还住在那里，六年是持续到现在的状态，所以用 has lived；lived 会把那段居住经历放到已结束的过去。</p></article><article hidden><b>Unit 18 · A</b><p>原句："How long do you know her?" Tom asked me.</p><p>可以改成："How long have you known her?" Tom asked me.</p><p>How long 问一段认识到现在的状态，要用 have + 过去分词 known；do + 动词原形 know 只能问现在的一般情况，不能接起这段持续时间。</p></article><article hidden><b>Unit 18 · B</b><p>原句：We are cooking for three hours because twenty guests are coming for dinner.</p><p>可以改成：We have been cooking for three hours because twenty guests are coming for dinner.</p><p>for three hours 强调动作从三小时前一直持续到现在，用 have been cooking；are cooking 只描述此刻正在做，不能独立交代这段持续时间。</p></article><article hidden><b>Unit 19 · A</b><p>原句：The freezer has been broken since three days, so we bought bags of ice.</p><p>可以改成：The freezer has been broken for three days, so we bought bags of ice.</p><p>three days 是一段时间的长度，要用 for；since 后面必须接 Monday、9 o’clock、we arrived 这类起点。</p></article><article hidden><b>Unit 20 · A</b><p>原句：I have reviewed the menu yesterday, but I changed it again this morning.</p><p>可以改成：I reviewed the menu yesterday, but I changed it again this morning.</p><p>yesterday 是已经结束的明确时间，要和一般过去式 reviewed 连用；现在完成时 have reviewed 不能和 yesterday 同时出现。</p></article><article hidden><b>Unit 19 · B</b><p>原句：The new cooker has arrived two weeks ago.</p><p>可以改成：The new cooker arrived two weeks ago.</p><p>ago 从现在往过去指出一个已经完成的时刻，动词用一般过去式 arrived；不能用 has arrived 把这段时间重新接到现在。</p></article><article hidden><b>Unit 21 · A</b><p>原句：The vegetables are chop into small pieces every morning.</p><p>可以改成：The vegetables are chopped into small pieces every morning.</p><p>蔬菜是「被切」的承受者，一般现在时的被动用 are + 过去分词 chopped；chop 是原形，不能承担被动结构。</p></article><article hidden><b>Unit 21 · B</b><p>原句：The shelves were install last week while the dining room was closed.</p><p>可以改成：The shelves were installed last week while the dining room was closed.</p><p>last week 要求一般过去时的被动 were + 过去分词；were 已交代过去和复数，install 仍要变成 installed 才能表示被动。</p></article><article hidden><b>Unit 22 · A</b><p>原句：The outside wall is being paint now.</p><p>可以改成：The outside wall is being painted now.</p><p>now 表示此刻正在被粉刷，结构是 is + being + 过去分词 painted；being 后不能接动词原形 paint。</p></article><article hidden><b>Unit 22 · B</b><p>原句：The bins have being emptied, and the kitchen looks outstanding.</p><p>可以改成：The bins have been emptied, and the kitchen looks outstanding.</p><p>现在完成时的被动固定为 have/has + been + 过去分词；have 后必须用 been，being 属于进行时被动。</p></article><article hidden><b>Unit 23 · A</b><p>原句：I am dry the dishes.</p><p>可以改成：I am drying the dishes.</p><p>主语「我」正在主动擦碗，be 后接动词-ing：am drying；am dry 表示「我身上是干的」，不能表达正在擦碗。</p></article><article hidden><b>Unit 23 · B</b><p>原句：The guests have ate already, so they are watching the fireworks outside.</p><p>可以改成：The guests have eaten already, so they are watching the fireworks outside.</p><p>助动词 have 后接过去分词，eat 的三种形态是 eat–ate–eaten，因此用 eaten；ate 是过去式。</p></article><article hidden><b>Unit 23 · C</b><p>原句："Did you brought the chopsticks?" Tom asked.</p><p>可以改成："Did you bring the chopsticks?" Tom asked.</p><p>Did 已经承担过去时标记，后面的主要动词必须回原形 bring；brought 会重复表示过去。</p></article></div></section></main><script>const b=document.querySelector("#next"),rows=[...document.querySelectorAll("article")];let i=0;b.onclick=()=>{if(i>=rows.length)return;rows[i++].hidden=false;if(i===rows.length){b.disabled=true;b.textContent="解析已全部展开";}};</script>
+<script>
+const progress=document.querySelector('.reading-progress span');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+</script></html>
