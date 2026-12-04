@@ -6680,6 +6680,14 @@ let recallWrong=new Set();
 let meaningIdx=0, meaningRevealed=false;
 
 function normalizeAnswer(s){ return s.trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase(); }
+function answerTokens(s){ return normalizeAnswer(s).match(/[a-z0-9]+(?:['-][a-z0-9]+)*/g)||[]; }
+function recallMatches(input,answers){
+  const tokens=answerTokens(input);
+  return [...answers].some(answer=>{
+    const expected=answerTokens(answer);
+    return expected.length>0&&tokens.some((_,i)=>expected.every((word,j)=>tokens[i+j]===word));
+  });
+}
 function recallSurface(en,fallback){
   const m=en.match(/<b>([\s\S]*?)<\/b>/i);
   return m?stripTags(m[1]).trim():fallback;
@@ -6756,7 +6764,7 @@ function renderRecall(){
   if(!finished){
     controls=''
       +'<form id="recallForm">'
-      +'<label class="answer-label" for="recallInput">输入你回忆起的英文单词（词头或句中词形均可）</label>'
+      +'<label class="answer-label" for="recallInput">输入目标单词；写出包含它的英文表达也可以</label>'
       +'<div class="answer-row">'
       +'<input id="recallInput" class="answer-input'+(recallFeedback&&recallFeedback.type==='bad'?' answer-error':'')+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">'
       +'<button class="practice-btn primary" type="submit">检查</button>'
@@ -6788,7 +6796,7 @@ function renderRecall(){
       document.getElementById('recallInput').focus();
       return;
     }
-    if(answers.has(normalizeAnswer(recallDraft))){
+    if(recallMatches(recallDraft,answers)){
       const wasWrong=recallWrong.has(recallIdx);
       recallStatus='correct';
       recallFeedback={type:'good',text:wasWrong?'这次对了；本词仍保留在错词汇总中。':'回答正确。'};
