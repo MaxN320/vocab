@@ -1,0 +1,230 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 05 语法片｜初级语法 Unit 24–28</title><style>
+:root{color-scheme:dark;--paper:#0f1714;--card:#18231f;--ink:#edf4f0;--muted:#a5b4ac;--accent:#58c9a4;--accent-dark:#8bddc0;--accent-soft:#20382f;--line:#304139;--blue-soft:#171f24;--warning:#efbd75;--warning-soft:#34291b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d3228 0,transparent 28rem),var(--paper);color:var(--ink);font:16px/1.82 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:20}.reading-progress span{display:block;width:0;height:100%;background:#53b895}
+main{max-width:860px;margin:auto;padding:24px clamp(18px,4vw,32px) 72px}
+a{color:var(--accent)}
+main>a{display:inline-flex;align-items:center;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:650;text-decoration:none}
+main>a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,42px);border-radius:28px;background:linear-gradient(140deg,#143c32,#216651);box-shadow:0 18px 50px rgba(0,0,0,.28);color:#fff}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-105px;top:-120px;border:42px solid rgba(255,255,255,.055);border-radius:50%;pointer-events:none}
+h1{position:relative;z-index:1;margin:0;line-height:1.25;letter-spacing:-.02em}
+h1:before{content:"90 DAYS · ENGLISH GRAMMAR";display:block;margin-bottom:20px;color:#a9d7c5;font-size:11px;font-weight:750;letter-spacing:.16em}
+h1 .day{display:block;font-size:clamp(2.8rem,9vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.055em}
+h1 .kind{display:inline-block;margin-top:15px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#d7eee4;font-size:12px;font-weight:700;letter-spacing:.12em}
+h1 .sep{display:none}
+h1 .title{display:block;max-width:680px;margin-top:14px;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:700;line-height:1.45;letter-spacing:0}
+.hero>p{position:relative;z-index:1;margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);color:#dcebe5;font-size:14px;line-height:1.85}
+nav{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.09);color:#f2faf6;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.17)}
+.unit{margin:48px 0 0}
+.unit-heading{padding:0 4px}
+.unit-heading h2{position:relative;margin:0 0 18px;padding:0 0 0 17px;border:0;color:var(--ink);font-size:clamp(1.25rem,4vw,1.65rem);font-weight:760;line-height:1.45;letter-spacing:-.02em}
+.unit-heading h2:before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:5px;background:var(--accent)}
+.knowledge{margin:0 0 20px;padding:clamp(20px,4vw,32px);border:1px solid rgba(65,85,75,.72);border-radius:22px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+h3{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--accent-dark);font-size:clamp(1.05rem,3.5vw,1.22rem);font-weight:750;line-height:1.55}
+p{margin:14px 0}
+b{color:#79d8b5;font-weight:720}
+.note{margin:16px 0;padding:13px 16px;border-left:3px solid #628d7b;border-radius:0 12px 12px 0;background:#1b2822}
+.note.formula{border-left-color:#58b596;background:var(--accent-soft)}
+.note.why{border-left-color:#719fba;background:#19262e}
+.note.compare{border-left-color:#9a8ed0;background:#252234}
+.note.warning{border-left-color:#d89b4e;background:var(--warning-soft)}
+.note.warning:before{content:"别踩坑";display:block;margin-bottom:3px;color:var(--warning);font-size:11px;font-weight:800;letter-spacing:.12em}
+ul{margin:22px 0 0;padding:0;list-style:none}
+ul.examples{padding:8px 18px 10px;border:1px solid #2d3b44;border-radius:16px;background:var(--blue-soft);counter-reset:example}
+ul.examples:before{content:"原创例句 · EXAMPLES";display:block;padding:9px 0 7px 32px;color:#9bb0bd;font-size:10px;font-weight:800;letter-spacing:.13em}
+ul.examples li{position:relative;padding:13px 0 13px 32px;border:0;counter-increment:example;color:#e7eef2;font-size:15.5px;line-height:1.65}
+ul.examples li+li{border-top:1px solid #2d3a42}
+ul.examples li:before{content:counter(example,decimal-leading-zero);position:absolute;left:0;top:15px;color:#879eac;font-size:10px;font-weight:700;letter-spacing:.02em}
+li span{display:block;margin-top:4px;color:#a9b8c0;font-size:13.5px;line-height:1.65}
+ul.concept-list{padding:6px 18px;border:1px solid var(--line);border-radius:14px;background:#1b2621}
+ul.concept-list li{padding:11px 0;list-style:none}
+ul.concept-list li+li{border-top:1px solid var(--line)}
+.exercise .unit-heading h2{padding-left:17px}
+.essay-intro{margin:0 4px 14px;color:var(--muted);font-size:14px}
+.essay{padding:clamp(21px,4vw,34px);border:1px solid #423b2e;border-radius:22px;background:#242119;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.essay p{margin:0;color:#eee8dc;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.95}
+.essay p+p{margin-top:18px;padding-top:18px;border-top:1px dashed #4a4233}
+.complex-guide{margin-top:20px;padding:clamp(20px,4vw,30px);border:1px solid #2d3e48;border-radius:22px;background:#172229}
+.complex-guide h3{border-bottom-color:#30434e;color:#9ecce0}
+ul.complex-list{padding:0;counter-reset:complex}
+ul.complex-list li{position:relative;padding:14px 0 14px 32px;counter-increment:complex;color:#dce8ed;font-size:15px}
+ul.complex-list li+li{border-top:1px solid #2d3e47}
+ul.complex-list li:before{content:counter(complex);position:absolute;left:0;top:15px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a414e;color:#c0dbe7;font-size:10px;font-weight:750}
+.answers{margin-top:22px}
+button{width:100%;min-height:52px;padding:13px 20px;border:0;border-radius:14px;background:#247e63;box-shadow:0 7px 18px rgba(23,107,86,.18);color:#fff;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .2s}
+button:hover{background:#2b9373;transform:translateY(-1px)}
+button:disabled{background:#3b4a43;box-shadow:none;cursor:default;transform:none}
+article{margin:12px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #65b99c;border-radius:14px;background:#1a2621;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+article>b{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent-dark);font-size:12px}
+article p{margin:8px 0;font-size:14px;line-height:1.75}
+article p:first-of-type{color:#dfa696}
+article p:nth-of-type(2){color:#82d9b6}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ main{padding:16px 13px 56px}
+ .hero{border-radius:22px}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ .unit{margin-top:38px}
+ .unit-heading h2{font-size:20px}
+ .knowledge{border-radius:18px}
+ ul.examples{padding-left:14px;padding-right:14px}
+ ul.examples li{font-size:15px}
+ .essay p{font-size:16.5px}
+}
+@media(min-width:760px){.knowledge:nth-of-type(odd){}.hero>p{font-size:15px}}
+@media print{:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#17231f;--muted:#65716b;--accent:#176b56;--accent-dark:#124d3f;--accent-soft:#e8f3ed;--line:#dfe6e0;--blue-soft:#f2f6f9;--warning:#a86019;--warning-soft:#fff7e9}body{background:#fff;color:#17231f}.reading-progress,nav,button{display:none}.hero{box-shadow:none}.knowledge,.essay{box-shadow:none;break-inside:avoid}article[hidden]{display:block!important}}
+</style><div class="reading-progress" aria-hidden="true"><span></span></div><main><a href="../index.html#daily">← 每日打怪</a><header class="hero"><h1><span class="day">Day 05</span><span class="kind">语法片</span><span class="sep">｜</span><span class="title">动词三种形态、将来的安排、打算、预测与临时决定</span></h1>
+<p>教材：《剑桥初级英语语法》Unit 24–28（PDF 页 67–76）。先分清动词原形、过去式和过去分词，再学习四条通往将来的路：已经安排好的 be doing、已有打算或眼前迹象的 be going to、客观将来与个人判断的 will、临时决定和提议的 I'll / Shall I / Shall we。</p>
+<nav aria-label="本页目录"><a href="#part1">Unit 24</a><a href="#part2">Unit 25</a><a href="#part3">Unit 26</a><a href="#part4">Unit 27</a><a href="#part5">Unit 28</a><a href="#part6">找错短文</a></nav></header><section class="unit"><div class="unit-heading"><h2 id="part1">Unit 24 · 规则动词与不规则动词</h2></div><section class="knowledge"><h3>知识点 A｜规则动词：过去式和过去分词都以 -ed 结尾</h3><p>英语动词常有三种形态：<b>动词原形</b>是词典里看到的样子，如 study；<b>过去式</b>用来讲过去发生的事，如 studied；<b>过去分词</b>是跟在 have/has 或 be 后面搭结构的形态，如 have studied、was studied。规则动词的过去式和过去分词相同，都按规则加 -ed。</p>
+<p class="note warning">句式一：<b>主语 + 动词过去式 + 过去时间</b>，如 I <b>studied</b> engineering last year。句式二：<b>主语 + have/has + 过去分词</b>，如 I have <b>studied</b> engineering for a year。为什么第二句不能用原形 study？因为 have/has 在这里是搭完成时的助手，后面这个位置只接受过去分词。典型错误：✗ I have study engineering for a year. → I have <b>studied</b> engineering for a year.</p>
+<p>加 -ed 时按下面几组变形，不要只背几个例子猜规律：</p>
+<p><b>一般直接加 -ed：</b> clean → cleaned，work → worked，open → opened。<b>已经以不发音的 e 结尾，只加 -d：</b> live → lived，use → used。<b>辅音字母 + y 结尾，y 变 i 再加 -ed：</b> study → studied，carry → carried；这里的「辅音字母」是 a/e/i/o/u 以外的字母。<b>元音字母 + y 结尾，直接加 -ed：</b> play → played，enjoy → enjoyed，所以不能说 plaied。</p>
+<p><b>重读闭音节要双写末尾辅音字母，再加 -ed：</b> stop → stopped，plan → planned。「闭音节」可以先理解为「短元音 + 单个辅音字母收尾」；多音节词只有末尾音节重读才双写，如 admit → admitted，而 visit → visited 不双写。末尾是 w、x、y 不双写：snow → snowed，fix → fixed，stay → stayed。英式英语还常见 travel → travelled、cancel → cancelled；美式常写 traveled、canceled，两种都对。</p>
+<ul class="examples" id="examples-01">
+<li>I studied engineering last year. <span>— 我去年学过工程学。</span></li>
+<li>We have lived near the seaside for two years. <span>— 我们在海边住了两年了。</span></li>
+<li>The librarian has worked at our school for a long time. <span>— 这位图书管理员在我们学校工作很久了。</span></li>
+<li>The shop opened at nine and closed at six. <span>— 这家店九点开门，六点关门。</span></li>
+<li>I have already cleaned the whiteboard. <span>— 我已经把白板擦干净了。</span></li>
+<li>She played music in the living room yesterday evening. <span>— 她昨晚在客厅放了音乐。</span></li>
+<li>It snowed last weekend, so we stayed at home. <span>— 上周末下雪了，所以我们待在家里。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜不规则动词：按形态规律分组记</h3><p>不规则动词的过去式或过去分词不是简单加 -ed。它们不是一团没有规律的词，可以按「哪几种形态相同」分组。下面每组都按 <b>原形–过去式–过去分词</b> 排列。</p>
+<p><b>三种形态全相同：</b> cut–cut–cut，put–put–put，let–let–let，hurt–hurt–hurt。<b>过去式与过去分词相同：</b> make–made–made，find–found–found，buy–bought–bought，bring–brought–brought，teach–taught–taught，have–had–had。<b>三种形态全不同：</b> break–broke–broken，know–knew–known，begin–began–begun，go–went–gone，eat–ate–eaten，write–wrote–written，see–saw–seen，take–took–taken，drive–drove–driven，forget–forgot–forgotten。</p>
+<p><b>过去分词回到原形：</b> come–came–come，run–ran–run。为什么要分组？因为完成时和被动语态都要选第三栏；如果只记第二栏，就容易写出 ✗ I have never ate seafood。eat 的三形是 eat–ate–eaten，所以应改为 I have never <b>eaten</b> seafood。也不能随意给不规则动词加 -ed：✗ buyed → bought，✗ teached → taught。</p>
+<ul class="examples" id="examples-02">
+<li>I have never eaten seafood, but I would like to try it. <span>— 我从没吃过海鲜，不过我想尝尝。</span></li>
+<li>She bought this notebook at the supermarket. <span>— 她在超市买了这本笔记本。</span></li>
+<li>Have you found your bookmark yet? <span>— 你找到书签了吗？</span></li>
+<li>Our teacher has taught us two new words today. <span>— 我们老师今天教了我们两个生词。</span></li>
+<li>He forgot his textbook at home this morning. <span>— 他今天早上把课本落在家里了。</span></li>
+<li>The mechanic has driven this car before. <span>— 这位机械师以前开过这辆车。</span></li>
+<li>We began the meeting at two and finished at three. <span>— 我们两点开始开会，三点结束。</span></li>
+<li>The ball broke the window, and the window was broken. <span>— 球打破了窗户，窗户破了。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜看左边的结构词，选过去式还是过去分词</h3><p>同一个动词的第二栏和第三栏可能不同，所以不能只看中文意思选形。先看它左边有没有 <b>have/has</b> 或 <b>be</b>。完整路线一：只讲过去发生的一件事，用 <b>主语 + 过去式</b>，如 She <b>wrote</b> a note yesterday。完整路线二：讲过去动作对现在的影响，用 <b>主语 + have/has + 过去分词</b>，如 She has <b>written</b> a note。完整路线三：主语承受动作，用 <b>be + 过去分词</b>，如 The note was <b>written</b> yesterday。</p>
+<p class="note why">为什么 was wrote 不对？was 是 be 的过去式，它只负责交代「过去」，后面的被动部分仍要由过去分词 written 承担，所以是 <b>was written</b>。为什么 Did you wrote 也不对？Did 已经扛走过去标记，后面反而要回到原形：<b>Did you write?</b> 三个位置分别是「过去式 / 过去分词 / 原形」，不能混。</p>
+<p class="note warning">典型错误：✗ The notice was wrote yesterday. → The notice was <b>written</b> yesterday.；✗ She has went to the office. → She has <b>gone</b> to the office.；✗ Did you saw the noticeboard? → Did you <b>see</b> the noticeboard?</p>
+<ul class="examples" id="examples-03">
+<li>Mia wrote a shopping list in her notebook. <span>— 米娅在笔记本里写了一张购物清单。</span></li>
+<li>Mia has written a shopping list, so we can go now. <span>— 米娅已经写好购物清单，我们可以走了。</span></li>
+<li>The shopping list was written in pencil. <span>— 那张购物清单是用铅笔写的。</span></li>
+<li>Did you see the picture above the bookcase? <span>— 你看见书柜上方那幅画了吗？</span></li>
+<li>The engineer has gone to the factory. <span>— 工程师去工厂了，人还没回来。</span></li>
+<li>The engineer went to the factory an hour ago. <span>— 工程师一小时前去了工厂。</span></li>
+<li>This old chair was made by my uncle. <span>— 这把旧椅子是我叔叔做的。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part2">Unit 25 · What are you doing tomorrow?（现在进行时表示将来）</h2></div><section class="knowledge"><h3>知识点 A｜am/is/are + 动词-ing：已经安排好的将来</h3><p>现在进行时除了说「此刻正在做」，还能说「将来已经安排好要做」。说话人通常已经和别人约好，或已经确定时间、地点、票或约会。<b>主语 + am/is/are + 动词-ing + 将来时间</b>，如 I <b>am meeting</b> Mia tonight。将来时间也可以从对话上下文看出，不一定每次都说 tomorrow。</p>
+<p class="note warning">否定公式：<b>主语 + am/is/are not + 动词-ing + 将来时间</b>。疑问公式：<b>Am/Is/Are + 主语 + 动词-ing + 将来时间？</b> 例如 She isn't working tomorrow. / Are you meeting your teacher on Friday? be 必须跟着主语变化：I 用 am，he/she/it 用 is，其余用 are；主要动词用 -ing。典型错误：✗ Tonight I am meet Mia. → Tonight I am <b>meeting</b> Mia.；✗ I meeting Mia tonight. → I <b>am meeting</b> Mia tonight.</p>
+<p class="note why">为什么个人安排不直接用 I meet Mia tonight？本单元里，一般现在时主要表示惯例或公共时刻表；个人已经约好的事走 be doing 路线。对照同一件事：<b>I meet Mia every Friday.</b> 是每周五的惯例；<b>I am meeting Mia this Friday.</b> 是本周五已经约好的安排。人物没变，说话人想表达的意思变了，结构也跟着变。</p>
+<ul class="examples" id="examples-04">
+<li>I am meeting my friends in the library tonight. <span>— 我今晚约了朋友在图书馆见面。</span></li>
+<li>She is seeing the doctor tomorrow morning. <span>— 她明天上午约了医生。</span></li>
+<li>We are having a party at the weekend. <span>— 我们周末要办一场聚会。</span></li>
+<li>Are you studying engineering next year? <span>— 你明年要学工程学吗？</span></li>
+<li>He isn't working on Sunday. <span>— 他星期天不上班。</span></li>
+<li>What are you doing tomorrow afternoon? <span>— 你明天下午有什么安排？</span></li>
+<li>My parents are staying with us next week. <span>— 我父母下周要来和我们住。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜时刻表用一般现在时：车几点走、课几点结束</h3><p>火车、公交、课程、电影等按公开时刻表运行的事情，谈将来也用一般现在时。肯定句：<b>主语 + 动词原形/动词-s + 时刻</b>。I/we/you/they 和复数主语用原形；he/she/it 和单数主语要加 -s，如 The last bus <b>leaves</b> at 10.30。疑问句：<b>What time + do/does + 主语 + 动词原形？</b> 单数主语用 does，而主要动词回原形 leave。</p>
+<p class="note warning">为什么要回原形？does 已经表示单数第三人称，也就是「一个人或一样东西」的主语；leave 再加 -s 就重复了。典型错误：✗ What time does the last bus leaves? → What time does the last bus <b>leave</b>?；✗ What time the last bus leaves? → What time <b>does</b> the last bus <b>leave</b>?</p>
+<p class="note compare">并排看两套完整路径：<b>We are leaving at 8 tomorrow.</b> 是我们自己的出发安排；<b>The train leaves at 8.</b> 是时刻表上的班次。问「你几点走」是 What time <b>are you leaving</b>?；问「火车几点走」是 What time <b>does the train leave</b>? 一个是人的安排，一个是公共时刻表，不要把两套问法混搭。</p>
+<ul class="examples" id="examples-05">
+<li>The last bus leaves at half past ten. <span>— 末班公交十点半发车。</span></li>
+<li>What time does the film start? <span>— 电影几点开始？</span></li>
+<li>Our English course finishes on Friday. <span>— 我们的英语课程星期五结束。</span></li>
+<li>The supermarket opens at eight tomorrow morning. <span>— 超市明天早上八点开门。</span></li>
+<li>Does the train stop at our station? <span>— 这班火车在我们这站停吗？</span></li>
+<li>The museum closes at five this afternoon. <span>— 博物馆今天下午五点关门。</span></li>
+<li>We are leaving at seven, and our train leaves at half past seven. <span>— 我们七点出发，火车七点半开。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part3">Unit 26 · I'm going to ...（打算与眼前迹象）</h2></div><section class="knowledge"><h3>知识点 A｜am/is/are going to + 动词原形：已经有这个打算</h3><p>说话人在开口前已经决定要做某事，可以用 <b>主语 + am/is/are going to + 动词原形</b>。be 仍按主语变化：I am，he/she/it is，we/you/they are。<b>going to 后面的动词用原形</b>，如 I am going to <b>buy</b> some notebooks. 这里的 to 是结构的一部分，不是「去到某地」的 to。</p>
+<p class="note formula">否定公式：<b>主语 + am/is/are not going to + 动词原形</b>。疑问公式：<b>Am/Is/Are + 主语 + going to + 动词原形？</b> 例如 We aren't going to eat out tonight. / Are you going to study engineering? 为什么 ✗ I am going to buying 不对？因为 buying 是 -ing 形，而 going to 后只放原形 buy。为什么 ✗ I going to buy 也不对？因为漏掉了 I 需要的 am。</p>
+<p class="note compare">对照「打算」和「安排」：<b>I am going to buy a bookcase.</b> 是我已有购买意图，不一定订了日期；<b>I am buying the bookcase on Friday.</b> 是星期五购买这件事已经排进日程。两条路都正确，但 going to 后面接原形，现在进行时的 be 后面接 -ing，不能混成 ✗ I am going to buying。</p>
+<ul class="examples" id="examples-06">
+<li>I am going to buy some notebooks for my students. <span>— 我打算给学生买些笔记本。</span></li>
+<li>She is going to study engineering at university. <span>— 她打算在大学学工程学。</span></li>
+<li>We are going to move the sofa next weekend. <span>— 我们打算下周末搬沙发。</span></li>
+<li>Are you going to invite your teacher to the party? <span>— 你打算邀请老师参加聚会吗？</span></li>
+<li>He isn't going to watch TV this evening. <span>— 他今晚不打算看电视。</span></li>
+<li>What are you going to wear for the interview? <span>— 你面试打算穿什么？</span></li>
+<li>I am going to be a mechanic when I leave school. <span>— 我毕业后打算当机械师。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜眼前有迹象：某事眼看就要发生</h3><p>be going to 还能表示「根据眼前看到的情况，某事很可能马上要发生」。句式仍是 <b>主语 + am/is/are going to + 动词原形</b>。先找眼前的证据，再作判断：乌云、快要倒的东西、已经快到的时间，都是证据。</p>
+<p>例如：<b>Look at those dark clouds! It is going to rain.</b> 说话人不是凭空猜天气，而是看见乌云后判断要下雨。<b>It is nine o'clock and I am not ready. I am going to be late.</b> 证据是时间已到而自己还没准备好。为什么不能用 ✗ It going to rain？it 是单数第三人称，前面必须有 is；为什么不能说 ✗ It is going to raining？going to 后必须用原形 rain。</p>
+<p>和 Unit 27 的 will 对比：<b>It is going to rain.</b> 更像「看，乌云就在那儿」；<b>I think it will rain later.</b> 更像「这是我的个人判断」，不一定有眼前证据。先把「眼前迹象 → be going to」和「个人判断 → I think ... will」两条路分清，后面就不容易混。</p>
+<ul class="examples" id="examples-07">
+<li>Look at those dark clouds! It is going to rain. <span>— 看那些乌云！要下雨了。</span></li>
+<li>The bookcase is not steady. It is going to fall. <span>— 书柜不稳，快要倒了。</span></li>
+<li>It is eight fifty and I am still at home. I am going to be late. <span>— 已经八点五十了，我还在家，我要迟到了。</span></li>
+<li>Look at the snow on the road. We are going to have a difficult journey. <span>— 看路上的雪，我们这一路会很难走。</span></li>
+<li>The little boy is holding too many books. He is going to drop them. <span>— 小男孩抱的书太多了，快拿不住了。</span></li>
+<li>The students are very quiet. They are going to fall asleep. <span>— 学生们非常安静，快睡着了。</span></li>
+<li>I have studied all evening. I am going to pass this test. <span>— 我学了一整晚，这次考试一定能过。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part4">Unit 27 · will/shall（1）</h2></div><section class="knowledge"><h3>知识点 A｜will + 动词原形：说将来的事实或状态</h3><p class="note formula"><b>will</b> 是帮助表达将来的助动词；助动词就是帮助主要动词搭结构的词。will 后面永远接<b>动词原形</b>，而且不随主语变化：I/you/he/she/it/we/they 全都用 will。肯定句公式：<b>主语 + will + 动词原形</b>，如 She will <b>be</b> at work tomorrow. will be 表示「将来会处于某种状态」，不能漏掉 be。</p>
+<p>它适合说不以个人安排为转移的将来事实，如年龄、天气和自然会发生的事：<b>He will be twelve in two years.</b> 两年后他自然就是十二岁，不是他预约了「变十二岁」。为什么 ✗ In two years, he is twelve 不合适？一般现在时像惯例或时刻表，不能直接把两年后的年龄说成固定日程，所以用 <b>will be</b>。</p>
+<p>缩写 <b>'ll = will</b>，如 I'll、she'll、we'll。I shall、we shall 也能表示 I will、we will，但构成一般将来时不把 shall 用在 you/he/she/it/they 前：Tom <b>will</b> be late，不用 Tom shall be。</p>
+<ul class="examples" id="examples-08">
+<li>My brother will be twelve next month. <span>— 我弟弟下个月就十二岁了。</span></li>
+<li>I will be at home this evening. <span>— 我今晚会在家。</span></li>
+<li>The weekend will be busy for us. <span>— 我们这个周末会很忙。</span></li>
+<li>You will feel better after a good night's sleep. <span>— 好好睡一觉后，你会感觉好些。</span></li>
+<li>The birds will eat this bread. <span>— 鸟会吃这些面包。</span></li>
+<li>Next year she will study at a different school. <span>— 明年她会在另一所学校学习。</span></li>
+<li>We shall see the results tomorrow. <span>— 我们明天会看到结果。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜will 的否定与疑问：won't 和 Will 开头</h3><p class="note formula">否定公式：<b>主语 + will not / won't + 动词原形</b>。won't 是 will not 的缩写，拼写是 w-o-n-'-t。所有人称都用 won't，如 I won't go、she won't go。疑问公式：<b>Will + 主语 + 动词原形 + 其他？</b> 简短回答是 Yes, I will. / No, she won't.</p>
+<p class="note warning">为什么问句不再加 do？will 自己就是助动词，已经能承担疑问结构；do 和 will 不叠用。典型错误：✗ Do you will be at school tomorrow? → <b>Will you be</b> at school tomorrow?；✗ She will not comes. → She will not <b>come</b>. will 或 won't 后面都只接原形。</p>
+<p class="note compare">对照一般现在时和将来时：<b>Do you work here?</b> 问你现在是否在这里工作；<b>Will you work here tomorrow?</b> 问你明天是否会在这里工作。<b>She doesn't work on Sundays.</b> 说周日惯例；<b>She won't work this Sunday.</b> 说本周日这一次不会发生。助动词不同，时间视角也不同。</p>
+<ul class="examples" id="examples-09">
+<li>Will you be at school tomorrow? <span>— Yes, I will. — 你明天会在学校吗？会。</span></li>
+<li>Will the exam be difficult? <span>— 考试会难吗？</span></li>
+<li>She won't be at home this afternoon. <span>— 她今天下午不会在家。</span></li>
+<li>I won't forget your birthday. <span>— 我不会忘记你的生日。</span></li>
+<li>Will they come to the party next weekend? <span>— 他们下周末会来参加聚会吗？</span></li>
+<li>We won't sleep if we drink coffee now. <span>— 如果现在喝咖啡，我们会睡不着的。</span></li>
+<li>Will the supermarket be open on Sunday? <span>— No, it won't. — 超市星期天会开门吗？不会。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜I think ... will / I don't think ... will：说个人判断</h3><p>说话人想表达「我认为将来会……」时，常用 <b>I think + 主语 + will + 动词原形</b>，如 I think she <b>will pass</b> the exam. pass 在这里仍是原形，因为紧跟在 will 后。想表达「我认为将来不会……」，本单元常用 <b>I don't think + 主语 + will + 动词原形</b>，如 I <b>don't think</b> it <b>will rain</b>. 否定落在 think 上，意思仍是「我认为不会下雨」。</p>
+<p>疑问可以问 <b>Do you think + 主语 + will + 动词原形？</b> 如 Do you think the exam will be difficult? 这条路的重点不是时间安排，而是说话人的判断：我觉得、我猜、我预计。为什么要保留 will？因为从句说的是将来；为什么 will 后用 rain 而不是 raining？因为 will 后面只接原形。</p>
+<p class="note warning">典型错误：✗ I don't think it will raining. → I don't think it will <b>rain</b>.；✗ I don't think it won't rain. 若想表达「我认为不会下雨」，本单元用 I <b>don't think it will</b> rain，不在 think 和 rain 前各放一次否定。</p>
+<ul class="examples" id="examples-10">
+<li>I think our teacher will like this picture. <span>— 我觉得我们老师会喜欢这幅画。</span></li>
+<li>I don't think it will snow tonight. <span>— 我觉得今晚不会下雪。</span></li>
+<li>Do you think she will pass the exam? <span>— 你觉得她会通过考试吗？</span></li>
+<li>I think the new student will enjoy our music class. <span>— 我觉得新同学会喜欢我们的音乐课。</span></li>
+<li>I don't think the shop will be open at midnight. <span>— 我觉得这家商店午夜不会营业。</span></li>
+<li>Do you think we will win the game? <span>— 你觉得我们会赢这场比赛吗？</span></li>
+<li>I think this lamp will look good beside the sofa. <span>— 我觉得这盏灯放在沙发旁会好看。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part5">Unit 28 · will/shall（2）</h2></div><section class="knowledge"><h3>知识点 A｜I'll + 动词原形：此刻临时决定或主动帮忙</h3><p>如果事情不是事先安排好的，而是说话人<b>在这一刻刚决定</b>，常用 <b>I'll + 动词原形</b>。例如电话响了，你看到朋友正忙，马上说 <b>I'll answer it.</b>：我现在决定由我来接。看到别人拿重物时说 <b>I'll carry it for you.</b>：我主动提出帮忙。I'll 是 I will 的缩写，后面仍用原形 answer、carry。</p>
+<p class="note compare">临时决定还常用 <b>I think I'll + 动词原形</b>（我想我会……）和 <b>I don't think I'll + 动词原形</b>（我想我不会……），如 I'm tired. I think I'll go to bed. 为什么不说 ✗ I answer it？一般现在时像经常如此，不能准确表示此刻刚做的决定；为什么不说 ✗ I'll to answer it？will 后直接用原形，不加 to。</p>
+<p class="note compare">对照事先决定与临时决定：昨天已经决定要早睡，可以说 <b>I am going to go to bed early tonight.</b>；现在突然觉得累，才决定早睡，就说 <b>I think I'll go to bed early tonight.</b> 同一件事，决定发生的时间不同，选择的路径不同。</p>
+<ul class="examples" id="examples-11">
+<li>The phone is ringing. I'll answer it. <span>— 电话响了，我来接。</span></li>
+<li>Your bag looks heavy. I'll carry it for you. <span>— 你的包看起来很重，我来帮你拿。</span></li>
+<li>I am tired. I think I'll go to bed early. <span>— 我累了，我想我会早点睡。</span></li>
+<li>It is a nice afternoon. I think I'll sit outside. <span>— 下午天气很好，我想我会坐在外面。</span></li>
+<li>I forgot to call the doctor. I'll call now. <span>— 我忘了给医生打电话，我现在就打。</span></li>
+<li>I don't think I'll go out in this snowstorm. <span>— 这场暴风雪这么大，我想我不会出门。</span></li>
+<li>We need another chair. I'll get one from the living room. <span>— 我们还需要一把椅子，我去客厅拿一把。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜Shall I ... ? / Shall we ... ?：提议、帮忙和征求意见</h3><p><b>Shall I + 动词原形？</b> 用来问「我来做……好吗？」，常是在主动帮忙或征求意见：<b>Shall I open the window?</b> 不是问一个客观将来事实，而是把选择权交给对方。<b>Shall we + 动词原形？</b> 用来问「我们一起做……好吗？」：<b>Shall we go for a walk?</b> 是在邀请对方一起行动。</p>
+<p>还可以加疑问词问办法：<b>What shall I wear?</b>（我该穿什么？）、<b>Where shall we go?</b>（我们去哪儿好？）、<b>What time shall we meet?</b>（我们几点见好？）。公式里的动词都用原形，所以不能说 ✗ Shall we to meet?，要说 <b>Shall we meet?</b> shall 在这条路线里主要配 I 或 we，不用 Shall he ...? 来提这类建议。</p>
+<p class="note warning">典型错误：房间里很热，你想主动开窗时说 ✗ Do I open the window? → <b>Shall I open the window?</b> Do I open 像问「我通常开不开」，不能表达此刻主动帮忙。回答可以是 Yes, please.；如果电话响了，也可以回应 No, it's OK. <b>I'll answer it.</b>：不必麻烦你，我刚决定由我来接。</p>
+<ul class="examples" id="examples-12">
+<li>It is warm in here. Shall I open the window? <span>— 这里很热，我打开窗户好吗？</span></li>
+<li>Shall I phone the restaurant for you? <span>— Yes, please. — 要我帮你给餐厅打电话吗？好的，麻烦你。</span></li>
+<li>Shall we eat out tonight? <span>— 我们今晚出去吃好吗？</span></li>
+<li>It is a lovely day. Shall we walk to the seaside? <span>— 天气真好，我们走到海边好吗？</span></li>
+<li>What shall I wear to the party? <span>— 我参加聚会该穿什么？</span></li>
+<li>Where shall we put this new lamp? <span>— 我们把这盏新灯放哪儿好？</span></li>
+<li>Let's meet tomorrow. What time shall we meet? <span>— 我们明天见面吧，几点见好？</span></li>
+</ul></section></section><section class="unit exercise"><div class="unit-heading"><h2 id="part6">找错短文｜The University Open Day</h2></div><p class="essay-intro">先读懂这件为大学开放日做准备的小事，再找出需要改的地方。不必改每一句。</p><div class="essay"><p>Because I have study engineering for a year, my teacher asked me to help at our university open day. My friend Mia has never ate seafood, but she wants to try the food in the café. When I arrived this afternoon, several students were reading the notice that was wrote yesterday. While we were preparing the room, the librarian brought us two textbooks.</p><p>Tonight I am meet Mia and two other students in the library to finish the welcome desk. We have booked the small computer room for eight o'clock. "What time the last bus leaves?" Mia asked. I checked my phone: it leaves at 10.30, so we must leave before then. Yesterday I made a decision: I am going to buying some new notebooks for the welcome desk tomorrow. Mia's little brother enjoys science. In two years, he is twelve, but he already knows the names of all the planets.</p><p>Mia wants him to visit the science room tomorrow. "Do you will be at school tomorrow?" she asked him. He promised to come and wear his heavy boots. The weather may cause a problem. Look at those dark clouds! It going to rain before the guests arrive. If the temperature rises, I don't think it will snowing. Either way, we may have only a few visitors.</p><p>Mia's phone is ringing. She is looking for her notebook, so I answer it. It is warm in this little office. Do I open the window? After that, I will move the lamp and two chairs into the hallway. This time tomorrow, I will be welcoming visitors at the main gate. I hope the day goes well.</p></div><section class="complex-guide"><h3>复杂句简讲｜只看句子怎样连起来</h3><ul class="complex-list">
+<li>Because I have study engineering for a year, my teacher asked me to help at our university open day. <span>— because 从句解释老师为什么找我帮忙；主句说老师请我协助大学开放日。</span></li>
+<li>When I arrived this afternoon, several students were reading the notice that was wrote yesterday. <span>— when 从句交代我到达的时间；主句说几名学生当时正在看通知；that 从句补充说明是哪一张通知。</span></li>
+<li>While we were preparing the room, the librarian brought us two textbooks. <span>— while 从句交代我们正在准备教室这段时间；主句说图书管理员在这期间拿来了两本课本。</span></li>
+<li>Look at those dark clouds! It going to rain before the guests arrive. <span>— 前一句让对方看乌云；后一句说将要下雨，before 从句划出「客人到达之前」这个时间范围。</span></li>
+<li>If the temperature rises, I don't think it will snowing. <span>— if 从句提出气温上升这个条件；主句说在这个条件下，我对是否会下雪作出判断。</span></li>
+</ul></section></section><section class="answers"><button id="next" type="button">查看下一处解析</button><div aria-live="polite"><article hidden><b>Unit 24 · A</b><p>原句：Because I have study engineering for a year, my teacher asked me to help at our university open day.</p><p>可以改成：Because I have studied engineering for a year, my teacher asked me to help at our university open day.</p><p>have 是现在完成时的助动词，后面必须接过去分词。study 是规则动词，辅音字母 + y 结尾时把 y 变 i 再加 -ed，所以用 studied。</p></article><article hidden><b>Unit 24 · B</b><p>原句：My friend Mia has never ate seafood, but she wants to try the food in the café.</p><p>可以改成：My friend Mia has never eaten seafood, but she wants to try the food in the café.</p><p>has 后必须接过去分词。eat 的三形是 eat–ate–eaten；ate 是过去式，过去分词是 eaten，所以 never 后仍要用 eaten。</p></article><article hidden><b>Unit 24 · C</b><p>原句：When I arrived this afternoon, several students were reading the notice that was wrote yesterday.</p><p>可以改成：When I arrived this afternoon, several students were reading the notice that was written yesterday.</p><p>通知承受「写」这个动作，过去时的被动结构是 was + 过去分词。write 的三形是 write–wrote–written，所以 was 后用 written，不能用过去式 wrote。</p></article><article hidden><b>Unit 25 · A</b><p>原句：Tonight I am meet Mia and two other students in the library to finish the welcome desk.</p><p>可以改成：Tonight I am meeting Mia and two other students in the library to finish the welcome desk.</p><p>今晚见面是已经约好的安排，用现在进行时表示将来：am/is/are + 动词-ing。am 已经正确，meet 要改成 meeting。</p></article><article hidden><b>Unit 25 · B</b><p>原句："What time the last bus leaves?" Mia asked.</p><p>可以改成："What time does the last bus leave?" Mia asked.</p><p>末班公交属于公共时刻表，问发车时间用 What time does + 主语 + 动词原形？单数主语 bus 需要 does；does 出现后，leaves 要回原形 leave。</p></article><article hidden><b>Unit 26 · A</b><p>原句：Yesterday I made a decision: I am going to buying some new notebooks for the welcome desk tomorrow.</p><p>可以改成：Yesterday I made a decision: I am going to buy some new notebooks for the welcome desk tomorrow.</p><p>昨天已经决定买笔记本，是事先已有的打算，用 am going to + 动词原形。going to 后面必须接 buy，不能接 -ing 形的 buying。</p></article><article hidden><b>Unit 26 · B</b><p>原句：Look at those dark clouds! It going to rain before the guests arrive.</p><p>可以改成：Look at those dark clouds! It is going to rain before the guests arrive.</p><p>乌云是眼前迹象，用 be going to 表示眼看要发生。it 是单数第三人称，需要 is；原句漏掉了 is。</p></article><article hidden><b>Unit 27 · A</b><p>原句：In two years, he is twelve, but he already knows the names of all the planets.</p><p>可以改成：In two years, he will be twelve, but he already knows the names of all the planets.</p><p>两年后的年龄是将来自然成立的事实，不取决于个人安排，用 will be。be 是动词原形，放在 will 后。</p></article><article hidden><b>Unit 27 · B</b><p>原句："Do you will be at school tomorrow?" she asked him.</p><p>可以改成："Will you be at school tomorrow?" she asked him.</p><p>will 自己就是助动词，疑问句直接把 Will 提到主语前：Will + 主语 + 动词原形？不能再把 Do 和 will 叠用。</p></article><article hidden><b>Unit 27 · C</b><p>原句：If the temperature rises, I don't think it will snowing.</p><p>可以改成：If the temperature rises, I don't think it will snow.</p><p>I don't think ... will ... 用来表达「我认为不会……」。will 后面永远接动词原形，所以用 snow，不能用 snowing。</p></article><article hidden><b>Unit 28 · A</b><p>原句：She is looking for her notebook, so I answer it.</p><p>可以改成：She is looking for her notebook, so I'll answer it.</p><p>看到米娅正找笔记本，说话人此刻才临时决定由自己接电话，用 I'll + 动词原形。I answer 像经常性的做法，不能表达这个临时决定。</p></article><article hidden><b>Unit 28 · B</b><p>原句：Do I open the window?</p><p>可以改成：Shall I open the window?</p><p>说话人此刻主动提出帮大家开窗，用 Shall I + 动词原形？意思是「我来开窗好吗」。Do I open 像问平常是否开窗，不符合这个情境。</p></article></div></section></main><script>const b=document.querySelector("#next"),rows=[...document.querySelectorAll("article")];let i=0;b.onclick=()=>{if(i>=rows.length)return;rows[i++].hidden=false;if(i===rows.length){b.disabled=true;b.textContent="解析已全部展开";}};</script>
+<script>
+const progress=document.querySelector('.reading-progress span');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+</script></html>
