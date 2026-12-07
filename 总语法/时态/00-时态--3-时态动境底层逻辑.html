@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时态 · 时/态/动/境 · 底层逻辑</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --panel:#151b23;
+    --panel-2:#1b2330;
+    --ink:#e7eef5;
+    --ink-soft:#9aa6b3;
+    --ink-faint:#69727f;
+    --line:#28313d;
+
+    --base:#2dd4bf;   /* 第一步：时×态 */
+    --r2:#60a5fa;     /* 第二步：套动词 */
+    --r3:#fbbf24;     /* 第三步：动词态 */
+    --r4:#34d399;     /* 第四步：含义推导 */
+    --r5:#c084fc;     /* 总装：四要素 */
+    --term:#818cf8;
+
+    --time:#f0a875;
+    --state:#7ab8ff;
+    --lex:#ffe0a3;
+    --sit:#c9a6ff;
+
+    --zh:#7e8794;
+    --code:#090d12;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 560px at 84% -12%, #0f2028 0%, transparent 60%),
+      radial-gradient(820px 460px at -12% 22%, #191324 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.72;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:56px 22px 120px}
+
+  .kicker{font-family:"SF Mono",Consolas,monospace;letter-spacing:.32em;text-transform:uppercase;font-size:.68rem;color:var(--ink-faint);margin-bottom:16px}
+  h1{font-size:clamp(2rem,5.5vw,3rem);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+  .sub{color:var(--ink-faint);font-size:.9rem;font-family:"SF Mono",Consolas,monospace;margin-bottom:16px}
+  .lead{color:var(--ink-soft);font-size:1.02rem;max-width:66ch}
+  .lead b{color:var(--ink)}
+  .byline{margin:12px 0 0;font-size:.82rem;color:var(--ink-faint);background:var(--panel-2);border:1px dashed var(--line);border-radius:10px;padding:9px 13px}
+  .byline b{color:#a5b4fc}
+  .termhint{margin:14px 0 0;font-size:.84rem;color:var(--ink-faint);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .termhint .pill{border-radius:20px;padding:1px 10px;font-size:.78rem;font-family:"SF Mono",Consolas,monospace;border:1px solid}
+  .termhint .pill.t{color:#ffc79e;border-color:var(--time)}
+  .termhint .pill.g{color:#a9d0ff;border-color:var(--state)}
+  .termhint .pill.l{color:var(--lex);border-color:#b08d4f}
+  .termhint .pill.s{color:var(--sit);border-color:#8b6bb8}
+
+  .thesis{margin:30px 0 8px;padding:16px 20px;border-left:3px solid var(--base);background:linear-gradient(90deg,rgba(45,212,191,.09),transparent);border-radius:0 10px 10px 0;font-size:.96rem;color:var(--ink-soft)}
+  .thesis b{color:var(--base)} .thesis .q{color:var(--ink);font-weight:700}
+
+  /* 悬念案例 */
+  .hook{margin:20px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .hook .scap{font-size:.76rem;letter-spacing:.05em;color:var(--ink-faint);text-transform:uppercase;font-family:"SF Mono",Consolas,monospace;margin-bottom:10px}
+  .hook .sent{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:.98rem}
+  .hook .sent .zh{color:var(--zh);font-size:.82rem;display:block;margin-top:2px}
+  .hook .sent.bad{border-color:rgba(251,113,133,.45)}
+  .hook .sent.bad .mark{color:#fb7185;font-weight:800}
+  .hook .sent.good .mark{color:#34d399;font-weight:800}
+  .hook .note{margin-top:12px;font-size:.86rem;color:var(--ink-soft)}
+  .hook .note b{color:var(--ink)}
+  .vb{color:var(--lex);font-weight:700}
+  .tm{color:#ffc79e;font-weight:700}
+  .st{color:#a9d0ff;font-weight:700}
+
+  /* 阶梯 */
+  .ladder{position:relative;margin-top:36px}
+  .ladder::before{content:"";position:absolute;left:19px;top:8px;bottom:40px;width:2px;background:linear-gradient(var(--base),var(--r2),var(--r3),var(--r4),var(--r5));opacity:.5}
+  .step{position:relative;padding-left:56px;margin-bottom:46px}
+  .dot{position:absolute;left:6px;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;box-shadow:0 0 0 6px var(--bg),0 0 22px -4px currentColor;z-index:2}
+  .r1 .dot{background:var(--base);color:#053b34} .r2 .dot{background:var(--r2);color:#08213f}
+  .r3 .dot{background:var(--r3);color:#3a2c00} .r4 .dot{background:var(--r4);color:#053d2b} .r5 .dot{background:var(--r5);color:#2f0f4a}
+  .step h2{margin:0 0 4px;font-size:1.24rem;font-weight:750;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .r1 h2 .tag{color:var(--base)} .r2 h2 .tag{color:var(--r2)} .r3 h2 .tag{color:var(--r3)} .r4 h2 .tag{color:var(--r4)} .r5 h2 .tag{color:var(--r5)}
+  .sectlead{color:var(--ink-soft);font-size:.95rem;margin:8px 0 0;max-width:64ch}
+  .sectlead b{color:var(--ink)}
+
+  .sum{margin-top:14px;padding:11px 15px 11px 17px;border-radius:0 10px 10px 0;font-size:.89rem;color:var(--ink-soft)}
+  .r1 .sum{border-left:3px solid var(--base);background:rgba(45,212,191,.06)}
+  .r2 .sum{border-left:3px solid var(--r2);background:rgba(96,165,250,.06)}
+  .r3 .sum{border-left:3px solid var(--r3);background:rgba(251,191,36,.06)}
+  .r4 .sum{border-left:3px solid var(--r4);background:rgba(52,211,153,.06)}
+  .r5 .sum{border-left:3px solid var(--r5);background:rgba(192,132,252,.06)}
+  .sum b{color:var(--ink)}
+  .callout{margin:12px 0;padding:12px 15px;border-radius:10px;background:var(--panel-2);border:1px dashed var(--line);font-size:.89rem;color:var(--ink-soft)}
+  .callout b{color:var(--ink)}
+
+  details.term{margin:12px 0;border:1px solid var(--line);border-left:3px solid var(--term);border-radius:10px;background:rgba(129,140,248,.05);overflow:hidden}
+  details.term>summary{cursor:pointer;padding:11px 15px;font-size:.88rem;font-weight:650;color:#a5b4fc;list-style:none;display:flex;align-items:center;gap:9px;user-select:none;transition:background .15s}
+  details.term>summary::-webkit-details-marker{display:none}
+  details.term>summary .caret{transition:transform .2s;color:var(--term);font-size:.72rem}
+  details.term[open]>summary .caret{transform:rotate(90deg)}
+  details.term>summary:hover{background:rgba(129,140,248,.09)}
+  .tbody{padding:4px 16px 15px;font-size:.87rem;color:var(--ink-soft);border-top:1px solid var(--line)}
+  .tbody b{color:var(--ink)} .tbody p{margin:10px 0 0} .tbody p:first-child{margin-top:12px}
+  .tbody code{font-family:"SF Mono",Consolas,monospace;color:#8ce99a;font-size:.85rem}
+
+  /* 16宫格矩阵 */
+  .matrix{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:16px}
+  table.mx{border-collapse:collapse;width:100%;min-width:720px;font-size:.84rem}
+  table.mx th,table.mx td{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:center}
+  table.mx thead th{background:var(--panel-2);color:var(--ink);font-size:.74rem;font-family:"SF Mono",Consolas,monospace}
+  table.mx thead th.st1{color:#7ec8a0} table.mx thead th.st2{color:#7ab8ff} table.mx thead th.st3{color:#ffce7a} table.mx thead th.st4{color:#c9a6ff}
+  table.mx thead th .zh{display:block;font-size:.72rem;color:var(--ink-soft);font-family:"Segoe UI","PingFang SC",sans-serif;font-weight:600}
+  table.mx tbody th{background:var(--panel-2);color:#ffc79e;font-family:"SF Mono",Consolas,monospace;font-weight:800;text-align:left;white-space:nowrap;font-size:.78rem}
+  table.mx td{color:var(--ink)}
+  table.mx td code{font-family:"SF Mono",Consolas,monospace;color:var(--lex);font-size:.82rem;font-weight:700}
+  table.mx tr:last-child th,table.mx tr:last-child td{border-bottom:0}
+  table.mx th:last-child,table.mx td:last-child{border-right:0}
+  table.mx td.hl{background:rgba(192,132,252,.12);outline:1px solid rgba(192,132,252,.5);outline-offset:-1px}
+  table.mx tbody tr.hlrow th{background:rgba(240,168,117,.14)}
+  .mxcap{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.82rem;color:var(--ink-soft)}
+  .mxcap b{color:var(--ink)}
+
+  /* 等式卡片 */
+  .eq{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 14px;margin:14px 0;text-align:center}
+  .eq .eqno{display:inline-block;font-family:"SF Mono",Consolas,monospace;font-size:.66rem;letter-spacing:.14em;color:var(--ink-faint);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-bottom:10px}
+  .eqline{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+  .part{border-radius:10px;padding:9px 14px;min-width:86px}
+  .part .w{font-family:"SF Mono",Consolas,monospace;font-weight:800;font-size:1.02rem;display:block}
+  .part .lbl{display:block;font-size:.7rem;margin-top:4px;font-weight:600}
+  .part.whole{background:rgba(231,238,245,.06);border:1px solid rgba(231,238,245,.25);color:var(--ink)}
+  .part.whole .lbl{color:var(--ink-soft)}
+  .part.t{background:rgba(240,168,117,.13);border:1px solid var(--time);color:#ffc79e}
+  .part.g{background:rgba(122,184,255,.1);border:1px solid rgba(122,184,255,.55);color:#a9d0ff}
+  .part.l{background:rgba(255,224,163,.09);border:1px solid rgba(255,224,163,.5);color:var(--lex)}
+  .part.tg{background:linear-gradient(135deg,rgba(240,168,117,.12),rgba(122,184,255,.1));border:1px solid rgba(169,208,255,.5);color:#cfe3ff}
+  .op{align-self:center;font-family:"SF Mono",Consolas,monospace;font-weight:800;font-size:1.15rem;color:var(--ink-faint)}
+  .eq .note{display:block;font-size:.78rem;color:var(--ink-faint);margin-top:10px}
+  .eq .note b{color:var(--ink-soft)}
+  .eqchain{display:flex;flex-direction:column;gap:0}
+  .eqarrow{text-align:center;color:var(--ink-faint);font-size:.8rem;margin:2px 0;font-family:"SF Mono",Consolas,monospace}
+
+  /* 动词态三型 */
+  .three{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}
+  .t3{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;flex-wrap:wrap}
+  .t3 .k{flex:0 0 110px;font-family:"SF Mono",Consolas,monospace;font-weight:800;font-size:.82rem;color:var(--lex)}
+  .t3 .shape{flex:0 0 130px;font-size:1rem;letter-spacing:2px;color:#7ab8ff}
+  .t3 .ex{flex:1;min-width:180px;font-size:.85rem;color:var(--ink-soft)}
+  .t3 .ex .zh{color:var(--zh);font-size:.79rem;display:block}
+
+  /* 线段圆点推导 */
+  .mix{display:flex;flex-direction:column;gap:10px;margin:16px 0 6px}
+  .mixrow{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;flex-wrap:wrap}
+  .mixrow .who{flex:0 0 190px;font-family:"SF Mono",Consolas,monospace;font-weight:800;font-size:.88rem}
+  .mixrow .give{flex:0 0 110px;font-size:.84rem;color:var(--ink-soft)}
+  .mixrow .pic{flex:1;min-width:170px;display:flex;align-items:center;gap:6px}
+  .mixrow .kind{flex:0 0 96px;text-align:right;font-size:.84rem;font-weight:700}
+  .bar{height:10px;border-radius:5px;background:#38bdf8;flex:0 0 150px}
+  .dotp{width:12px;height:12px;border-radius:50%;background:#38bdf8;flex:0 0 12px}
+  .dots{display:flex;gap:14px}
+  .mixrow.a .who{color:#a9d0ff}.mixrow.a .kind{color:#a9d0ff}
+  .mixrow.b .who{color:var(--lex)}.mixrow.b .kind{color:var(--lex)}
+  .mixrow.c{border-color:rgba(192,132,252,.55);background:rgba(192,132,252,.07)}
+  .mixrow.c .who{color:var(--sit)}.mixrow.c .kind{color:var(--sit)}
+  .mixop{text-align:center;font-family:"SF Mono",Consolas,monospace;font-weight:800;color:var(--ink-faint);font-size:1rem;margin:-4px 0}
+  .reveal{margin-top:14px;background:var(--code);border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:14px 16px}
+  .reveal .en{font-size:1.05rem}
+  .reveal .wrong{color:#fb7185;font-size:.86rem;margin-top:6px}
+  .reveal .right{color:#8ce99a;font-size:.92rem;margin-top:4px;font-weight:700}
+  .reveal .zh{color:var(--zh);font-size:.82rem;margin-top:6px}
+
+  /* 四要素表 */
+  table.tgls{border-collapse:collapse;width:100%;min-width:680px;font-size:.85rem}
+  .tgls-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:16px}
+  table.tgls th,table.tgls td{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center}
+  table.tgls thead th{background:var(--panel-2);font-family:"SF Mono",Consolas,monospace;font-size:.74rem;color:var(--ink-faint)}
+  table.tgls tbody th{background:var(--panel-2);text-align:left;white-space:nowrap;font-size:.84rem}
+  table.tgls tbody th small{display:block;font-family:"SF Mono",Consolas,monospace;font-size:.68rem;color:var(--ink-faint);font-weight:400}
+  table.tgls tr.tt th{color:#ffc79e} table.tgls tr.gg th{color:#a9d0ff}
+  table.tgls tr.ll th{color:var(--lex)} table.tgls tr.ss th{color:var(--sit)}
+  table.tgls td{color:var(--ink)}
+  table.tgls td small{display:block;color:var(--zh);font-size:.74rem}
+  table.tgls td.pick{background:rgba(192,132,252,.12);outline:1px solid rgba(192,132,252,.5);outline-offset:-1px;font-weight:700}
+  table.tgls tr:last-child th,table.tgls tr:last-child td{border-bottom:0}
+  table.tgls th:last-child,table.tgls td:last-child{border-right:0}
+  .io{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.84rem;color:var(--ink-soft)}
+  .io .b{border:1px solid var(--line);border-radius:10px;padding:8px 13px;background:var(--panel)}
+  .io .b b{color:var(--ink)}
+
+  /* 基因密码 */
+  .gene{background:var(--code);border:1px solid rgba(192,132,252,.5);border-radius:14px;padding:20px 16px;margin:18px 0;text-align:center}
+  .gene .cap{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-family:"SF Mono",Consolas,monospace;color:var(--ink-faint);margin-bottom:12px}
+  .gene .code{font-family:"SF Mono",Consolas,monospace;font-size:clamp(1.3rem,4.5vw,1.9rem);font-weight:800;letter-spacing:.06em}
+  .gene .code .t{color:#ffc79e}.gene .code .g{color:#a9d0ff}.gene .code .l{color:var(--lex)}.gene .code .s{color:var(--sit)}
+  .gene .code .arr{color:var(--ink-faint);font-weight:400;margin:0 8px}
+  .gene .decode{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.78rem}
+  .gene .decode span{border-radius:20px;padding:2px 12px;border:1px solid}
+  .gene .decode .t{color:#ffc79e;border-color:var(--time)}
+  .gene .decode .g{color:#a9d0ff;border-color:var(--state)}
+  .gene .decode .l{color:var(--lex);border-color:#b08d4f}
+  .gene .decode .s{color:var(--sit);border-color:#8b6bb8}
+
+  /* 流水线 */
+  .flow{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+  .qnode{display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .qnode .qq{flex:0 0 26px;height:26px;border-radius:7px;background:var(--panel-2);display:grid;place-items:center;font-family:"SF Mono",Consolas,monospace;font-weight:800;font-size:.8rem;color:var(--ink-soft)}
+  .qnode .body{flex:1} .qnode .ask{font-weight:650;margin-bottom:3px}
+  .qnode .arm{font-size:.88rem;margin-top:2px;color:var(--ink-soft)} .qnode .arm b{font-weight:700}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:.82rem}
+  footer b{color:var(--ink-soft)}
+  footer a{color:#a5b4fc;text-decoration:none}
+
+  @media (max-width:560px){
+    .step{padding-left:48px}
+    .mixrow .who{flex-basis:100%}
+    .mixrow .kind{flex-basis:auto;text-align:left}
+    .t3 .k{flex-basis:90px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">英语语法新思维 · 底层逻辑 · 4.1</div>
+    <h1>时态：时 / 态 / 动 / 境</h1>
+    <div class="sub">tense × aspect × lexical properties → situation</div>
+    <p class="lead">时态不是 16 条要背的规则，而是一台<b>四零件的组装机</b>：<b class="tm">时</b>（什么时候）×<b class="st">态</b>（怎样看动作的完成程度）拼出语法形式，再撞上动词自己的<b style="color:var(--lex)">脾气</b>（状态？延续？短暂？），最后输出一个<b style="color:var(--sit)">事件情境</b>（延续／重复／单一）。这一页把原书的逻辑图重排成一条可以顺着走的推导链。</p>
+    <div class="byline">✍️ <b>本页整理自张满胜《英语语法新思维》4.1 节：</b>作者和美国外教聊时态，发现母语者根本不知道 "the present perfect tense" 这个术语，却用得地道——促使他挖出术语背后的四层构造。</div>
+    <div class="termhint">四个坐标：<span class="pill t">T 时</span><span class="pill g">G 语法态</span><span class="pill l">L 动词态</span><span class="pill s">S 情境</span></div>
+  </header>
+
+  <div class="thesis">
+    <b>全篇要破解的一个句子：</b><span class="q">I have been coming to Beijing for 14 years.</span> 它<b>不是</b>"我来北京有 14 年了"。为什么？答案不在任何一条时态规则里，而在时态的构造里——下面四步拆完，你会自己推出正确含义。
+  </div>
+
+  <div class="hook">
+    <div class="scap">先看三个句子：前两个没问题，第三个翻车了</div>
+    <div class="sent good"><span class="mark">✓</span> I have <span class="vb">learned</span> English for 14 years.<span class="zh">我学英语 14 年了。（learn 可延续，撑得起一条线）</span></div>
+    <div class="sent good"><span class="mark">✓</span> I have been <span class="vb">learning</span> English for 14 years.<span class="zh">我 14 年来一直在学英语。（同上，强调过程）</span></div>
+    <div class="sent bad"><span class="mark">✗ 误解</span> I have been <span class="vb">coming</span> to Beijing for 14 years. ≠ 我来北京有 14 年了<span class="zh">照葫芦画瓢的翻译在美国外教那里翻了车——come 和 learn 的"脾气"不一样。</span></div>
+    <div class="note">差别在哪？<b>语法形式完全相同</b>（都是 have been doing），不同的是动词本身。要讲清楚这件事，得先把"时态"拆开。</div>
+  </div>
+
+  <div class="ladder">
+
+    <!-- ===== 第一步 ===== -->
+    <section class="step r1">
+      <div class="dot">1</div>
+      <h2><span class="tag">第一步</span>时态 = 时 × 态：一张 4×4 乘法表</h2>
+      <p class="sectlead">时态是"一体两面"：既是谓语动词不可分割的形式，又由两个独立维度<b>相乘</b>而成。<b class="tm">时（tense）</b>管动作发生在什么时间——现在／过去／将来／过去将来；<b class="st">态（aspect）</b>管怎样看动作的完成程度——一般／进行／完成／完成进行。4 × 4 = 16，全部时态都在这张表里（主动语态）。</p>
+
+      <div class="matrix">
+        <table class="mx">
+          <thead>
+            <tr>
+              <th>时 ↓ ＼ 态 →</th>
+              <th class="st1"><span class="zh">一般动作</span>DO</th>
+              <th class="st2"><span class="zh">进行动作</span>BE doing</th>
+              <th class="st3"><span class="zh">完成动作</span>HAVE done</th>
+              <th class="st4"><span class="zh">完成进行动作</span>HAVE been doing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hlrow"><th>现在</th><td><code>do/does</code></td><td><code>am/is/are doing</code></td><td><code>have/has done</code></td><td class="hl"><code>have/has been doing</code></td></tr>
+            <tr><th>过去</th><td><code>did</code></td><td><code>was/were doing</code></td><td><code>had done</code></td><td><code>had been doing</code></td></tr>
+            <tr><th>将来</th><td><code>will do</code></td><td><code>will be doing</code></td><td><code>will have done</code></td><td><code>will have been doing</code></td></tr>
+            <tr><th>过去将来</th><td><code>would do</code></td><td><code>would be doing</code></td><td><code>would have done</code></td><td><code>would have been doing</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mxcap"><span><b>行管"时"，列管"态"</b>——任何时态都是"取一行 + 取一列"。</span><span>高亮格 = 本页主角 <b>have been doing</b>（现在行 × 完成进行列）。</span></div>
+
+      <div class="callout">表头 DO、BE、HAVE 用<b>大写</b>：这是还没引入"时"的纯粹语法架子。落到每一行才变出人称和时间——DO → do/does、did、will do、would do；BE → am/is/are、was/were、will be、would be；HAVE → have/has、had、will have、would have。</div>
+
+      <div class="eq">
+        <span class="eqno">等式 1</span>
+        <div class="eqline">
+          <div class="part whole"><span class="w">have been doing</span><span class="lbl">现在完成进行时态</span></div>
+          <span class="op">=</span>
+          <div class="part t"><span class="w">have</span><span class="lbl">现在时（行）</span></div>
+          <span class="op">+</span>
+          <div class="part g"><span class="w">HAVE been doing</span><span class="lbl">完成进行态（列）</span></div>
+        </div>
+        <span class="note">同一个词串，站在<b>行</b>的角度读出"现在"，站在<b>列</b>的角度读出"完成进行"。</span>
+      </div>
+
+      <div class="sum"><b>本步结论：</b>16 种时态不用背，用乘法生成。任何一个时态都能拆回"哪个时间 + 哪种看法"。</div>
+    </section>
+
+    <!-- ===== 第二步 ===== -->
+    <section class="step r2">
+      <div class="dot">2</div>
+      <h2><span class="tag">第二步</span>空架子套上具体动词</h2>
+      <p class="sectlead">16 格只是语法形式，实际说话必须作用到某个具体动词上。把 <b>come</b> 填进 <b>have been doing</b>：</p>
+
+      <div class="eqchain">
+        <div class="eq">
+          <span class="eqno">等式 2</span>
+          <div class="eqline">
+            <div class="part whole"><span class="w">have been coming</span><span class="lbl">come 的现在完成进行时</span></div>
+            <span class="op">=</span>
+            <div class="part whole"><span class="w">have been doing</span><span class="lbl">时态架子</span></div>
+            <span class="op">+</span>
+            <div class="part l"><span class="w">come</span><span class="lbl">具体动词</span></div>
+          </div>
+        </div>
+        <div class="eqarrow">↓ 把等式 1 代入等式 2</div>
+        <div class="eq">
+          <span class="eqno">等式 3</span>
+          <div class="eqline">
+            <div class="part whole"><span class="w">have been coming</span><span class="lbl">come 的现在完成进行时</span></div>
+            <span class="op">=</span>
+            <div class="part t"><span class="w">have</span><span class="lbl">时</span></div>
+            <span class="op">+</span>
+            <div class="part g"><span class="w">HAVE been doing</span><span class="lbl">语法态</span></div>
+            <span class="op">+</span>
+            <div class="part l"><span class="w">come</span><span class="lbl">动词</span></div>
+          </div>
+          <span class="note">一个具体动词的时态 = <b>三个零件</b>拼装。</span>
+        </div>
+      </div>
+
+      <div class="sum"><b>本步结论：</b>谓语的时态形式可以完全拆成"时 + 语法态 + 动词"三个独立零件——但第三个零件还藏着秘密。</div>
+    </section>
+
+    <!-- ===== 第三步 ===== -->
+    <section class="step r3">
+      <div class="dot">3</div>
+      <h2><span class="tag">第三步</span>动词自带"脾气"：语法态 ≠ 动词态</h2>
+      <p class="sectlead">第三个零件不能只写"动词"两个字。每个动词除了词义，还有<b>词义属性</b>：它是状态、是延续动作、还是短暂动作？这个属性叫<b style="color:var(--lex)">动词态（lexical aspect）</b>，与语法结构层面的<b class="st">语法态（grammatical aspect）</b>相对。</p>
+
+      <div class="three">
+        <div class="t3"><span class="k">L1 状态</span><span class="shape">▬▬▬▬▬▬</span><span class="ex">live, know, love<span class="zh">没有内部变化，一直"是"着——天然一条线</span></span></div>
+        <div class="t3"><span class="k">L2 延续动作</span><span class="shape">▬▬ ▬▬ ▬▬</span><span class="ex">run, learn, work<span class="zh">动作占住一段时间，可以一直做下去</span></span></div>
+        <div class="t3"><span class="k">L3 短暂动作</span><span class="shape">●</span><span class="ex">come, die, arrive<span class="zh">一瞬间完成，撑不成线段——只能是一个点</span></span></div>
+      </div>
+
+      <div class="eq">
+        <span class="eqno">等式 4 · 修正版</span>
+        <div class="eqline">
+          <div class="part whole"><span class="w">have been coming</span><span class="lbl">come 的现在完成进行时</span></div>
+          <span class="op">=</span>
+          <div class="part t"><span class="w">have</span><span class="lbl">时 T</span></div>
+          <span class="op">+</span>
+          <div class="part g"><span class="w">HAVE been doing</span><span class="lbl">语法态 G</span></div>
+          <span class="op">+</span>
+          <div class="part l"><span class="w">come</span><span class="lbl">动词态 L</span></div>
+        </div>
+      </div>
+      <div class="eq">
+        <span class="eqno">等式 5 · 合并版</span>
+        <div class="eqline">
+          <div class="part whole"><span class="w">have been coming</span><span class="lbl">come 的现在完成进行时</span></div>
+          <span class="op">=</span>
+          <div class="part tg"><span class="w">have been doing</span><span class="lbl">时态（时 + 语法态）</span></div>
+          <span class="op">+</span>
+          <div class="part l"><span class="w">come</span><span class="lbl">动词态</span></div>
+        </div>
+        <span class="note">把"时"和"语法态"合并回"时态"，就只剩两项：<b>时态架子 + 动词脾气</b>。</span>
+      </div>
+
+      <details class="term">
+        <summary><span class="caret">▶</span>为什么母语者不需要术语也不会用错？</summary>
+        <div class="tbody">
+          <p>因为"动词态"是<b>词义的一部分</b>：母语者学 come 这个词时，连同"来是一瞬间的事"一起内化了，就像中国人知道"死"不能"死着"。他们不需要 "lexical aspect" 这个标签，脾气已经长在词感里。</p>
+          <p>我们外语学习者往往只背了词义（come = 来），没带上词义属性，于是把 come 当 learn 一样塞进 have been doing——这正是开头那句翻车的根源。</p>
+        </div>
+      </details>
+
+      <div class="sum"><b>关键认知：</b>单看语法构成，时态 = 时 + 语法态；但要理解一个具体谓语的<b>准确含义</b>，必须算上动词态。架子的含义和动词的脾气要<b>分开分析，再相互作用</b>。</div>
+    </section>
+
+    <!-- ===== 第四步 ===== -->
+    <section class="step r4">
+      <div class="dot">4</div>
+      <h2><span class="tag">第四步</span>含义推导：线段 × 圆点 = 重复事件</h2>
+      <p class="sectlead">作者用图形表示事件在时间上的形态：<b>线段 ▬ = 延续</b>（占住一段时间），<b>圆点 ● = 短暂</b>（一瞬间完成）。现在把两个零件的含义放在一起相乘：</p>
+
+      <div class="mix">
+        <div class="mixrow a">
+          <span class="who">have been doing</span>
+          <span class="give">要求：延续</span>
+          <span class="pic"><span class="bar"></span></span>
+          <span class="kind">延续事件</span>
+        </div>
+        <div class="mixop">×</div>
+        <div class="mixrow b">
+          <span class="who">come</span>
+          <span class="give">提供：短暂</span>
+          <span class="pic"><span class="dotp"></span></span>
+          <span class="kind">单一事件</span>
+        </div>
+        <div class="mixop">＝ 点撑不成线，只能反复发生 ↓</div>
+        <div class="mixrow c">
+          <span class="who">have been coming</span>
+          <span class="give">输出：重复</span>
+          <span class="pic"><span class="dots"><span class="dotp"></span><span class="dotp"></span><span class="dotp"></span><span class="dotp"></span><span class="dotp"></span></span></span>
+          <span class="kind">重复事件</span>
+        </div>
+      </div>
+
+      <div class="callout">完成进行态 HAVE been doing 最典型的含义是"活动从过去延续到现在"（一条长线段，也可带重复意味 ▬▬ ●● ▬▬）。但 come 一次只是一个点。<b>延续的要求 × 短暂的现实</b>，唯一的出路就是<b>多次重复</b>：● ● ● ● ●。</div>
+
+      <div class="reveal">
+        <div class="en">I have been <span class="vb">coming</span> to Beijing for 14 years.</div>
+        <div class="wrong">✗ 我来北京有 14 年了。（把 come 误当延续动词）</div>
+        <div class="right">✓ 这 14 年来我常来北京／多次来北京。</div>
+        <div class="zh">同理，《遗愿清单》里的 "Thirty years I've been coming here." = "这地方我常来，都 30 年了"（省去了 for）。</div>
+      </div>
+
+      <div class="sum"><b>本步结论：</b>正确答案不是背出来的，是<b>推出来的</b>——先查架子的含义（延续），再看动词的脾气（短暂），两者相乘得到情境（重复）。这就是"进入英语思维"：不必翻译成中文，直接理解画面。</div>
+    </section>
+
+    <!-- ===== 总装 ===== -->
+    <section class="step r5">
+      <div class="dot">5</div>
+      <h2><span class="tag">总装</span>时 · 态 · 动 · 境：四要素速查</h2>
+      <p class="sectlead">把四步收拢成一张表。前三项是<b>输入</b>（谓语的构成零件），第四项"境"是三者相互作用后<b>输出的事件类型</b>。</p>
+
+      <div class="tgls-wrap">
+        <table class="tgls">
+          <thead><tr><th>要素</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+          <tbody>
+            <tr class="tt"><th>时 T<small>Tense</small></th><td class="pick">现在<small>have</small></td><td>过去<small>had</small></td><td>将来<small>will have</small></td><td>过去将来<small>would have</small></td></tr>
+            <tr class="gg"><th>态 G<small>Grammatical Aspect</small></th><td>一般动作<small>DO</small></td><td>进行动作<small>BE doing</small></td><td>完成动作<small>HAVE done</small></td><td class="pick">完成进行动作<small>HAVE been doing</small></td></tr>
+            <tr class="ll"><th>动 L<small>Lexical Aspect</small></th><td>状态<small>live</small></td><td>延续动词<small>run</small></td><td class="pick">短暂动词<small>come</small></td><td>—</td></tr>
+            <tr class="ss"><th>境 S<small>Situation</small></th><td>延续事件<small>≈ 不可数名词 ▬</small></td><td class="pick">重复事件<small>≈ 复数名词 ● ● ●</small></td><td>单一事件<small>≈ 单数名词 ●</small></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="io">
+        <span class="b"><b>输入：</b>T（何时）+ G（何种看法）+ L（动词脾气）</span>
+        <span class="b"><b>输出：</b>S（延续／重复／单一）</span>
+        <span class="b"><b>妙类比：</b>三种情境像名词的三种数——化不开的线 ≈ 不可数；一串点 ≈ 复数；一个点 ≈ 单数。</span>
+      </div>
+
+      <div class="gene">
+        <div class="cap">have been coming 的基因密码</div>
+        <div class="code"><span class="t">T1</span><span class="g">G4</span><span class="l">L3</span><span class="arr">→</span><span class="s">S2</span></div>
+        <div class="decode">
+          <span class="t">T1 现在时</span>
+          <span class="g">G4 完成进行态</span>
+          <span class="l">L3 短暂动词</span>
+          <span class="s">S2 重复事件</span>
+        </div>
+      </div>
+
+      <p class="sectlead" style="margin-top:20px"><b>以后分析任何时态句，都走这条流水线：</b></p>
+      <div class="flow">
+        <div class="qnode"><span class="qq">1</span><div class="body"><div class="ask">拆 T 和 G：查 16 格乘法表</div><div class="arm">这个谓语落在哪一行（<b class="tm">时</b>）、哪一列（<b class="st">态</b>）？架子本身的含义是什么？</div></div></div>
+        <div class="qnode"><span class="qq">2</span><div class="body"><div class="ask">看动词的 L：状态、延续还是短暂？</div><div class="arm">别只想词义，想它的<b style="color:var(--lex)">时间形状</b>——一条线还是一枚点？</div></div></div>
+        <div class="qnode"><span class="qq">3</span><div class="body"><div class="ask">相乘推出 S：延续、重复还是单一？</div><div class="arm">架子含义 × 动词脾气 = 最终画面。<b style="color:var(--sit)">矛盾处（如延续×短暂）恰恰是含义的转折点。</b></div></div></div>
+      </div>
+
+      <div class="sum"><b>英语时态的全部奥秘：</b>用法和含义 = 时、态、动、境四方面因素<b>相互作用、彼此影响</b>的结果。术语是给老师的地图，不是给母语者的规则——你推得出画面，就不需要背术语。</div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p><b>来源：</b>张满胜《英语语法新思维》4.1「英语母语人对现在完成时态的认知」——16 时态表、等式 1–5、线段/圆点图与 T/G/L/S 表的文字化重排。配套 Obsidian 笔记：英语语法新思维：底层逻辑.md。</p>
+    <p><a href="../../index.html">← 返回目录</a> · <a href="00-时态--0-推理.html">时态总览 · 基本时态理解</a> · <a href="04-现在完成进行时.html">08 · 现在完成进行时</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
