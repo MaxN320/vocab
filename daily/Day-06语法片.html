@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 06 语法片｜初级语法 Unit 29–34</title><style>
+:root{color-scheme:dark;--paper:#0f1714;--card:#18231f;--ink:#edf4f0;--muted:#a5b4ac;--accent:#58c9a4;--accent-dark:#8bddc0;--accent-soft:#20382f;--line:#304139;--blue-soft:#171f24;--warning:#efbd75;--warning-soft:#34291b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d3228 0,transparent 28rem),var(--paper);color:var(--ink);font:16px/1.82 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:20}.reading-progress span{display:block;width:0;height:100%;background:#53b895}
+main{max-width:860px;margin:auto;padding:24px clamp(18px,4vw,32px) 72px}
+a{color:var(--accent)}
+main>a{display:inline-flex;align-items:center;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:650;text-decoration:none}
+main>a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,42px);border-radius:28px;background:linear-gradient(140deg,#143c32,#216651);box-shadow:0 18px 50px rgba(0,0,0,.28);color:#fff}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-105px;top:-120px;border:42px solid rgba(255,255,255,.055);border-radius:50%;pointer-events:none}
+h1{position:relative;z-index:1;margin:0;line-height:1.25;letter-spacing:-.02em}
+h1:before{content:"90 DAYS · ENGLISH GRAMMAR";display:block;margin-bottom:20px;color:#a9d7c5;font-size:11px;font-weight:750;letter-spacing:.16em}
+h1 .day{display:block;font-size:clamp(2.8rem,9vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.055em}
+h1 .kind{display:inline-block;margin-top:15px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#d7eee4;font-size:12px;font-weight:700;letter-spacing:.12em}
+h1 .sep{display:none}
+h1 .title{display:block;max-width:680px;margin-top:14px;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:700;line-height:1.45;letter-spacing:0}
+.hero>p{position:relative;z-index:1;margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);color:#dcebe5;font-size:14px;line-height:1.85}
+nav{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.09);color:#f2faf6;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.17)}
+.unit{margin:48px 0 0}
+.unit-heading{padding:0 4px}
+.unit-heading h2{position:relative;margin:0 0 18px;padding:0 0 0 17px;border:0;color:var(--ink);font-size:clamp(1.25rem,4vw,1.65rem);font-weight:760;line-height:1.45;letter-spacing:-.02em}
+.unit-heading h2:before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:5px;background:var(--accent)}
+.knowledge{margin:0 0 20px;padding:clamp(20px,4vw,32px);border:1px solid rgba(65,85,75,.72);border-radius:22px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+h3{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--accent-dark);font-size:clamp(1.05rem,3.5vw,1.22rem);font-weight:750;line-height:1.55}
+p{margin:14px 0}
+b{color:#79d8b5;font-weight:720}
+.note{margin:16px 0;padding:13px 16px;border-left:3px solid #628d7b;border-radius:0 12px 12px 0;background:#1b2822}
+.note.formula{border-left-color:#58b596;background:var(--accent-soft)}
+.note.why{border-left-color:#719fba;background:#19262e}
+.note.compare{border-left-color:#9a8ed0;background:#252234}
+.note.warning{border-left-color:#d89b4e;background:var(--warning-soft)}
+.note.warning:before{content:"别踩坑";display:block;margin-bottom:3px;color:var(--warning);font-size:11px;font-weight:800;letter-spacing:.12em}
+ul{margin:22px 0 0;padding:0;list-style:none}
+ul.examples{padding:8px 18px 10px;border:1px solid #2d3b44;border-radius:16px;background:var(--blue-soft);counter-reset:example}
+ul.examples:before{content:"原创例句 · EXAMPLES";display:block;padding:9px 0 7px 32px;color:#9bb0bd;font-size:10px;font-weight:800;letter-spacing:.13em}
+ul.examples li{position:relative;padding:13px 0 13px 32px;border:0;counter-increment:example;color:#e7eef2;font-size:15.5px;line-height:1.65}
+ul.examples li+li{border-top:1px solid #2d3a42}
+ul.examples li:before{content:counter(example,decimal-leading-zero);position:absolute;left:0;top:15px;color:#879eac;font-size:10px;font-weight:700;letter-spacing:.02em}
+li span{display:block;margin-top:4px;color:#a9b8c0;font-size:13.5px;line-height:1.65}
+ul.concept-list{padding:6px 18px;border:1px solid var(--line);border-radius:14px;background:#1b2621}
+ul.concept-list li{padding:11px 0;list-style:none}
+ul.concept-list li+li{border-top:1px solid var(--line)}
+.exercise .unit-heading h2{padding-left:17px}
+.essay-intro{margin:0 4px 14px;color:var(--muted);font-size:14px}
+.essay{padding:clamp(21px,4vw,34px);border:1px solid #423b2e;border-radius:22px;background:#242119;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.essay p{margin:0;color:#eee8dc;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.95}
+.essay p+p{margin-top:18px;padding-top:18px;border-top:1px dashed #4a4233}
+.complex-guide{margin-top:20px;padding:clamp(20px,4vw,30px);border:1px solid #2d3e48;border-radius:22px;background:#172229}
+.complex-guide h3{border-bottom-color:#30434e;color:#9ecce0}
+ul.complex-list{padding:0;counter-reset:complex}
+ul.complex-list li{position:relative;padding:14px 0 14px 32px;counter-increment:complex;color:#dce8ed;font-size:15px}
+ul.complex-list li+li{border-top:1px solid #2d3e47}
+ul.complex-list li:before{content:counter(complex);position:absolute;left:0;top:15px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a414e;color:#c0dbe7;font-size:10px;font-weight:750}
+.answers{margin-top:22px}
+button{width:100%;min-height:52px;padding:13px 20px;border:0;border-radius:14px;background:#247e63;box-shadow:0 7px 18px rgba(23,107,86,.18);color:#fff;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .2s}
+button:hover{background:#2b9373;transform:translateY(-1px)}
+button:disabled{background:#3b4a43;box-shadow:none;cursor:default;transform:none}
+article{margin:12px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #65b99c;border-radius:14px;background:#1a2621;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+article>b{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent-dark);font-size:12px}
+article p{margin:8px 0;font-size:14px;line-height:1.75}
+article p:first-of-type{color:#dfa696}
+article p:nth-of-type(2){color:#82d9b6}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ main{padding:16px 13px 56px}
+ .hero{border-radius:22px}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ .unit{margin-top:38px}
+ .unit-heading h2{font-size:20px}
+ .knowledge{border-radius:18px}
+ ul.examples{padding-left:14px;padding-right:14px}
+ ul.examples li{font-size:15px}
+ .essay p{font-size:16.5px}
+}
+@media(min-width:760px){.knowledge:nth-of-type(odd){}.hero>p{font-size:15px}}
+@media print{:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#17231f;--muted:#65716b;--accent:#176b56;--accent-dark:#124d3f;--accent-soft:#e8f3ed;--line:#dfe6e0;--blue-soft:#f2f6f9;--warning:#a86019;--warning-soft:#fff7e9}body{background:#fff;color:#17231f}.reading-progress,nav,button{display:none}.hero{box-shadow:none}.knowledge,.essay{box-shadow:none;break-inside:avoid}article[hidden]{display:block!important}}
+</style><div class="reading-progress" aria-hidden="true"><span></span></div><main><a href="../index.html#daily">← 每日打怪</a><header class="hero"><h1><span class="day">Day 06</span><span class="kind">语法片</span><span class="sep">｜</span><span class="title">可能性、能力、义务、建议与礼貌表达</span></h1>
+<p>教材：《剑桥初级英语语法》Unit 29–34（PDF 页 77–88）。今天学习怎样用 might/may 说「可能」，用 can/could 说「能够」并提出请求，用 must/have to 说「必须」，用 should 给建议，以及用 Would you like ...? / I'd like ... 礼貌地提供、邀请和表达愿望。</p>
+<nav aria-label="本页目录"><a href="#part1">Unit 29</a><a href="#part2">Unit 30</a><a href="#part3">Unit 31</a><a href="#part4">Unit 32</a><a href="#part5">Unit 33</a><a href="#part6">Unit 34</a><a href="#part7">找错短文</a></nav></header><section class="unit"><div class="unit-heading"><h2 id="part1">Unit 29 · might</h2></div><section class="knowledge"><h3>知识点 A｜might / might not + 动词原形：可能发生，也可能不发生</h3><p><b>might</b> 是情态动词，也就是放在主要动词前、补充「可能、能力、义务」等意思的词。这里它表示「有可能，但我不确定」。句式：<b>主语 + might + 动词原形</b>，如 It might <b>rain</b>。主语就是句子所说的人或物；动词原形是词典里看到的样子，如 go、be、rain，不加 -s，也不改成 -ing。</p>
+<p>所有人称都走同一条路：I might go、she might go、they might go。否定式是 <b>主语 + might not + 动词原形</b>，表示「可能不……」，如 We might not <b>go</b> camping。它不是说「绝对不去」，而是「去不去还不确定」。</p>
+<p class="note why">为什么不能说 ✗ It might to rain？因为 might 后面直接放原形 rain，中间不加 to。为什么不能说 ✗ She might goes？因为 goes 的单数标记 -s 不放在 might 后面；应改为 She might <b>go</b>。</p>
+<p class="note compare">对照确定安排与不确定可能：<b>We are flying to Xiamen on Monday.</b> 是机票或日程已经确定的安排；<b>We might fly to Xiamen on Monday.</b> 是周一有可能飞，但还没有确定。人物和目的地不变，说话人的确定程度不同，结构也不同。</p>
+<ul class="examples" id="examples-01">
+<li>We might go camping this weekend, but we have not decided yet. <span>— 我们这个周末可能去露营，但还没决定。</span></li>
+<li>The sky is very dark, so we might have a rainstorm tonight. <span>— 天很阴沉，今晚可能会有暴风雨。</span></li>
+<li>The official might ask to see your passport and visa. <span>— 那位官员可能会要求查看你的护照和签证。</span></li>
+<li>I might buy a new laptop after I compare the prices. <span>— 我比较价格之后，可能会买一台新笔记本电脑。</span></li>
+<li>She might not opt for a window seat on the plane. <span>— 她可能不会选飞机上的靠窗座位。</span></li>
+<li>We might not need two suitcases for such a short holiday. <span>— 这么短的假期，我们可能不需要两个行李箱。</span></li>
+<li>This classic novel might be difficult at first, but keep reading. <span>— 这本经典小说开头可能有点难，但继续读下去。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜may 也表示可能；May I ...? 用来征求许可</h3><p><b>may + 动词原形</b>也能表示「可能」，在这条用法里 may 与 might 基本同义：<b>It may rain = It might rain</b>。否定式 <b>may not + 动词原形</b>表示「可能不」。may 同样不随主语变化，后面也不加 to：She may come，不是 ✗ She may to come。</p>
+<p><b>May I + 动词原形 ...?</b> 则是另一条路：礼貌地问「我可以……吗？」，如 <b>May I use your charger?</b> 这里不是猜测「我可能用」，而是请求对方允许我用。简短回答可以是 Yes, of course. 或 Sure.</p>
+<p class="note warning">完整路径一：说可能性，用 <b>主语 + may/might + 动词原形</b>，如 The passenger may be late。完整路径二：征求许可，用 <b>May I + 动词原形？</b>，如 May I sit here? 两条路的语序不同，意思也不同。典型错误：✗ May I to borrow your raincoat? → May I <b>borrow</b> your raincoat?</p>
+<ul class="examples" id="examples-02">
+<li>The rainstorm may stop before lunchtime. <span>— 暴风雨可能会在午饭前停。</span></li>
+<li>Our team may need a larger classroom for the next meeting. <span>— 我们团队下次开会可能需要一间更大的教室。</span></li>
+<li>This classical piece may sound difficult at first. <span>— 这首古典乐曲起初可能听起来很难。</span></li>
+<li>We may not go camping if the weather gets worse. <span>— 如果天气变得更糟，我们可能就不去露营了。</span></li>
+<li>May I charge my laptop at this desk? <span>— 我可以在这张桌子旁给笔记本电脑充电吗？</span></li>
+<li>May I leave my suitcase beside the door? <span>— 我可以把手提箱放在门边吗？</span></li>
+<li>May I use your charger for a few minutes? <span>— 我可以用几分钟你的充电器吗？</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part2">Unit 30 · can 与 could 比较</h2></div><section class="knowledge"><h3>知识点 A｜can / can't + 动词原形：现在会做、能做或有可能做</h3><p><b>can</b> 可以表示一个人具备做某事的能力，也可以表示在现有条件下能够做某事。肯定句：<b>主语 + can + 动词原形</b>，如 She can <b>swim</b>。否定句：<b>主语 + can't / cannot + 动词原形</b>，如 I can't <b>unlock</b> this phone。can't 是 cannot 的常用缩写。</p>
+<p>疑问句把 can 放到主语前：<b>Can + 主语 + 动词原形 ...?</b>，如 Can you <b>swim</b>? 简短回答是 Yes, I can. / No, I can't. can 不随主语变化，所以不能说 ✗ She can speaks Chinese；speaks 要回原形 <b>speak</b>。疑问句也不能再叠一个 do：✗ Do you can swim? → <b>Can you swim?</b></p>
+<ul class="examples" id="examples-03">
+<li>My teammate can repair a laptop. <span>— 我的队友会修笔记本电脑。</span></li>
+<li>Can you unlock this phone with a PIN? <span>— 你能用 PIN 码解锁这部手机吗？</span></li>
+<li>I can't find my passport anywhere. <span>— 我到处都找不到护照。</span></li>
+<li>This officer can answer your questions about visas. <span>— 这位官员能回答你关于签证的问题。</span></li>
+<li>We can deliver the envelope before noon. <span>— 我们能在中午前把信封送到。</span></li>
+<li>Can this phone save any more selfies? <span>— 这部手机还能存更多自拍照吗？</span></li>
+<li>She can't use the mouse because its battery is dead. <span>— 她的鼠标电池没电了，所以用不了。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜could / couldn't + 动词原形：过去的能力或当时能否做到</h3><p>讲 yesterday、last week、when I was young 等过去时间里的能力，用 <b>could + 动词原形</b>；过去做不到，用 <b>couldn't + 动词原形</b>。疑问句是 <b>Could + 主语 + 动词原形 ...?</b>，如 Could you swim when you were six?</p>
+<p class="note why">为什么 ✗ When I was ten, I can run fast 不合适？when I was ten 已把场景放在过去，能力也要用过去的 could：When I was ten, I <b>could run</b> fast。could 后仍接原形 run，不是 ran，也不是 running。</p>
+<p class="note compare">对照现在与过去：<b>She can read classical Chinese now.</b> 她现在能读懂文言文；<b>She could read simple stories when she was seven.</b> 她七岁时就能读简单的故事。两个时间的英语标记不同，但 can/could 后面的动词都用原形。</p>
+<ul class="examples" id="examples-04">
+<li>At the age of twelve, my grandfather could walk twenty kilometres in a day. <span>— 我祖父十二岁时一天能走二十公里。</span></li>
+<li>Before she took English lessons, she couldn't understand English voicemail. <span>— 她上英语课以前听不懂英语语音留言。</span></li>
+<li>Last night my phone battery was dead, so I couldn't call a taxi. <span>— 昨晚我手机没电了，所以叫不了出租车。</span></li>
+<li>The road was flooded, and we couldn't reach the campsite. <span>— 路被淹了，我们到不了营地。</span></li>
+<li>Could you swim when you were six years old? <span>— 你六岁时会游泳吗？</span></li>
+<li>I could read classic adventure stories when I was ten. <span>— 我十岁时就能读经典的冒险故事了。</span></li>
+<li>He couldn't deliver the letter yesterday because the office was closed. <span>— 他昨天没能送信，因为办公室关门了。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜Can/Could you ...? 与 Can/Could I ...?：请求、要东西和征求许可</h3><p>请别人做某事，用 <b>Can/Could you + 动词原形 ...?</b>。could 在这里不是过去，而是比 can 更委婉、更客气：<b>Could you help me with this suitcase?</b> 回答后真正做事时仍用现在情况，不把它理解成「你过去能帮助吗」。</p>
+<p>请求允许自己做某事，用 <b>Can/Could I + 动词原形 ...?</b>，如 Can I borrow your charger? 向店员或服务台要某物，用 <b>Can/Could I have + 名词 ...?</b>，如 Could I have a stamp, please?</p>
+<p>三套完整路径分别是：<b>Could you + 动词原形</b>（请你做）、<b>Could I + 动词原形</b>（请允许我做）、<b>Could I have + 名词</b>（请给我某物）。could 后的主要动词不用 to，所以 ✗ Could you to help me? 应改为 Could you <b>help</b> me? 也不要混搭成 ✗ Do you could help me?；直接把 Could 放句首即可。</p>
+<ul class="examples" id="examples-05">
+<li>Could you put this envelope in the post, please? <span>— 请你把这个信封寄出去好吗？</span></li>
+<li>Can you help me carry this luggage? <span>— 你能帮我搬这些行李吗？</span></li>
+<li>Could you charge my phone for a few minutes? <span>— 你能帮我给手机充几分钟电吗？</span></li>
+<li>Can I borrow your raincoat until tomorrow? <span>— 我可以借你的雨衣穿到明天吗？</span></li>
+<li>Could I see your passport, please? <span>— 请给我看一下你的护照好吗？</span></li>
+<li>Can I have a stamp for this letter, please? <span>— 请给我一张这封信用的邮票好吗？</span></li>
+<li>Could I have two tickets for the camping site, please? <span>— 请给我两张营地的票好吗？</span></li>
+<li>Could I speak to someone about a lost passport, please? <span>— 请找个人帮我处理护照遗失的事好吗？</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part3">Unit 31 · must / mustn't / don't need to</h2></div><section class="knowledge"><h3>知识点 A｜must + 动词原形：必须或强烈推荐；过去用 had to</h3><p><b>must + 动词原形</b>表示「必须做、有必要做」，也能表示说话人非常强烈地推荐某事。所有人称都用 must：I must go、he must go、we must go。must 后面直接放原形，不加 to，也不加 -s。</p>
+<p>说过去的「不得不」，用 <b>had to + 动词原形</b>，不用 must 代替过去式：<b>Yesterday I had to show my passport.</b> had to 适用于所有人称。为什么用 had？因为句子的过去时间已经由 yesterday 交代；为什么 show 仍用原形？因为 had to 后面固定接原形。</p>
+<p class="note warning">典型错误：✗ You must to charge the battery. → You must <b>charge</b> the battery.；✗ Last night we must walk home. → Last night we <b>had to walk</b> home. 第二句的 walk 不变，只把 must 改成表示过去的 had to。</p>
+<ul class="examples" id="examples-06">
+<li>I must charge my laptop before I leave home. <span>— 我出门前必须给笔记本电脑充电。</span></li>
+<li>You must show your passport at the visa desk. <span>— 你必须在签证柜台出示护照。</span></li>
+<li>We must take these old batteries to a recycling point. <span>— 我们必须把这些旧电池送到回收点。</span></li>
+<li>This classical concert is wonderful. You must listen to it. <span>— 这场古典音乐会棒极了，你一定要听听。</span></li>
+<li>She must remember to bring her visa to the interview. <span>— 她必须记得带签证去面试。</span></li>
+<li>Yesterday I had to deliver an official letter before five. <span>— 昨天我必须在五点前送一封公函。</span></li>
+<li>We had to cancel our camping trip because of the rainstorm. <span>— 因为暴风雨，我们不得不取消露营旅行。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜mustn't 是「不准」，don't need to 是「不必」</h3><p><b>mustn't = must not</b>，句式是 <b>主语 + mustn't + 动词原形</b>。它表示禁止，或说话人强烈要求「千万别做」：You mustn't <b>touch</b> that cable. 意思是「你不准碰」，不是「你没必要碰」。</p>
+<p><b>don't/doesn't need to + 动词原形</b>表示「不必做，没有做这个的必要」。I/you/we/they 和复数主语用 don't；he/she/it 和单数主语用 doesn't。也可以用 <b>don't/doesn't have to + 动词原形</b>表达同样的「不必」。为什么 need 后面有 to？这里的 need 是普通动词，need to do 是「需要做」的固定结构；这与 must 后直接加 do 不同。</p>
+<p class="note warning">并排看同一情境的两条完整路径：<b>You don't need to bring a tent. The campsite provides one.</b> 是可以不带，并非禁止；<b>You mustn't light a fire here. It is forbidden.</b> 是不准点火。典型错误：如果规则说「禁止拍照」，不能说 ✗ You don't need to take photos；应说 You <b>mustn't take</b> photos。</p>
+<ul class="examples" id="examples-07">
+<li>You mustn't delete these selfies; they are our only copies. <span>— 你千万别删这些自拍照，它们是我们仅有的副本。</span></li>
+<li>We mustn't leave the charger anywhere near water. <span>— 我们千万不能把充电器留在靠近水的地方。</span></li>
+<li>You mustn't open another passenger's envelope. <span>— 你不能拆开别人的信封。</span></li>
+<li>You don't need to bring a suitcase; a rucksack is enough. <span>— 你不必带手提箱，一个背包就够了。</span></li>
+<li>She doesn't need to buy a stamp; she can send an email instead. <span>— 她不必买邮票，可以改发电子邮件。</span></li>
+<li>We don't have to pay for the camping spot today. <span>— 我们今天不必付营位费。</span></li>
+<li>You don't need to whisper; the baby is already awake. <span>— 你不必小声说悄悄话，宝宝已经醒了。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part4">Unit 32 · should</h2></div><section class="knowledge"><h3>知识点 A｜should / shouldn't + 动词原形：建议该做或不该做</h3><p><b>should + 动词原形</b>表示「应该做，这样做比较好」，常用于建议或判断什么是对的。否定式 <b>shouldn't = should not</b>，表示「不应该，最好不做」。所有人称都使用同一个 should：I should rest、she should rest、they should rest。</p>
+<p class="note why">为什么不能说 ✗ You should to rest 或 ✗ You should resting？因为 should 后直接接动词原形 rest，不加 to，也不用 -ing。疑问句把 should 提前：<b>Should I + 动词原形 ...?</b>，如 Should I take my passport?</p>
+<p><b>ought to + 动词原形</b>可以代替 should 表示类似建议：You ought to rest = You should rest。注意 ought 后面保留 to，should 后面没有 to。<b>must 的语气更强</b>：should 是「我建议」，must 是「非常必要或我强烈要求」。例如 You should take a raincoat 是贴心建议；You must wear a life jacket 则接近必须遵守的安全要求。</p>
+<ul class="examples" id="examples-08">
+<li>You should charge your battery before the journey. <span>— 你应该在出发前给电池充电。</span></li>
+<li>He should keep his passport in a safe place. <span>— 他应该妥善保管护照。</span></li>
+<li>We shouldn't leave our luggage unattended. <span>— 我们不应该让行李无人看管。</span></li>
+<li>She shouldn't delete all her selfies just to save a little memory. <span>— 她不应该只为省一点存储空间就删掉所有自拍照。</span></li>
+<li>You ought to back up the files on your laptop. <span>— 你应该备份笔记本电脑里的文件。</span></li>
+<li>I ought to adopt a more realistic study plan. <span>— 我应该采用一个更切合实际的学习计划。</span></li>
+<li>You must wear a life jacket on this small boat. <span>— 坐这条小船你必须穿救生衣。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜I think / I don't think / Do you think ... should ...：说出并询问建议</h3><p>想让建议听起来像自己的看法，常说 <b>I think + 主语 + should + 动词原形</b>，如 I think you <b>should rest</b>. 想表达「我认为你不该……」，本单元常用 <b>I don't think + 主语 + should + 动词原形</b>，如 I <b>don't think</b> you <b>should carry</b> both suitcases. 否定落在 think 上，意思仍是「我认为不该拿两个箱子」。</p>
+<p>询问对方意见，用 <b>Do you think + 主语 + should + 动词原形？</b>，如 Do you think I should buy this raincoat? 也能在前面加疑问词：What time do you think we should leave? 这里的 do 用来支撑 think 的疑问句；should 后面的 leave 仍保持原形。</p>
+<p class="note warning">典型错误：✗ What time do you think we should to leave? → What time do you think we should <b>leave</b>?；如果想表达「我认为我们现在不该走」，说 I <b>don't think we should go</b> yet，不在 think 和 should 后重复各否定一次。</p>
+<ul class="examples" id="examples-09">
+<li>I think we should buy a more reliable charger. <span>— 我觉得我们应该买一个更可靠的充电器。</span></li>
+<li>I don't think you should carry both suitcases by yourself. <span>— 我觉得你不该独自提这两个箱子。</span></li>
+<li>Do you think I should apply for the visa now? <span>— 你觉得我现在应该申请签证吗？</span></li>
+<li>What time do you think we should leave for the airport? <span>— 你觉得我们应该几点出发去机场？</span></li>
+<li>I think she should choose a more realistic option. <span>— 我觉得她应该选一个更切合实际的方案。</span></li>
+<li>I don't think we should go camping in this rainstorm. <span>— 我觉得我们不该在这场暴风雨中去露营。</span></li>
+<li>Do you think he should delete these old messages? <span>— 你觉得他应该删掉这些旧消息吗？</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part5">Unit 33 · I have to ...</h2></div><section class="knowledge"><h3>知识点 A｜have/has to + 动词原形：现在必须；过去用 had to</h3><p><b>have to + 动词原形</b>表示「必须、不得不」。I/you/we/they 和复数主语用 <b>have to</b>；he/she/it 和单数的人或物用 <b>has to</b>：I have to work，but she has to work。这里的 to 是 have to 结构的一部分，后面仍接动词原形 work，不用 works 或 working。</p>
+<p>过去时统一用 <b>had to + 动词原形</b>，不再分 have 和 has：I had to go、she had to go、they had to go。对比两条现在路径：<b>The officer has to check every visa.</b> 一位官员，所以用 has；<b>The officers have to check every visa.</b> 多位官员，所以用 have。</p>
+<p class="note warning">典型错误：✗ The officer have to check this passport. → The officer <b>has to</b> check this passport.；✗ She has to checks her laptop. → She has to <b>check</b> her laptop. 前一句错在主语与 have/has 不一致，后一句错在 to 后多加了一个 -s。</p>
+<ul class="examples" id="examples-10">
+<li>I have to renew my passport before our trip. <span>— 旅行前我必须换发护照。</span></li>
+<li>The officer has to check every visa carefully. <span>— 那位官员必须仔细检查每份签证。</span></li>
+<li>She has to charge her laptop before the online class. <span>— 上网课前她得给笔记本电脑充电。</span></li>
+<li>We have to collect our luggage before we leave the airport. <span>— 离开机场前我们必须取行李。</span></li>
+<li>This laptop has to stay at the office overnight. <span>— 这台笔记本电脑今晚必须留在办公室。</span></li>
+<li>Yesterday I had to take an official letter to the station. <span>— 昨天我不得不把一封公函送到车站。</span></li>
+<li>They had to leave their rucksacks outside the classroom. <span>— 他们当时不得不把背包留在教室外面。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜Do/Does/Did ... have to? 与 don't/doesn't/didn't have to：疑问和否定都回到 have</h3><p>have to 的疑问句和否定句需要 do/does/did 这类助动词。助动词是帮助主要动词搭疑问、否定或时态结构的词。现在问句：<b>Do/Does + 主语 + have to + 动词原形 ...?</b> 单数主语用 Does；过去问句所有人称都用 <b>Did + 主语 + have to + 动词原形 ...?</b></p>
+<p class="note why">为什么 ✗ Does she has to work? 不对？does 已经承担了「单数第三人称」的标记，后面的 has 必须回到 <b>have</b>：Does she <b>have to</b> work? 同理，✗ Did they had to leave? → Did they <b>have to</b> leave? 过去标记已经在 did 上，不重复放在 had 上。</p>
+<p>否定式 <b>don't/doesn't/didn't have to + 动词原形</b>表示「不必」，不是「禁止」。现在按主语选 don't 或 doesn't；过去统一用 didn't。完整路径：<b>Does he have to work? → He doesn't have to work.</b> 问句和否定句都保留 have to，只有助动词随人称或时间变化。</p>
+<ul class="examples" id="examples-11">
+<li>Do I have to show my passport again? <span>— 我必须再出示一次护照吗？</span></li>
+<li>Does the passenger have to open his suitcase? <span>— 那位乘客必须打开手提箱吗？</span></li>
+<li>Did you have to pay for the visa in cash? <span>— 你当时必须用现金付签证费吗？</span></li>
+<li>Why did they have to deliver the letter today? <span>— 他们为什么今天必须把信送到？</span></li>
+<li>You don't have to bring a raincoat; I have an extra one. <span>— 你不必带雨衣，我多一件。</span></li>
+<li>She doesn't have to work this Sunday. <span>— 她这个星期天不必上班。</span></li>
+<li>We didn't have to wait long for our luggage. <span>— 我们当时没等多久就拿到了行李。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜must 与 have to：说话人的强烈要求 vs 外在规则或事实</h3><p>must 和 have to 都能表示「必须」，但本单元先按说话角度区分。<b>must + 动词原形</b>常表达说话人自己的强烈看法、命令或推荐；<b>have/has to + 动词原形</b>常陈述规则、环境或客观事实造成的必要。</p>
+<p class="note compare">完整路径一：<b>I must call my mother tonight. I miss her.</b> 是我心里觉得很有必要。完整路径二：<b>I have to call the visa office at nine. That is its only opening time.</b> 是办公时间这个外在条件使我必须九点打。并排看：<b>She must rest. In my opinion, she is doing too much.</b> 是我的强烈看法；<b>She has to rest. The doctor gave her strict instructions.</b> 是医嘱这个外在事实。</p>
+<p>真实英语里，有些场景两种说法都自然；不要把它们理解成永远互斥。结构上则必须分清：must 后直接接原形，不加 to；have to 自带 to，后面的动词也用原形。典型混搭错误：✗ Every passenger has to must show a passport. → Every passenger <b>has to show</b> a passport. 不能让 have to 和 must 叠在同一条动词链里。</p>
+<ul class="examples" id="examples-12">
+<li>You must stop deleting messages without reading them; this is important. <span>— 你务必别再不看内容就删消息，这很重要。</span></li>
+<li>Passengers have to show their passports at this airport. <span>— 旅客在这个机场必须出示护照。</span></li>
+<li>I must call my mother tonight; I really miss her. <span>— 我今晚一定要给妈妈打电话，我很想念她。</span></li>
+<li>I have to call the visa office at nine; that is its only opening time. <span>— 我必须九点给签证处打电话，那是它唯一的办公时段。</span></li>
+<li>She must rest; in my opinion, she is doing far too much. <span>— 她必须休息；依我看，她做得实在太多了。</span></li>
+<li>She has to rest; the doctor gave her strict instructions. <span>— 她必须休息；医生给了她明确的医嘱。</span></li>
+<li>We have to follow the campsite rules even when no officer is watching. <span>— 即使没有管理人员看着，我们也得遵守营地规则。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part6">Unit 34 · Would you like ...? / I'd like ...</h2></div><section class="knowledge"><h3>知识点 A｜Would you like + 名词？提供某物；Would you like to + 动词原形？发出邀请</h3><p><b>Would you like ...?</b> 用来礼貌地问「你想要……吗？」或「你愿不愿意……？」。提供某物时，用 <b>Would you like + 名词？</b>，如 Would you like a hot drink? 可以回答 Yes, please. 或 No, thank you.</p>
+<p>邀请对方做某事时，用 <b>Would you like to + 动词原形 ...?</b>，如 Would you like to go camping with us? 这里的 to 后面接原形 go。还可以问 <b>What would you like?</b>（你想要什么？）或 <b>What would you like to do?</b>（你想做什么？）。</p>
+<p class="note why">为什么 ✗ Would you like going camping? 不适合用来发出这次邀请？本单元邀请某人做某事的固定路径是 would like <b>to do</b>，所以应改为 Would you like <b>to go</b> camping? 提供东西时则直接接名词，不多加 to：Would you like some tea，不是 ✗ Would you like to some tea。</p>
+<ul class="examples" id="examples-13">
+<li>Would you like a hot drink before we start? <span>— 我们开始前你想喝点热饮吗？</span></li>
+<li>Would you like an envelope for these documents? <span>— 你要一个信封装这些文件吗？</span></li>
+<li>Would you like some help with that suitcase? <span>— 你需要人帮忙拿那个手提箱吗？</span></li>
+<li>What would you like for your birthday? <span>— 你生日想要什么？</span></li>
+<li>Would you like to go camping with us next weekend? <span>— 下周末你愿意和我们去露营吗？</span></li>
+<li>Would you like to see my holiday selfies? <span>— 你想看看我的度假自拍照吗？</span></li>
+<li>Would you like to sit beside your teammate? <span>— 你想坐在队友旁边吗？</span></li>
+<li>What would you like to do after lunch? <span>— 午饭后你想做什么？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜I'd like + 名词 / to + 动词原形：礼貌地说「我想要」</h3><p><b>I'd like = I would like</b>，是 I want 更礼貌、更委婉的说法。要某物时说 <b>I'd like + 名词</b>，如 I'd like a stamp, please. 想做某事时说 <b>I'd like to + 动词原形</b>，如 I'd like to stay at home tonight.</p>
+<p class="note warning">两条完整路径不能混：<b>I'd like a drink</b> 中 a drink 是名词，直接接在 like 后；<b>I'd like to have a drink</b> 中 have 是动词，所以前面要有 to。典型错误：✗ I'd like have a larger suitcase. → I'd like <b>to have</b> a larger suitcase.；✗ I'd like to a larger suitcase. → I'd like <b>a larger suitcase</b>.</p>
+<ul class="examples" id="examples-14">
+<li>I'd like a stamp for this letter, please. <span>— 请给我一张寄这封信的邮票。</span></li>
+<li>I'd like some information about visas, please. <span>— 我想要一些关于签证的信息。</span></li>
+<li>I'd like a window seat on the morning train, please. <span>— 请给我一张早班火车的靠窗座位票。</span></li>
+<li>I'd like to adopt this gentle dog. <span>— 我想收养这只温顺的狗。</span></li>
+<li>I'd like to learn more about classical music. <span>— 我想多了解一些古典音乐。</span></li>
+<li>I'd like to charge my laptop before I leave. <span>— 我想在离开前给笔记本电脑充电。</span></li>
+<li>I'd like to live near the sea next year. <span>— 明年我想住在海边。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜Would you like ...? 问现在想不想；Do you like ...? 问平时喜不喜欢</h3><p><b>Do you like + 名词 / 动词-ing ...?</b> 问的是一贯喜好，如 Do you like classical music? 或 Do you like camping? 动词-ing 是动词加上 -ing 的形式，在这里像名词一样表示「做某事」这项活动。回答自己的喜好用 <b>I like + 名词 / 动词-ing</b>。</p>
+<p><b>Would you like ...?</b> 问的是此刻或某一次想不想要、愿不愿意。并排看两组完整路径：<b>Do you like green tea?</b> 是问你平时喜不喜欢绿茶；<b>Would you like some green tea?</b> 是现在要不要喝点绿茶。<b>I like classical music.</b> 是一直喜欢；<b>I'd like to listen to some classical music now.</b> 是现在想听。</p>
+<p class="note warning">典型错误：看到客人很冷，想提供热茶时说 ✗ Do you like some hot tea? → <b>Would you like some hot tea?</b> 因为你不是调查他一生的口味，而是在此刻提供饮品。反过来，问长期喜好不能只看眼前有没有茶，要说 Do you like tea?</p>
+<ul class="examples" id="examples-15">
+<li>Do you like classical music, or do you prefer jazz? <span>— 你喜欢古典音乐，还是更喜欢爵士乐？</span></li>
+<li>I like rainy days because the air smells fresh afterwards. <span>— 我喜欢雨天，因为雨后空气很清新。</span></li>
+<li>Do you like camping in the mountains? <span>— 你喜欢在山里露营吗？</span></li>
+<li>Would you like some coffee before we leave? <span>— 我们出发前你想喝点咖啡吗？</span></li>
+<li>Would you like to listen to this classic song now? <span>— 你现在想听这首经典歌曲吗？</span></li>
+<li>I like my new laptop, but its battery doesn't last long. <span>— 我喜欢我的新笔记本电脑，但电池不耐用。</span></li>
+<li>Would you like a selfie with the whole team? <span>— 你想和全队拍一张自拍照吗？</span></li>
+</ul></section></section><section class="unit exercise"><div class="unit-heading"><h2 id="part7">找错短文｜The Camping Trip</h2></div><p class="essay-intro">先读懂这件为露营旅行做准备的小事，再找出需要改的地方。不必改每一句。</p><div class="essay"><p>We are going camping near the seaside this weekend. Our hope for dry weather is not very realistic. Look at those dark clouds! It might to rain tonight. May I to use your laptop to check the latest weather report? My laptop battery is low, so I'll find my charger.</p><p>My friend Eva is an officer at the airport. She can speaks three languages, and she often helps passengers with their visas. When she was at primary school, she can read classical stories, but she couldn't use a computer. Could you to deliver her old raincoat to my house this afternoon? Yesterday I must show my passport at the station because the officer needed to check my identity.</p><p>The sign at the campsite says fires are forbidden, so we don't need to light one. You should to pack a raincoat and some warm clothes. The sky is getting dark. What time do you think we should to leave tomorrow? The campsite manager have to check every booking at the office. Does he has to work on Sunday? According to the campsite rules, every guest has to must show an ID card at the office.</p><p>Would you like going camping with us next month? I'd like have a larger suitcase for that trip. You look cold. Do you like some hot tea? The suitcase, which is beside the door, is already locked. By the time we reach the campsite, the rain will have stopped. If the path is too wet, we can stay in the cabin instead.</p></div><section class="complex-guide"><h3>复杂句简讲｜只看句子怎样连起来</h3><ul class="complex-list">
+<li>When she was at primary school, she can read classical stories, but she couldn't use a computer. <span>— when 从句把场景放在她上小学时；主句用 but 把她当时会与不会的两项能力作对比。</span></li>
+<li>Yesterday I must show my passport at the station because the officer needed to check my identity. <span>— 主句说昨天在车站出示护照；because 从句补充这样做的原因。</span></li>
+<li>The suitcase, which is beside the door, is already locked. <span>— 主句说手提箱已经锁好；which 从句补充说明是门边的那个箱子。</span></li>
+<li>By the time we reach the campsite, the rain will have stopped. <span>— by the time 从句划出「到我们到达营地时」这个时间点；主句说到时雨已经会停了，will have stopped 这种「到那时已经完成」的形式先接触即可。</span></li>
+<li>If the path is too wet, we can stay in the cabin instead. <span>— if 从句提出小路太湿这个条件；主句说在这个条件下可以改住小木屋。</span></li>
+</ul></section></section><section class="answers"><button id="next" type="button">查看下一处解析</button><div aria-live="polite"><article hidden><b>Unit 29 · A</b><p>原句：It might to rain tonight.</p><p>可以改成：It might rain tonight.</p><p>might 表示「可能」，后面直接接动词原形，中间不加 to，所以用 might rain。might not + 动词原形则表示「可能不」。</p></article><article hidden><b>Unit 29 · B</b><p>原句：May I to use your laptop to check the latest weather report?</p><p>可以改成：May I use your laptop to check the latest weather report?</p><p>May I + 动词原形 ...? 用来征求许可，所以是 May I use。后面的 to check 表示「用来查看」，是正确的另一处结构，不要删掉。</p></article><article hidden><b>Unit 30 · A</b><p>原句：She can speaks three languages, and she often helps passengers with their visas.</p><p>可以改成：She can speak three languages, and she often helps passengers with their visas.</p><p>can 表示现在的能力，后面必须接动词原形。情态动词 can 已经放在主要动词前，speak 不再加单数标记 -s。</p></article><article hidden><b>Unit 30 · B</b><p>原句：When she was at primary school, she can read classical stories, but she couldn't use a computer.</p><p>可以改成：When she was at primary school, she could read classical stories, but she couldn't use a computer.</p><p>When she was at primary school 明确说的是她上小学时，过去具备的能力用 could + 动词原形，所以把 can 改成 could；read 保持原形。</p></article><article hidden><b>Unit 30 · C</b><p>原句：Could you to deliver her old raincoat to my house this afternoon?</p><p>可以改成：Could you deliver her old raincoat to my house this afternoon?</p><p>Could you + 动词原形 ...? 用来礼貌地请别人做事。这里的 could 不表示过去，后面直接接 deliver，不加 to。</p></article><article hidden><b>Unit 31 · A</b><p>原句：Yesterday I must show my passport at the station because the officer needed to check my identity.</p><p>可以改成：Yesterday I had to show my passport at the station because the officer needed to check my identity.</p><p>yesterday 把「必须出示」放在过去，must 的过去意义在这里用 had to 表达。had to 后接动词原形 show。</p></article><article hidden><b>Unit 31 · B</b><p>原句：The sign at the campsite says fires are forbidden, so we don't need to light one.</p><p>可以改成：The sign at the campsite says fires are forbidden, so we mustn't light one.</p><p>标牌明确说禁止生火，意思是「不准点」，不是「不必点」。mustn't + 动词原形表示禁止；don't need to 只表示没有做的必要。</p></article><article hidden><b>Unit 32 · A</b><p>原句：You should to pack a raincoat and some warm clothes.</p><p>可以改成：You should pack a raincoat and some warm clothes.</p><p>should 用来建议「应该做」，后面直接接动词原形 pack，不加 to。若用 ought to 代替 should，才保留 ought to pack 中的 to。</p></article><article hidden><b>Unit 32 · B</b><p>原句：What time do you think we should to leave tomorrow?</p><p>可以改成：What time do you think we should leave tomorrow?</p><p>Do you think ... should ...? 用来询问对方的建议；加上 What time 后，should 仍直接接动词原形 leave。</p></article><article hidden><b>Unit 33 · A</b><p>原句：The campsite manager have to check every booking at the office.</p><p>可以改成：The campsite manager has to check every booking at the office.</p><p>manager 是单数第三人称，现在的「必须」用 has to + 动词原形。复数 managers 才用 have to。</p></article><article hidden><b>Unit 33 · B</b><p>原句：Does he has to work on Sunday?</p><p>可以改成：Does he have to work on Sunday?</p><p>does 已经承担单数第三人称标记，后面的 has 必须回到 have。现在问句的完整结构是 Does + 主语 + have to + 动词原形？</p></article><article hidden><b>Unit 33 · C</b><p>原句：According to the campsite rules, every guest has to must show an ID card at the office.</p><p>可以改成：According to the campsite rules, every guest has to show an ID card at the office.</p><p>这里陈述营地规则造成的必要，用 has to + 动词原形。must 与 have to 不能叠在同一条动词链里，所以删去 must，保留 has to show。</p></article><article hidden><b>Unit 34 · A</b><p>原句：Would you like going camping with us next month?</p><p>可以改成：Would you like to go camping with us next month?</p><p>邀请对方做某事用 Would you like to + 动词原形 ...?，所以把 going 改成 to go。Would you like + 名词则用于提供某物。</p></article><article hidden><b>Unit 34 · B</b><p>原句：I'd like have a larger suitcase for that trip.</p><p>可以改成：I'd like to have a larger suitcase for that trip.</p><p>I'd like 后面若要接另一个动作，结构是 I'd like to + 动词原形。have 是动词，因此要说 I'd like to have；直接要某物才说 I'd like + 名词。</p></article><article hidden><b>Unit 34 · C</b><p>原句：Do you like some hot tea?</p><p>可以改成：Would you like some hot tea?</p><p>前一句说 You look cold，说话人是在此刻提供热茶，不是问对方平时是否喜欢茶。提供某物用 Would you like + 名词？</p></article></div></section></main><script>const b=document.querySelector("#next"),rows=[...document.querySelectorAll("article")];let i=0;b.onclick=()=>{if(i>=rows.length)return;rows[i++].hidden=false;if(i===rows.length){b.disabled=true;b.textContent="解析已全部展开";}};</script>
+<script>
+const progress=document.querySelector('.reading-progress span');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+</script></html>
