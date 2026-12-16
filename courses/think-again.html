@@ -51,6 +51,10 @@ nav a[aria-current]{font-weight:700}
 article{min-width:0;font-size:17px;line-height:1.95;overflow-wrap:anywhere;letter-spacing:.01em}
 h2,h3,h4{line-height:1.45;text-wrap:balance}
 h2{font:700 36px/1.4 var(--serif);margin:78px 0 24px;border-top:1px solid var(--rule);padding-top:44px;letter-spacing:.015em}
+#intro + h3{margin-top:20px}
+article ol{margin:0;padding-left:1.7em}
+article li{padding-left:.25em;margin:.5em 0}
+article li::marker{font-family:var(--serif);font-weight:700;color:var(--rust)}
 h2:first-child{margin-top:0;padding-top:0;border:0}
 h2::before{content:attr(data-chapter);font:italic normal 30px/1.2 var(--serif);color:var(--rust);margin-right:17px}
 h3{font-size:23px;margin:44px 0 15px;letter-spacing:.02em}
@@ -161,7 +165,11 @@ footer a{color:var(--brand);padding:6px 0}
 <div class="shade" aria-hidden="true"></div>
 <aside id="outline" aria-label="课程目录">
 <div class="navtitle">章节目录<button id="closeNav" class="control" aria-label="关闭目录">×</button></div>
-<nav aria-label="章节跳转"><div class="group"><a class="level2" href="#argument"><span>01</span> 论证</a>
+<nav aria-label="章节跳转"><div class="group"><a class="level2" href="#intro"><span>00</span> 课程导读</a>
+<a class="level3" href="#intro-1">为什么论证很重要？</a>
+<a class="level3" href="#intro-2">本课程大纲</a>
+</div>
+<div class="group"><a class="level2" href="#argument"><span>01</span> 论证</a>
 <a class="level3" href="#argument-1">论证不是什么</a>
 <a class="level3" href="#argument-2">论证是什么</a>
 <a class="level3" href="#argument-3">为什么要放宽定义</a>
@@ -186,7 +194,21 @@ footer a{color:var(--brand);padding:6px 0}
 </div></nav>
 </aside>
 <div>
-<article><h2 id="argument" data-chapter="01">论证</h2>
+<article><h2 id="intro" data-chapter="00">课程导读</h2>
+<h3 id="intro-1">为什么论证很重要？</h3>
+<ol>
+<li><strong>提升逻辑思维能力</strong>，更高效地处理问题。</li>
+<li>现实中骗子很多，学会<strong>判断别人的理由是否站得住脚</strong>，能减少上当受骗的风险。</li>
+<li>为自己相信的事<strong>给出合理的理由</strong>，说清楚自己为什么相信它。</li>
+</ol>
+<h3 id="intro-2">本课程大纲</h3>
+<ol>
+<li><strong>还原论证结构</strong>：找出明说的和隐藏的前提，按推理顺序排列，理清它们如何支撑结论。</li>
+<li><strong>演绎论证与形式逻辑</strong>：学习命题逻辑和范畴逻辑。</li>
+<li>认识不同类型的<strong>归纳论证</strong>。</li>
+<li>识别常见的<strong>逻辑谬误</strong>。</li>
+</ol>
+<h2 id="argument" data-chapter="01">论证</h2>
 <div class="gist">
 <div class="label">一 句 话</div>
 <div class="formula">论证 = <b class="teal">前提</b> + <b class="teal">结论</b></div>
