@@ -21,6 +21,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:10
 [hidden]{display:none!important}
 
 /* ---- 顶部 ---- */
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.course-link{color:var(--green);font-size:13px;text-decoration:none;padding:8px 0}
+.course-link:hover,.course-link:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .brand{font-size:26px;font-weight:700}
 .sub{font-size:13px;color:var(--ink-mute);margin:6px 0 18px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px}
@@ -98,7 +101,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:10
 <body>
 <div class="wrap">
 <header>
-  <div class="brand">📖 英语语法</div>
+  <div class="brand-row">
+    <div class="brand">📖 英语语法</div>
+    <a class="course-link" href="courses/think-again.html">逻辑课 · Think Again <span aria-hidden="true">→</span></a>
+  </div>
   <div class="sub" id="sub"></div>
   <div class="tabs" role="tablist">
     <button class="tab" data-tab="notes" role="tab">语法笔记<span class="n" id="n-notes"></span></button>

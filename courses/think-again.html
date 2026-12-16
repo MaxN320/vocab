@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Think Again 逻辑思维课程笔记：辨认论证中的前提与结论，区分说服、辩护与解释，理解语言的作用。">
+<title>Think Again · 论证与语言｜逻辑思维课程笔记</title>
+<script>
+try{const t=localStorage.getItem('think-again-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#1d322f;--muted:#526661;--rule:#d6dcd4;--brand:#126458;--wash:#e7f1eb;--faint:#f0f0e9;--card:#fffefa;--rust:#a74425;--warm:#f8eee3;--art:#1a685d;--punch:#e9784a;--gold:#f4cf77;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;--bar:58px}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#15211f;--ink:#edf3eb;--muted:#b1c3bd;--rule:#394c47;--brand:#88d5bf;--wash:#203b35;--faint:#202e2b;--card:#1b2a27;--rust:#ffad83;--warm:#392c24;--art:#428d7f;--punch:#e78354}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--sans);-webkit-text-size-adjust:100%}
+html{scroll-padding-top:calc(var(--bar) + 22px)}
+a{color:inherit;text-decoration:none}
+button{border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+::selection{background:#e6c37477}
+.frame{max-width:1120px;width:calc(100% - 96px);margin:auto}
+.top{position:sticky;z-index:5;top:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar,.home,.controls,.control,.navtitle,footer{display:flex;align-items:center}
+.bar{height:var(--bar);justify-content:space-between;font-size:14px}
+.home,.control{gap:8px;min-height:42px}
+.home svg,.control svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.controls{gap:16px}.control{min-width:36px;justify-content:center}
+.home:hover,.control:hover,footer a:hover{color:var(--rust)}
+#contents{display:none}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--rust);height:2px;width:100%;transform-origin:left;transform:scaleX(0)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:51px 0 45px;border-bottom:1px solid var(--rule)}
+.kicker,.navtitle,.label{font:600 13px/1.6 var(--sans);letter-spacing:.11em;color:var(--brand)}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:24px;height:2px;background:var(--rust)}
+h1{font:normal clamp(66px,8.3vw,106px)/1.06 var(--serif);letter-spacing:-.06em;margin:13px 0 12px;white-space:nowrap}
+h1 em{font-weight:400;color:var(--brand)}
+.dek{margin:0;color:var(--muted);font-size:17px;letter-spacing:.035em}
+.art{width:30%;max-width:295px;min-width:190px;height:auto;flex-shrink:0;margin-right:2%}
+.layout{display:grid;grid-template-columns:245px minmax(0,745px);column-gap:clamp(42px,7vw,105px);justify-content:space-between;align-items:start;padding-top:42px}
+aside{position:sticky;top:calc(var(--bar) + 22px);max-height:calc(100vh - var(--bar) - 48px);overflow:auto;scrollbar-width:thin;color:var(--muted);padding:0 10px 10px 0;overscroll-behavior:contain}
+.navtitle{height:32px;justify-content:space-between;color:var(--muted);font-size:12px;letter-spacing:.22em}
+nav a{display:block;line-height:1.55;font-size:14px;padding:5px 0 5px 33px;transition:color .15s}
+nav .level2{font-weight:650;font-size:16px;color:var(--ink);padding:8px 0 6px}
+.level2 span{display:inline-block;width:26px;font:italic 17px var(--serif);color:var(--rust)}
+nav .level4{font-size:13px;padding-left:46px}
+nav a:hover,nav a[aria-current]{color:var(--rust)}
+nav a[aria-current]{font-weight:700}
+.group{padding:9px 0 12px;border-top:1px solid var(--rule)}
+.group:first-child{margin-top:9px}
+article{min-width:0;font-size:17px;line-height:1.95;overflow-wrap:anywhere;letter-spacing:.01em}
+h2,h3,h4{line-height:1.45;text-wrap:balance}
+h2{font:700 36px/1.4 var(--serif);margin:78px 0 24px;border-top:1px solid var(--rule);padding-top:44px;letter-spacing:.015em}
+h2:first-child{margin-top:0;padding-top:0;border:0}
+h2::before{content:attr(data-chapter);font:italic normal 30px/1.2 var(--serif);color:var(--rust);margin-right:17px}
+h3{font-size:23px;margin:44px 0 15px;letter-spacing:.02em}
+h4{font-size:19px;margin:32px 0 14px;color:var(--brand)}
+p{margin:15px 0}b,strong,.bold{font-weight:680}strong,.teal{color:var(--brand)}
+.gist,.definition,.example,.sheet,.compare{margin:22px 0}
+.gist{padding:23px 24px 25px;background:var(--wash);text-align:center;border-radius:4px}
+.gist .label{color:var(--brand);letter-spacing:.16em}
+.formula{font:600 23px/1.6 var(--serif);margin:7px 0 3px;text-wrap:balance}
+.gist:first-of-type .formula{font-size:28px}
+.gist .note{font-size:16px}
+.note,.dim{font-size:.91em;color:var(--muted);line-height:1.8}
+.example,.definition{padding:19px 24px;background:var(--faint);border-radius:4px}
+.definition{border-left:3px solid var(--brand);background:var(--wash);border-radius:0 4px 4px 0}
+.definition.amber{border-color:var(--rust);background:var(--warm)}
+.label{margin-bottom:7px;letter-spacing:.055em;font-size:14px}
+.example .label,.amber .label,.orange{color:var(--rust)}
+.line{margin:4px 0}.spaced{margin-top:10px}.centered{text-align:center}
+.indent{border-left:2px solid var(--rule);margin:8px 0;padding-left:13px}
+.takeaway{text-align:center;color:var(--rust);font-size:1.02em;margin:24px auto;line-height:1.85;text-wrap:pretty}
+.takeaway .note{display:inline-block;margin-top:4px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);padding:18px 0}
+.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.point{text-align:center;padding:2px 7px;font-size:16px;line-height:1.6}
+.point+.point{border-left:1px solid var(--rule)}.point .note{font-size:14px;margin-top:7px;line-height:1.65;text-wrap:pretty}
+.point .bold{color:var(--brand)}
+.sheet{border:1px solid var(--rule);border-radius:5px;overflow:auto;background:var(--card)}
+table{width:100%;border-spacing:0;text-align:center;font-size:15.5px;line-height:1.75}
+th,td{padding:13px 14px;vertical-align:middle}
+th{color:var(--brand);font-weight:650;background:var(--wash)}
+td{border-top:1px solid var(--rule)}td+td,th+th{border-left:1px solid var(--rule)}
+.left{text-align:left}.focus-row{background:var(--wash)}.key{white-space:nowrap}
+.cols-2 td:first-child:not(.left){min-width:24%}
+footer{justify-content:space-between;border-top:1px solid var(--rule);font-size:14px;color:var(--muted);margin:56px 0 0;padding:24px 0 56px}
+footer a{color:var(--brand);padding:6px 0}
+#closeNav,.shade,.sun,[data-theme="dark"] .moon{display:none}
+[data-theme="dark"] .sun{display:block}
+@media(max-width:1020px){
+ .frame{width:calc(100% - 60px)}.layout{grid-template-columns:211px minmax(0,1fr);gap:34px}
+ .n5 .point{padding-inline:3px}.point .note{font-size:13px}th,td{padding:11px 9px}
+}
+@media(max-width:860px){
+ .frame{width:min(100% - 44px,705px)}.layout{display:block;padding-top:30px}
+ .hero{padding:34px 0}h1{font-size:clamp(52px,10vw,76px)}.art{min-width:0;width:29%;margin:0}
+ #contents,#closeNav{display:flex}.navtitle{height:46px}
+ aside{display:none;position:fixed;z-index:20;left:0;top:0;bottom:0;height:100vh;height:100dvh;width:min(88vw,358px);background:var(--paper);padding:12px 23px 40px;max-height:none}
+ body.open{overflow:hidden}body.open aside{display:block}
+ body.open .shade{position:fixed;inset:0;z-index:15;display:block;background:#0c211e66}
+ nav a{padding-block:8px;font-size:15px}nav .level4{font-size:14px}nav .level2{font-size:17px;padding-block:10px}
+ #closeNav{font-size:26px}.controls{gap:13px}
+}
+@media(max-width:600px){
+ :root{--bar:51px}.frame{width:calc(100% - 38px)}
+ .bar{font-size:13px}.hero{position:relative;display:block;padding:30px 0 25px}
+ .art{position:absolute;right:-3px;width:22%;top:32px}
+ .kicker{font-size:11px;gap:8px}.kicker:before{width:17px}
+ h1{font-size:clamp(40px,12.2vw,66px);margin:10px 0 13px}.dek{font-size:14px;letter-spacing:0}
+ h2{font-size:28px;margin:52px 0 18px;padding-top:34px}h2::before{font-size:24px;margin-right:12px}
+ h3{font-size:21px;margin:32px 0 13px}h4{font-size:18px}
+ .layout{padding-top:24px}article{font-size:16.5px;line-height:1.92}
+ .formula,.gist:first-of-type .formula{font-size:21px;line-height:1.55}
+ .gist,.definition,.example,.compare,.sheet{margin:17px 0}
+ .gist{padding:17px 12px 19px}.gist .label{font-size:12px}.gist .note{font-size:14px}
+ .example,.definition{padding:15px 16px}.takeaway{font-size:16px}
+ .compare{grid-template-columns:1fr;padding:3px 0}.n4{grid-template-columns:1fr 1fr}
+ .compare:not(.n4) .point{display:grid;grid-template-columns:6em 1fr;gap:9px;text-align:left;align-items:baseline;padding:12px 3px}
+ .compare:not(.n4) .point+.point{border-left:none;border-top:1px dashed var(--rule)}
+ .point .note{font-size:14px;margin-top:0}.point br{display:none}.pause::after{content:"，"}.point{font-size:15px}
+ .n4 .point{padding:10px}.n4 .point:nth-child(3){border-left:none}.n4 .label{margin-bottom:2px}
+ table{font-size:14px;line-height:1.68}th,td{padding:10px 7px}.key{white-space:normal}
+ .cols-3 td:first-child,.cols-4 td:first-child{min-width:4.2em}
+ .cols-4 td,.cols-4 th{padding:9px 5px}
+ footer{margin-top:32px}
+}
+@media(max-width:360px){.frame{width:calc(100% - 30px)}.art{width:20%}.dek{font-size:13px}.cols-4 table{font-size:13px}}
+@media print{.top,aside,footer,.shade{display:none!important}.frame{width:100%}.layout{display:block}.hero{padding:14px 0}.art{width:18%}h1{font-size:56px}article{font-size:11pt}.example,.definition,.gist,.compare,tr{break-inside:avoid}h2,h3,h4{break-after:avoid}.sheet{overflow:visible}body{background:white;color:black}}
+</style>
+</head>
+<body id="top">
+<header class="top">
+<div class="bar frame">
+<a class="home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>笔记首页</a>
+<div class="controls">
+<button class="control" id="contents" aria-controls="outline" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>目录</button>
+<button class="control" id="theme" aria-label="切换深浅色" title="切换深浅色">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+</div>
+</div>
+<div id="progress"></div>
+</header>
+<main class="frame">
+<div class="hero">
+<div><div class="kicker">逻辑思维　/　课程笔记</div>
+<h1 lang="en">Think <em>Again</em></h1>
+<p class="dek">怎样用理由支撑一个结论？</p></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 300 200">
+<defs><pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V6" stroke="var(--ink)" stroke-width="1.8"/></pattern></defs>
+<path fill="url(#stripes)" d="M15 92a78 72 0 1 1 156 0 78 72 0 0 1-114 64L18 173l14-36Q15 116 15 92Z"/>
+<path fill="var(--art)" d="M30 80a80 69 0 1 1 160 0 80 69 0 0 1-116 62l-42 17 13-38q-15-17-15-41Z"/>
+<path fill="var(--punch)" d="M122 111c0-37 36-68 80-68 45 0 81 31 81 68 0 16-6 30-17 42l15 36-44-18c-10 5-22 8-35 8-44 0-80-31-80-68Z"/>
+<path fill="var(--gold)" d="M122 111c0-29 22-54 52-64 10 10 16 21 16 33 0 31-24 57-58 66-7-10-10-22-10-35Z"/>
+<g fill="#fffaf0"><path d="M65 93V77c0-13 6-22 19-26l3 6c-8 4-11 8-11 14h11v22Zm30 0V77c0-13 6-22 19-26l3 6c-8 4-11 8-11 14h11v22Z"/><path transform="translate(312 207) rotate(180)" d="M65 93V77c0-13 6-22 19-26l3 6c-8 4-11 8-11 14h11v22Zm30 0V77c0-13 6-22 19-26l3 6c-8 4-11 8-11 14h11v22Z"/></g>
+<g stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="m218 25 1-15m12 20 12-16m-2 25 15-6"/></g>
+</svg>
+</div>
+<div class="layout">
+<div class="shade" aria-hidden="true"></div>
+<aside id="outline" aria-label="课程目录">
+<div class="navtitle">章节目录<button id="closeNav" class="control" aria-label="关闭目录">×</button></div>
+<nav aria-label="章节跳转"><div class="group"><a class="level2" href="#argument"><span>01</span> 论证</a>
+<a class="level3" href="#argument-1">论证不是什么</a>
+<a class="level3" href="#argument-2">论证是什么</a>
+<a class="level3" href="#argument-3">为什么要放宽定义</a>
+<a class="level3" href="#argument-4">工作定义</a>
+</div>
+<div class="group"><a class="level2" href="#purposes"><span>02</span> 论证的用途</a>
+<a class="level3" href="#purposes-1">说服</a>
+<a class="level3" href="#purposes-2">辩护</a>
+<a class="level3" href="#purposes-3">好论证也不一定说得动人</a>
+<a class="level3" href="#purposes-4">解释</a>
+</div>
+<div class="group"><a class="level2" href="#language"><span>03</span> 论证的构成：语言</a>
+<a class="level3" href="#language-1">从用途到材料</a>
+<a class="level3" href="#language-2">语言与论证的关系</a>
+<a class="level3" href="#language-3">语言的四个特征</a>
+<a class="level4" href="#language-3-1">① 语言很重要</a>
+<a class="level4" href="#language-3-2">② 约定俗成</a>
+<a class="level4" href="#language-3-3">③ 表征性</a>
+<a class="level4" href="#language-3-4">④ 社会性</a>
+<a class="level3" href="#language-4">语言运作的四个层面</a>
+<a class="level3" href="#language-5">隐藏的规则：finger vs singer</a>
+</div></nav>
+</aside>
+<div>
+<article><h2 id="argument" data-chapter="01">论证</h2>
+<div class="gist">
+<div class="label">一 句 话</div>
+<div class="formula">论证 = <b class="teal">前提</b> + <b class="teal">结论</b></div>
+<div class="note">前提的任务，是为结论提供理由</div>
+</div>
+<h3 id="argument-1">论证不是什么</h3>
+<p>蒙提·派森的成员多受过哲学训练，短剧里每个桥段都对应一种「看起来像争论、其实不是论证」的活动。</p>
+<div class="compare n5">
+<div class="point"><div class="bold">打架</div><div class="note">靠力量压制<span class="pause"><br></span>不靠理由</div></div>
+<div class="point"><div class="bold">大喊大叫</div><div class="note">嗓门大<span class="pause"><br></span>不等于论证好</div></div>
+<div class="point"><div class="bold">辱骂</div><div class="note">骂人赢不了论证<span class="pause"><br></span>也赢不了朋友</div></div>
+<div class="point"><div class="bold">抱怨</div><div class="note">只是情绪反应<span class="pause"><br></span>没有给理由</div></div>
+<div class="point"><div class="bold">单纯反驳</div><div class="note">只是否定<span class="pause"><br></span>双方都没给理由</div></div>
+</div>
+<div class="example">
+<div class="label">例 · 单纯反驳</div>
+<div class="line"><b>我：</b>最好吃的冰淇淋是本和杰瑞的椰子杏仁软糖碎巧克力味。</div>
+<div class="line"><b>你：</b>不，不是的。</div>
+<div class="note spaced">→ 只是意见不合，还不是论证。</div>
+</div>
+<div class="takeaway">五种误区共同缺的，是 <b>为立场给出理由</b></div>
+<h3 id="argument-2">论证是什么</h3>
+<div class="definition">
+<div class="label">蒙提·派森的定义</div>
+论证是一系列相互关联的<b>陈述</b>，用以<b>确立一个命题</b>。
+</div>
+<p>这个定义说清了两件事：<strong>材料</strong>是陈述，由语言构成，所以论证是一种语言现象；<strong>目的</strong>是确立某个命题。</p>
+<p>同样是句子序列，小说和词典就不是论证：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col">序列</th><th scope="col">怎么组织</th><th scope="col">旨在确立命题？</th></tr></thead><tbody>
+<tr><td>小说</td><td>时间顺序</td><td class="dim">否</td></tr>
+<tr><td>词典</td><td>字母顺序</td><td class="dim">否</td></tr>
+<tr class="focus-row"><td><b>论证</b></td><td><b>推理顺序</b></td><td class="teal"><b>是</b></td></tr></tbody></table></div>
+<h3 id="argument-3">为什么要放宽定义</h3>
+<p>有些结论我们<strong>早就知道</strong>，论证并不是为了「确立」它。比如证明毕达哥拉斯定理时，大家早已相信它成立；证明是为了展示它怎样与公理相连，让人理解它<strong>为什么</strong>成立。科学解释也是如此。</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col">类型</th><th scope="col">目的</th><th scope="col">例子</th></tr></thead><tbody>
+<tr><td><b>确立式</b></td><td>让人相信一个新命题</td><td>说服别人接受新观点</td></tr>
+<tr><td><b>理解式</b></td><td>让人明白已知命题为何成立</td><td>几何证明、科学解释</td></tr></tbody></table></div>
+<h3 id="argument-4">工作定义</h3>
+<div class="definition">
+<div class="label">本课采用</div>
+论证是一系列相互关联的句子、陈述或命题，其中一些是<b>前提</b>，一个是<b>结论</b>。前提旨在为结论<b>提供某种理由</b>。
+</div>
+<div class="compare n4">
+<div class="point"><div class="label">组成</div><div class="line">前提 + 结论</div></div>
+<div class="point"><div class="label">材料</div><div class="line">语言</div></div>
+<div class="point"><div class="label">目的</div><div class="line">提供理由</div></div>
+<div class="point"><div class="label">优点</div><div class="line">够灵活</div></div>
+</div>
+<div class="gist">
+<div class="label">一 句 话</div>
+<div class="formula">「某种理由」只要求前提是在<b class="teal">帮结论说话</b></div>
+<div class="note">至于怎么帮、帮到什么程度，定义都不管</div>
+</div>
+<p>可以把理由理解成「因为」后面那半句话。日常说的「因为」本来就很宽，有两个地方没有限制：</p>
+<div class="sheet cols-2"><table><thead><tr><th scope="col">不设限的地方</th><th scope="col">例子</th></tr></thead><tbody>
+<tr><td><b>回答哪种「为什么」都行</b></td><td class="left">问「凭什么说这家店好吃？」<br>答「因为我吃了十次都好吃」→ <b>相信它的理由</b><br><br>问「地上怎么湿了？」<br>答「因为昨晚下过雨」→ <b>它成立的原因</b><div class="note">「确立一个命题」只能管前一种，所以定义才要放宽</div></td></tr>
+<tr><td><b>撑到什么程度都行</b></td><td class="left">可以撑到<b>一定</b>：所有人都会死，苏格拉底是人<br>→ 苏格拉底一定会死<br><br>也可以只撑到<b>很可能</b>：吃了十次都好吃<br>→ 下次大概也好吃</td></tr></tbody></table></div>
+<div class="takeaway">定义写「某种理由」，其实只搭了一个框架<br>前提放在「因为」的位置，结论放在「所以」的位置<br><span class="note">放进去的是哪种理由、是强是弱，都不影响它算不算论证</span></div>
+<div class="definition">
+<div class="label">为什么宽反而是优点</div>
+定义只负责<b>认出</b>「这是不是论证」，不负责<b>打分</b>。先把论证都认出来，好坏以后再评。定义要是一开始就卡得太严，很多日常里的论证连拿来分析的资格都没有。
+</div>
+<div class="example">
+<div class="label">例 · 坏论证也是论证</div>
+<div class="line">右眼皮一直跳，所以今天要倒霉。</div>
+<div class="note spaced">→ 理由很烂，但它确实是在给理由，所以也算论证，只不过是个坏论证。</div>
+</div>
+<h2 id="purposes" data-chapter="02">论证的用途</h2>
+<div class="gist">
+<div class="label">一 句 话</div>
+<div class="formula">论证常见的三种用途：<b class="teal">说服</b>、<b class="teal">辩护</b>、<b class="teal">解释</b></div>
+<div class="note">结构可以一模一样，区别在目的</div>
+</div>
+<div class="compare n3">
+<div class="point"><div class="bold">说服</div><div class="note">改变对方的<br>想法或行动</div></div>
+<div class="point"><div class="bold">辩护</div><div class="note">为结论<br>提供理由</div></div>
+<div class="point"><div class="bold">解释</div><div class="note">讲清一件事<br>为什么会这样</div></div>
+</div>
+<div class="example">
+<div class="label">例 · 考古挖出一件东西</div>
+<div class="line">它是一把大螺丝刀，还是一把小锅铲？</div>
+<div class="line">光看东西本身分不清，得看用它的人是想<b>拧螺丝</b>，还是想<b>翻菜</b>。</div>
+<div class="note spaced">→ 目的决定了一样东西是什么。</div>
+</div>
+<div class="takeaway">论证也一样：<b>先问目的</b>，才知道它是什么、该怎么评<br><span class="note">后面「说服看效果，辩护看理由」，就是从这里推出来的</span></div>
+<h3 id="purposes-1">说服</h3>
+<div class="definition">
+<div class="label">说服</div>
+想<b>改变</b>别人的想法或行动。
+</div>
+<p>销售员光说「你该买这辆车」，打动不了你；补上几条理由，比如看着酷、跑得快、还省油，才可能说动你。销售员要的是<b>把你说动</b>，理由本身好不好，并不真在乎。</p>
+<h3 id="purposes-2">辩护</h3>
+<div class="definition">
+<div class="label">辩护（也叫正当化）</div>
+只为相信某个结论（或做某件事）<b>提供理由</b>，本身并不以改变对方为目标。
+</div>
+<div class="example">
+<div class="label">例 · 买车：同一番话，一个是说服，一个是辩护</div>
+<div class="line">你去二手车市场，看中一辆跑车。<b>销售员</b>和<b>陪你来的朋友</b>说了一模一样的话：</div>
+<div class="indent">「这车看着酷，跑得快，还省油，值得买。」</div>
+<div class="line">你回了一句：「可我家俩孩子，后排太挤了。」</div>
+<div class="line"><b>销售员：</b>「孩子还小，挤挤就行。今天就定，我再给你便宜两千。」</div>
+<div class="note">→ <b>说服</b>：你的理由不管用，销售员只管劝你掏钱</div>
+<div class="line"><b>朋友：</b>「那确实不合适，咱再看看大点的。」</div>
+<div class="note">→ <b>辩护</b>：你的理由站得住，朋友就认；买哪辆，你自己定</div>
+<div class="note spaced">→ 光听那番话，分不出是说服还是辩护。等你说「不」就分出来了：销售员要的是你掏钱，朋友只是把理由摆给你看。</div>
+</div>
+<div class="definition">
+<div class="label">认出辩护的两个信号</div>
+对方选了别的，<b>你也没意见</b>；对方给出有力的反对理由，<b>你还乐意接受</b>。<br><span class="note">销售员这两条都做不到，正好拿来区分说服和辩护。</span>
+</div>
+<p>目的不同，评价论证的标准也就不同：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col"></th><th scope="col">说服</th><th scope="col">辩护</th></tr></thead><tbody>
+<tr><td class="key"><b>目的</b></td><td>改变对方</td><td>提供理由</td></tr>
+<tr><td class="key"><b>看重</b></td><td><b>管不管用</b><br><span class="note">对方变了就行<br>理由再烂也无所谓</span></td><td><b>理由好不好</b><br><span class="note">够不够充分、靠不靠得住<br>经不经得起推敲</span></td></tr></tbody></table></div>
+<div class="takeaway">说服看<b>效果</b>，辩护看<b>理由</b><br><span class="note">说得动人的论证不一定好，好论证也不一定说得动人</span></div>
+<p>两种目的并不互斥，现实里常常混在一起。所以碰到一个论证，下面两个问题要分开问，可以都答「是」：</p>
+<div class="sheet cols-2"><table><thead><tr><th scope="col">问自己</th><th scope="col">答「是」</th></tr></thead><tbody>
+<tr><td class="left">对方想改变我的想法或行动吗？</td><td><b>说服</b></td></tr>
+<tr><td class="left">对方在给我理由吗？<br><span class="note">不管是为我已经信的事，还是为让我改主意</span></td><td><b>辩护</b></td></tr></tbody></table></div>
+<h3 id="purposes-3">好论证也不一定说得动人</h3>
+<p>05 讲学生 Jessica 提出：论证就算有力、有效、合理，也可能谁都说服不了。先分清两件常被混为一谈的事：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col"></th><th scope="col">合理</th><th scope="col">有说服力</th></tr></thead><tbody>
+<tr><td class="key"><b>指的是</b></td><td>给出了充分的理由<br><span class="note">前提为真、推理有效<br>没有明显漏洞</span></td><td>对方心里接受了<br><span class="note">愿意改变自己的立场</span></td></tr>
+<tr><td class="key"><b>属于</b></td><td>逻辑问题</td><td>心理问题</td></tr></tbody></table></div>
+<p>两者会脱节，说到底是因为<b>人并不总是理性的</b>：对方可能没看懂，可能被自己原来的错误看法挡住，也可能有偏见；宗教和文化信仰根深蒂固时，再好的论证也撼不动。</p>
+<div class="takeaway">说服失败 <b>≠</b> 论证失败<br><span class="note">目的是说服，对方没被说动才算失败<br>目的只是给出理由，对方拒绝了，论证照样达成了目标</span></div>
+<div class="note centered">争完没说服对方，先想清楚：自己本来是想说服，还是只想把理由摆出来</div>
+<div class="definition">
+<div class="label">另一个目标：让对方理解你</div>
+学生 Judith 补充：有时论证不是为了让人接受，只是让人<b>明白你为什么这么想</b>，哪怕你知道对方不会接受这些理由。
+</div>
+<div class="example">
+<div class="label">为什么值得这样做</div>
+<div class="line">彼此明白对方的理由，就会多一些<b>尊重和体谅</b>。</div>
+<div class="line">论证做得周全，别人就算不同意，也会<b>更尊重你说的话</b>。什么都盲目反驳，不是理智上诚实的交流。</div>
+<div class="line">练着把理由讲清楚，自己也会<b>更能听进别人的观点</b>。</div>
+<div class="note spaced">→ 反面例子是政治辩论：政客只冲自己的支持者喊口号，不听对方。要是双方都讲清立场背后的理由，就能找到兼顾双方最看重的价值的妥协。</div>
+</div>
+<p>把目标定成「说服所有人」，注定受挫：总有人看不懂，或者看懂了也不接受你的前提。目标降下来，照样能做成三件事：</p>
+<div class="compare n3">
+<div class="point"><div class="bold">让人理解你</div><div class="note">别人明白<br>你的立场和理由</div></div>
+<div class="point"><div class="bold">理解对方</div><div class="note">慢慢明白<br>对方的立场和理由</div></div>
+<div class="point"><div class="bold">给出理由</div><div class="note">给对方相信<br>你结论的充分理由</div></div>
+</div>
+<p>要是你确信自己的论证站得住，对方还是不接受，就有理由认为问题出在对方身上。你没法让对方承认，但自己知道，已经尽到了论证者的责任。</p>
+<div class="takeaway">降低目标，<b>不等于降低标准</b></div>
+<p>原文里「有效」一个词指了三件事，容易看混：</p>
+<div class="sheet cols-2"><table><thead><tr><th scope="col">出现在</th><th scope="col">「有效」指的是</th></tr></thead><tbody>
+<tr><td class="left">04 讲：说服只关心<br>论证是否有效</td><td class="left"><b>管不管用</b>，能不能把人说动</td></tr>
+<tr><td class="left">05 讲：有力、有效且合理<br>推理形式有效</td><td class="left">逻辑术语 <b>valid</b><br><span class="note">前提都为真时，结论不可能为假</span></td></tr>
+<tr><td class="left">05 讲：说服失败时<br>论证仍有效</td><td class="left"><b>仍然算数</b>，达到了你的目的</td></tr></tbody></table></div>
+<div class="note centered">学到第二部分「演绎」以后，「有效」只用第二种意思</div>
+<h3 id="purposes-4">解释</h3>
+<p>我们时时刻刻都在解释，回答的都是「为什么」。解释常常就是一个论证：</p>
+<div class="sheet cols-2"><table><thead><tr><th scope="col">问答</th><th scope="col">在论证里</th></tr></thead><tbody>
+<tr><td class="key">为什么 <b>X</b>？</td><td>X 是<b>结论</b>：已经发生、已经知道的事</td></tr>
+<tr><td class="key">因为 <b>Y</b></td><td>Y 是<b>前提</b>：讲清 X 为什么会发生</td></tr></tbody></table></div>
+<p>所以解释只针对真发生过的事：问「杜克为什么 2010 年夺冠」有意义；问「杜克为什么 2011 年夺冠」就没意义，那年没赢。</p>
+<div class="note centered">这就是前面说的<b>理解式</b>论证：不是让人相信 X，而是让人明白 X 为什么成立</div>
+<p>注意：05 讲 Judith 说的「理解」，和这里的「解释」不是一回事。两者都不要求对方相信结论，讲清的东西不同：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col"></th><th scope="col">05 讲：让对方理解你</th><th scope="col">06 讲：解释</th></tr></thead><tbody>
+<tr><td class="key"><b>讲清的是</b></td><td>你为什么这么想</td><td>一件事为什么会发生</td></tr>
+<tr><td class="key"><b>给出的是</b></td><td>你的理由<br><span class="note">形式上接近辩护</span></td><td>它发生的原因</td></tr></tbody></table></div>
+<div class="note centered">04 讲末尾说「第三个目的是解释」，05 讲又说「第三个目标是理解」<br>别被两个「第三」绕晕：课程正式列的三种用途是说服、辩护、解释，「理解」是学生讨论时补充的</div>
+<p>解释分四种：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col">类型</th><th scope="col">回答的是</th><th scope="col">例子</th></tr></thead><tbody>
+<tr><td class="key"><b>因果解释</b></td><td class="key">是什么引起的</td><td class="left">玻璃为什么碎了？因为被球砸了</td></tr>
+<tr><td class="key"><b>目的解释</b></td><td class="key">为了什么</td><td class="left">他为什么早起？为了赶头班车</td></tr>
+<tr><td class="key"><b>形式解释</b></td><td class="key">形状、结构</td><td class="left">方木块为什么塞不进圆孔？因为形状对不上</td></tr>
+<tr class="focus-row"><td class="key"><b>质料解释</b></td><td class="key">用什么做的</td><td class="left">MacBook 为什么轻？因为它是铝做的</td></tr></tbody></table></div>
+<p>四种解释不是四选一，同一件事可以四种一起讲，讲得越全，理解越完整：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col">类型</th><th scope="col">火车为什么鸣笛</th><th scope="col">乔跳出飞机<br>为什么往下掉</th></tr></thead><tbody>
+<tr><td class="key"><b>因果</b></td><td class="left">列车员拉了拉杆</td><td class="left">重力</td></tr>
+<tr><td class="key"><b>目的</b></td><td class="left">正经过路口<br>提醒汽车：火车来了</td><td class="left">他跳下来<br>是为了寻求刺激</td></tr>
+<tr><td class="key"><b>形式</b></td><td class="left">汽笛的形状<br>让空气按特定方式振动</td><td class="left">身形是流线型的<br>所以掉得快</td></tr>
+<tr><td class="key"><b>质料</b></td><td class="left">空气的密度<br>产生了那种声音</td><td class="left">身体的密度<br>比空气大得多</td></tr></tbody></table></div>
+<p>解释有两种写法：</p>
+<div class="sheet cols-2"><table><thead><tr><th scope="col">写法</th><th scope="col">怎么讲</th></tr></thead><tbody>
+<tr><td class="key"><b>叙事式</b></td><td class="left"><b>讲故事</b>：先发生了什么，后发生了什么<br><span class="note">例：你为什么搬到杜克？「那年拿到了杜克的工作，家里也想换个环境，就搬来了。」</span></td></tr>
+<tr><td class="key"><b>论证式</b></td><td class="left"><b>套规律</b>：先摆出一条到处都成立的规律，再说这件事正好符合它<br><span class="note">例：瓶子为什么裂了？「水结冰会变大，瓶里的水结冰了，所以瓶子被撑裂了。」</span></td></tr></tbody></table></div>
+<div class="takeaway">故事只讲得清<b>这一回</b>，规律能管<b>一大片</b><br><span class="note">处境差不多的人，不一定都会搬去杜克<br>可哪瓶水结了冰，都会变大<br>所以课上主要讲论证式</span></div>
+<div class="example">
+<div class="label">例 · 论证式解释，拆开看</div>
+<div class="line"><b>问：</b>放进冷冻室的一瓶水，为什么裂了？</div>
+<div class="line">① <b>规律</b>（课上叫「普遍原则」）：水结冰时会变大。哪儿的水都这样。</div>
+<div class="line">② <b>这件事符合规律：</b>瓶里的水结成了冰。</div>
+<div class="line">③ <b>所以：</b>冰变大，把瓶子撑裂了。</div>
+<div class="note spaced">→ 同一条规律，还能解释冬天水管为什么冻裂、啤酒放进冷冻室为什么会炸。</div>
+</div>
+<div class="example">
+<div class="label">例 · 课上的例子：氦气球为什么上升</div>
+<div class="line">① <b>规律：</b>东西放在空气或水里，密度比周围小就往上升，比周围大就往下落。</div>
+<div class="line">② <b>这件事符合规律：</b>氦气球的密度比空气小。</div>
+<div class="line">③ <b>所以：</b>氦气球会上升。</div>
+<div class="note spaced">→ 第②步不是另举一个例子，而是说眼前这件事正好符合规律里的条件。把②换成「书的密度比空气大」，同一条规律就解释了书为什么往下掉。</div>
+</div>
+<div class="definition">
+<div class="label">解释到底在干什么</div>
+一件事让人纳闷，就把它<b>归到一条熟悉的规律下面</b>。一看它跟以前见过的事是一回事，也就不纳闷了。<br><span class="note">瓶子突然裂了，挺奇怪；知道它跟水管冻裂是一回事，就不奇怪了。课上管这叫「把具体的事纳入普遍模式」。</span>
+</div>
+<p>解释常和另外三样东西搅在一起：概括、预测、理由。先用大白话分清：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col"></th><th scope="col">是什么</th><th scope="col">例子</th></tr></thead><tbody>
+<tr><td class="key"><b>概括</b></td><td class="left">把很多次的情况<br>总结成一句话</td><td class="left">这家店的菜，每次都咸</td></tr>
+<tr><td class="key"><b>预测</b></td><td class="left">事情还没发生<br>先说出它会发生</td><td class="left">乌云密布，说一会儿要下雨</td></tr>
+<tr><td class="key"><b>理由</b></td><td class="left">让你有根据去<b>相信</b>一件事</td><td class="left">地上湿了 → 让你相信下过雨</td></tr>
+<tr class="focus-row"><td class="key"><b>解释</b></td><td class="left">讲清一件事<b>为什么</b>会发生</td><td class="left">下过雨 → 讲清地上为什么湿</td></tr></tbody></table></div>
+<div class="note centered">后两行方向正好相反：地湿是你相信下过雨的<b>理由</b>，下雨是地湿的<b>解释</b></div>
+<p>这四样常常一起出现，看两个例子就知道，它们其实能拆开：</p>
+<div class="example">
+<div class="label">例 · 公鸡打鸣：有概括、有预测，没有解释</div>
+<div class="line">每天早上公鸡一叫，过一阵太阳就出来，天天如此 → 有<b>概括</b></div>
+<div class="line">听见鸡叫，就知道天快亮了 → 有<b>预测</b></div>
+<div class="line">可太阳<b>为什么</b>会升起？跟公鸡叫不叫没关系，把公鸡关起来，太阳照样出来 → 没有<b>解释</b></div>
+<div class="note spaced">→ 鸡叫只是天亮的信号，能拿来预测；太阳升起是因为地球在转，跟鸡叫不沾边。课上用的波德定律也是这个道理：一个公式能算准行星离太阳多远，却说不出行星为什么在那儿。</div>
+</div>
+<div class="example">
+<div class="label">例 · 艾滋病母婴传播：有解释，没有预测，也没有理由</div>
+<div class="line">一位母亲有艾滋病，孩子生下来也有。</div>
+<div class="line">孩子为什么有？是从母亲那里传染的 → 有<b>解释</b></div>
+<div class="line">事先能说「这孩子一定会得」吗？不能，这种传染连一半都不到 → 没有<b>预测</b></div>
+<div class="line">你凭什么相信孩子有病？光凭「母亲有病」没法认定，靠的是给孩子验血、查出了病毒 → 母亲的病也不是<b>理由</b></div>
+</div>
+<div class="takeaway">说得准，不一定讲得清为什么<br>讲得清为什么，也不一定事先说得准</div>
+<p>三种用途放在一起比，目的不同，怎样才算成功也不同：</p>
+<div class="sheet cols-4"><table><thead><tr><th scope="col">用途</th><th scope="col">对方原本</th><th scope="col">想做到</th><th scope="col">怎样算成功</th></tr></thead><tbody>
+<tr><td class="key"><b>说服</b></td><td>不信</td><td>让对方相信<br>或者去做</td><td>把人说动了</td></tr>
+<tr><td class="key"><b>辩护</b></td><td>信不信<br>都行</td><td>给出<br>相信的理由</td><td>理由站得住<br><span class="note">对方不接受也算</span></td></tr>
+<tr><td class="key"><b>解释</b></td><td>知道事情<br>已经发生</td><td>讲清它<br>为什么会发生</td><td>让人<br>不再困惑</td></tr></tbody></table></div>
+<h2 id="language" data-chapter="03">论证的构成：语言</h2>
+<div class="gist">
+<div class="label">一 句 话</div>
+<div class="formula">论证 = <b class="teal">句子、陈述、命题</b>的集合 → 由<b class="teal">语言</b>构成</div>
+<div class="note">所以理解论证，先得理解语言</div>
+</div>
+<h3 id="language-1">从用途到材料</h3>
+<p>上一讲讲论证的<b>用途</b>，这一讲讲它由什么<b>材料</b>做成。解释一件事有两种方式：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col">解释方式</th><th scope="col">问的是</th><th scope="col">例子</th></tr></thead><tbody>
+<tr><td class="key"><b>指目的</b></td><td>它为了什么</td><td class="left">乔为什么去商店？<br>为了买牛奶</td></tr>
+<tr><td class="key"><b>指材料</b></td><td>它由什么做成</td><td class="left">MacBook 为什么轻？<br>因为由铝制成</td></tr></tbody></table></div>
+<div class="takeaway">论证由<b>句子、陈述、命题</b>组成，而这些又由<b>语言</b>构成<br><span class="note">所以接下来几次讲座要探讨语言的本质</span></div>
+<h3 id="language-2">语言与论证的关系</h3>
+<div class="definition">
+<div class="label">一条推论</div>
+论证由语言构成 → 能提出论证的，必然是<b>能用语言</b>的生物。
+</div>
+<p>别的动物也能用一点最低限度的语言，但<b>不够复杂</b>到能提出论证：</p>
+<div class="example">
+<div class="label">例 · 山羊「哔哔」</div>
+<div class="line">山羊发出「哔哔」声，听起来像在说什么，但它不是在论证。</div>
+<div class="line">也许在打斗，也许在抵御它认为是敌人的东西——<b>都不是论证</b>。</div>
+</div>
+<div class="takeaway">其他动物能用语言，但不足以提出论证<br><span class="note">人类是<b>唯一</b>会论证和推理的动物</span></div>
+<p>既然其他动物也能用语言，就不能简单把人定义成「会说话的动物」。亚里士多德说的是「<b class="teal">理性的动物</b>」「会推理的动物」——因为其他动物做不到。所以，更好地理解语言，就能更好地理解人类和论证。</p>
+<h3 id="language-3">语言的四个特征</h3>
+<div class="gist">
+<div class="label">四 个 特 征</div>
+<div class="formula"><b class="teal">重要</b> · <b class="teal">约定俗成</b> · <b class="teal">表征性</b> · <b class="teal">社会性</b></div>
+</div>
+<h4 id="language-3-1">① 语言很重要</h4>
+<p>没有语言，生活会变得极其困难。海伦·凯勒的例子：</p>
+<div class="example">
+<div class="label">例 · 海伦·凯勒</div>
+<div class="line">她出生时能看能听，不久后就失去了视力和听力。</div>
+<div class="line">很久以后，她才获得使用语言的能力——那一刻她意识到：<b>「水」这个东西，有一个名字叫「水」</b>。</div>
+<div class="line">获得语言后，她的视听<b>并没有恢复</b>，却走遍全国演讲、从 Radcliffe 毕业。</div>
+<div class="note spaced">→ 一切，仅仅因为语言进入了她的生活。</div>
+</div>
+<div class="note centered">语言极其有用——街上到处是标志牌，文字无处不在</div>
+<div class="definition">
+<div class="label">一个谜题</div>
+我们没刻意关注语言，却能把语言用得这么熟练、达成这么多目的，靠的是什么？<br><span class="note">答案就在第二个特征里。</span>
+</div>
+<h4 id="language-3-2">② 约定俗成</h4>
+<p>约定俗成 = <b>惯例</b>。美国靠右行驶就是惯例：</p>
+<div class="example">
+<div class="label">惯例长什么样</div>
+<div class="line">① 一种<b>普遍的行为模式</b>，社会上大多数人定期遵守。</div>
+<div class="line">② 谁偏离了这个模式，就会<b>被批评</b>。</div>
+</div>
+<p>语言也一样：有特定的用词模式，谁偏离了，就会被说「说错了」「不合语法」。</p>
+<p>惯例可以<b>变</b>——英国就靠左行驶。语言也是：同一个词，在不同语言里意思可以截然不同：</p>
+<div class="example">
+<div class="label">例 · football</div>
+<div class="line">美国：<b>美式橄榄球</b>（除了开球和定位踢，几乎不用脚碰球）。</div>
+<div class="line">世界其他地方：美国人说的<b>英式足球</b>。</div>
+<div class="note spaced">→ 用 money 这个词指代袜子，英语其实<b>本可以</b>——只是没这样做。所以惯例看起来有点随意。</div>
+</div>
+<div class="definition amber">
+<div class="label">⚠️ 易错点</div>
+语言<b>远非完全随意</b>——惯例是有<b>限制</b>的。两条限制来自后面两个特征：<b>表征性</b>和<b>社会性</b>。
+</div>
+<h4 id="language-3-3">③ 表征性</h4>
+<p>用语言时，我们常试图<b>指称</b>世界上的物体、<b>描述</b>世界上的事实。不能靠改语言来改事实：</p>
+<div class="example">
+<div class="label">例 · 年轻的林肯</div>
+<div class="line">林肯（当律师时）问证人：「一匹马有几条腿？」</div>
+<div class="line">证人：「四条。」</div>
+<div class="line">林肯：「那如果我们把<b>尾巴</b>叫做腿呢？」</div>
+<div class="line">证人：「那这匹马就有五条腿。」</div>
+<div class="line">林肯：「<b>绝对不是，那是错的。</b>」</div>
+<div class="note spaced">→ 把尾巴叫成腿，不会让它真的变成腿。</div>
+</div>
+<div class="example">
+<div class="label">例 · 袜子变钱</div>
+<div class="line">你抽屉里有很多袜子，于是说：我要用「钱」来指代袜子。</div>
+<div class="line">——这样我就突然变得很有钱了？<b>行不通。</b></div>
+<div class="note spaced">→ 语言改不了你的财务状况，因为那是客观事实。</div>
+</div>
+<div class="takeaway">语言<b class="orange">无法改变客观事实</b><br><span class="note">这就是表征性给「随意性」套上的第一条限制</span></div>
+<h4 id="language-3-4">④ 社会性</h4>
+<p>语言惯例的第二条限制，来自语言本身是一种<b>社会现象</b>。当然有时我们会自言自语、给自己写便条，但从根本上，语言是<b>为社会功能演化出来的</b>。</p>
+<p>所以，遵循语言共同体共享的惯例才有意义：</p>
+<div class="example">
+<div class="label">例 · 葡萄柚</div>
+<div class="line">你觉得「葡萄柚」这名字很傻——它长得像大柠檬，不像葡萄。</div>
+<div class="line">可你要是在餐厅说「来一杯<b>巨型柠檬</b>汁」，多半得不到想要的东西。</div>
+<div class="note spaced">→ 就算觉得惯例「不合理」，为了沟通，也得遵循它。</div>
+</div>
+<div class="example">
+<div class="label">例 · Monty Python「只说变位词的人」</div>
+<div class="line">短片里嘉宾完全用<b>变位词</b>说话，交流几乎无法进行。</div>
+<div class="note spaced">→ 语言是<b>共享</b>的。一旦共享，遵循社会惯例就有道理，哪怕你不喜欢。</div>
+</div>
+<div class="sheet cols-2"><table><thead><tr><th scope="col">特征</th><th scope="col">带来的限制</th></tr></thead><tbody>
+<tr><td class="key"><b>很重要</b></td><td>—</td></tr>
+<tr><td class="key"><b>约定俗成</b></td><td>看似随意，但有限制</td></tr>
+<tr><td class="key"><b>表征性</b></td><td>改不了客观事实</td></tr>
+<tr><td class="key"><b>社会性</b></td><td>得遵循共享惯例</td></tr></tbody></table></div>
+<h3 id="language-4">语言运作的四个层面</h3>
+<p>光说「语言是惯例」太肤浅，得弄清惯例具体是哪些规则。说一句「给我来点意大利辣香肠」，能顺利点成餐，其实同时满足了四个层面的规则：</p>
+<div class="sheet cols-3"><table><thead><tr><th scope="col">层面</th><th scope="col">要求</th><th scope="col">例子</th></tr></thead><tbody>
+<tr><td class="key"><b>物理发声</b></td><td>说得够大声、够清晰</td><td class="left">嘈杂的披萨店里<br>要提高音量</td></tr>
+<tr><td class="key"><b>语义</b></td><td>用对对方<br>有意义的词</td><td class="left">「gimmy」不是标准词，<br>但对方能懂你的意思</td></tr>
+<tr><td class="key"><b>句法</b></td><td>词按正确顺序排</td><td class="left">「给我一份辣香肠披萨」<br>而不是「披萨一份辣香肠给我」</td></tr>
+<tr class="focus-row"><td class="key"><b>礼仪</b></td><td>遵守社交礼貌规范</td><td class="left">说「请给我…」<br>而不是直接命令</td></tr></tbody></table></div>
+<div class="takeaway">哪一层出问题，沟通就卡在哪</div>
+<h3 id="language-5">隐藏的规则：finger vs singer</h3>
+<div class="example">
+<div class="label">一个发音谜题</div>
+<div class="line">finger 里的 g 发<b>硬音</b>，singer 里的 g 发<b>软音</b>。</div>
+<div class="line">我们人人都会发、都发得对，却没几个人说得清<b>为什么</b>。</div>
+</div>
+<p>规则其实藏在这儿：</p>
+<div class="example">
+<div class="label">规则</div>
+<div class="line">以「nger」结尾的单词：</div>
+<div class="indent">· 由「ng」结尾的<b>动词</b>派生而来 → g 发<b>软音</b>（sing → <b>singer</b>）</div>
+<div class="indent">· 不是动词派生 → g 发<b>硬音</b>（<b>finger</b>）或中等音（plunger / danger）</div>
+</div>
+<div class="takeaway">我们在<b>不知道规则</b>的情况下，照样<b>按规则</b>使用语言<br><span class="note">这门课要做的，就是把这些藏在暗处的规则挖出来——尤其在论证的时候</span></div>
+</article>
+<footer><a href="../index.html">← 笔记首页</a><a href="#top">回到顶部 ↑</a></footer>
+</div>
+</div>
+</main>
+<script>
+const one=s=>document.querySelector(s), root=document.documentElement;
+const trigger=one('#contents'), menu=one('#outline'), links=[...menu.querySelectorAll('a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const mobile=matchMedia('(max-width:860px)');
+let active=-1;
+function update(){
+  const pos=scrollY, end=root.scrollHeight-innerHeight;
+  one('#progress').style.transform='scaleX('+Math.min(1,Math.max(0,pos/Math.max(1,end)))+')';
+  const line=one('.top').offsetHeight+38;
+  let i=0;
+  while(i+1<heads.length && heads[i+1].getBoundingClientRect().top<=line)i++;
+  if(end-pos<2)i=heads.length-1;
+  if(i===active)return;
+  active=i;
+  links.forEach((a,j)=>j===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  if(!mobile.matches){
+    const elem=links[i],top=elem.offsetTop;
+    if(top<menu.scrollTop || top+elem.offsetHeight>menu.scrollTop+menu.clientHeight)menu.scrollTop=top-60;
+  }
+}
+function drawer(open,restore=true){
+  document.body.classList.toggle('open',open);
+  trigger.setAttribute('aria-expanded',String(open));
+  if(open){
+    menu.setAttribute('role','dialog');menu.setAttribute('aria-modal','true');
+    one('#closeNav').focus({preventScroll:true});
+    menu.scrollTop=links[Math.max(0,active)].offsetTop-100;
+  }else{
+    menu.removeAttribute('role');menu.removeAttribute('aria-modal');
+    if(restore)trigger.focus({preventScroll:true});
+  }
+}
+trigger.onclick=()=>drawer(true);
+one('#closeNav').onclick=one('.shade').onclick=()=>drawer(false);
+menu.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)drawer(false,false)});
+document.addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('open'))return;
+  if(e.key==='Escape')drawer(false);
+  if(e.key==='Tab'){
+    const first=one('#closeNav'),last=links[links.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+one('#theme').onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.setItem('think-again-theme',root.dataset.theme)}catch(e){}
+};
+let queued=false;
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update()})}},{passive:true});
+addEventListener('resize',()=>{if(!mobile.matches)drawer(false,false);update()});
+addEventListener('load',update);update();
+</script>
+</body>
+</html>
