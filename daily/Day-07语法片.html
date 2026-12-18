@@ -1,0 +1,419 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 07 语法片｜初级语法 Unit 35–40</title><script>if(new URLSearchParams(location.search).get("mode")==="practice"){document.documentElement.classList.add("practice")}</script><style>
+:root{color-scheme:dark;--paper:#0f1714;--card:#18231f;--ink:#edf4f0;--muted:#a5b4ac;--accent:#58c9a4;--accent-dark:#8bddc0;--accent-soft:#20382f;--line:#304139;--blue-soft:#171f24;--warning:#efbd75;--warning-soft:#34291b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d3228 0,transparent 28rem),var(--paper);color:var(--ink);font:16px/1.82 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:20}.reading-progress span{display:block;width:0;height:100%;background:#53b895}
+main{max-width:860px;margin:auto;padding:24px clamp(18px,4vw,32px) 72px}
+a{color:var(--accent)}
+main>a{display:inline-flex;align-items:center;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:650;text-decoration:none}
+main>a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,42px);border-radius:28px;background:linear-gradient(140deg,#143c32,#216651);box-shadow:0 18px 50px rgba(0,0,0,.28);color:#fff}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-105px;top:-120px;border:42px solid rgba(255,255,255,.055);border-radius:50%;pointer-events:none}
+h1{position:relative;z-index:1;margin:0;line-height:1.25;letter-spacing:-.02em}
+h1:before{content:"90 DAYS · ENGLISH GRAMMAR";display:block;margin-bottom:20px;color:#a9d7c5;font-size:11px;font-weight:750;letter-spacing:.16em}
+h1 .day{display:block;font-size:clamp(2.8rem,9vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.055em}
+h1 .kind{display:inline-block;margin-top:15px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#d7eee4;font-size:12px;font-weight:700;letter-spacing:.12em}
+h1 .sep{display:none}
+h1 .title{display:block;max-width:680px;margin-top:14px;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:700;line-height:1.45;letter-spacing:0}
+.hero>p{position:relative;z-index:1;margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);color:#dcebe5;font-size:14px;line-height:1.85}
+nav{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.09);color:#f2faf6;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.17)}
+.unit{margin:48px 0 0}
+.unit-heading{padding:0 4px}
+.unit-heading h2{position:relative;margin:0 0 18px;padding:0 0 0 17px;border:0;color:var(--ink);font-size:clamp(1.25rem,4vw,1.65rem);font-weight:760;line-height:1.45;letter-spacing:-.02em}
+.unit-heading h2:before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:5px;background:var(--accent)}
+.knowledge{margin:0 0 20px;padding:clamp(20px,4vw,32px);border:1px solid rgba(65,85,75,.72);border-radius:22px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+h3{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--accent-dark);font-size:clamp(1.05rem,3.5vw,1.22rem);font-weight:750;line-height:1.55}
+p{margin:14px 0}
+b{color:#79d8b5;font-weight:720}
+.note{margin:16px 0;padding:13px 16px;border-left:3px solid #628d7b;border-radius:0 12px 12px 0;background:#1b2822}
+.note.formula{border-left-color:#58b596;background:var(--accent-soft)}
+.note.why{border-left-color:#719fba;background:#19262e}
+.note.compare{border-left-color:#9a8ed0;background:#252234}
+.note.warning{border-left-color:#d89b4e;background:var(--warning-soft)}
+.note.warning:before{content:"别踩坑";display:block;margin-bottom:3px;color:var(--warning);font-size:11px;font-weight:800;letter-spacing:.12em}
+ul{margin:22px 0 0;padding:0;list-style:none}
+ul.examples{padding:8px 18px 10px;border:1px solid #2d3b44;border-radius:16px;background:var(--blue-soft);counter-reset:example}
+ul.examples:before{content:"原创例句 · EXAMPLES";display:block;padding:9px 0 7px 32px;color:#9bb0bd;font-size:10px;font-weight:800;letter-spacing:.13em}
+ul.examples li{position:relative;padding:13px 0 13px 32px;border:0;counter-increment:example;color:#e7eef2;font-size:15.5px;line-height:1.65}
+ul.examples li+li{border-top:1px solid #2d3a42}
+ul.examples li:before{content:counter(example,decimal-leading-zero);position:absolute;left:0;top:15px;color:#879eac;font-size:10px;font-weight:700;letter-spacing:.02em}
+li span{display:block;margin-top:4px;color:#a9b8c0;font-size:13.5px;line-height:1.65}
+ul.concept-list{padding:6px 18px;border:1px solid var(--line);border-radius:14px;background:#1b2621}
+ul.concept-list li{padding:11px 0;list-style:none}
+ul.concept-list li+li{border-top:1px solid var(--line)}
+.exercise .unit-heading h2{padding-left:17px}
+.essay-intro{margin:0 4px 14px;color:var(--muted);font-size:14px}
+.essay{padding:clamp(21px,4vw,34px);border:1px solid #423b2e;border-radius:22px;background:#242119;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.essay p{margin:0;color:#eee8dc;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.95}
+.essay p+p{margin-top:18px;padding-top:18px;border-top:1px dashed #4a4233}
+.complex-guide{margin-top:20px;padding:clamp(20px,4vw,30px);border:1px solid #2d3e48;border-radius:22px;background:#172229}
+.complex-guide h3{border-bottom-color:#30434e;color:#9ecce0}
+ul.complex-list{padding:0;counter-reset:complex}
+ul.complex-list li{position:relative;padding:14px 0 14px 32px;counter-increment:complex;color:#dce8ed;font-size:15px}
+ul.complex-list li+li{border-top:1px solid #2d3e47}
+ul.complex-list li:before{content:counter(complex);position:absolute;left:0;top:15px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a414e;color:#c0dbe7;font-size:10px;font-weight:750}
+.answers{margin-top:22px}
+button{width:100%;min-height:52px;padding:13px 20px;border:0;border-radius:14px;background:#247e63;box-shadow:0 7px 18px rgba(23,107,86,.18);color:#fff;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .2s}
+button:hover{background:#2b9373;transform:translateY(-1px)}
+button:disabled{background:#3b4a43;box-shadow:none;cursor:default;transform:none}
+article{margin:12px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #65b99c;border-radius:14px;background:#1a2621;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+article>b{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent-dark);font-size:12px}
+article p{margin:8px 0;font-size:14px;line-height:1.75}
+article p:first-of-type{color:#dfa696}
+article p:nth-of-type(2){color:#82d9b6}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ main{padding:16px 13px 56px}
+ .hero{border-radius:22px}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ .unit{margin-top:38px}
+ .unit-heading h2{font-size:20px}
+ .knowledge{border-radius:18px}
+ ul.examples{padding-left:14px;padding-right:14px}
+ ul.examples li{font-size:15px}
+ .essay p{font-size:16.5px}
+}
+@media(min-width:760px){.knowledge:nth-of-type(odd){}.hero>p{font-size:15px}}
+@media print{:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#17231f;--muted:#65716b;--accent:#176b56;--accent-dark:#124d3f;--accent-soft:#e8f3ed;--line:#dfe6e0;--blue-soft:#f2f6f9;--warning:#a86019;--warning-soft:#fff7e9}body{background:#fff;color:#17231f}.reading-progress,nav,button{display:none}.hero{box-shadow:none}.knowledge,.essay{box-shadow:none;break-inside:avoid}article[hidden]{display:block!important}}
+
+main{overflow-wrap:anywhere}
+.essay p{font-family:Georgia,"Times New Roman","DejaVu Serif",serif}
+.examples .en{font-size:inherit;color:inherit;margin:0;line-height:inherit}
+.examples .zh .dash{display:inline;margin:0}
+.practice .kind:after{content:" · 练习模式"}
+.practice ul.examples:before{content:"看中文，回忆英文";font-size:12px;letter-spacing:.06em;color:#9cdec9}
+.practice ul.examples li{display:flex;flex-direction:column;gap:9px;padding-block:17px}
+.practice ul.examples li:before{top:19px}
+.practice .examples .en,.practice .examples .zh .dash{display:none}
+.practice .examples .zh{order:1;font-size:15.5px;color:var(--ink);margin:0}
+.practice .examples li.ready .en{order:2;display:block;min-height:1.65em;color:#91e0bf;border-bottom:1px dashed #415853;padding-bottom:5px}
+.example-actions{display:flex;gap:10px;order:3}
+.example-actions button{flex:1;min-height:44px;padding:7px 6px;border-radius:10px;font-size:14px;box-shadow:none;touch-action:manipulation}
+.example-actions .full:not(:disabled){color:#c1e7da;background:#233930;border:1px solid #3f685c}
+.example-actions button:disabled{background:#25312e;color:#9aaba5}
+.mode-switch{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.mode-switch p{text-align:center;color:var(--muted);font-size:14px;margin:0 0 12px}
+#switch-mode{min-height:56px;font-size:17px;background:var(--accent);color:#0b2920}
+button:focus-visible,a:focus-visible{outline:3px solid #fabd72;outline-offset:3px}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+@media print{.mode-switch,.example-actions{display:none}article[hidden]{display:none!important}}
+</style></head><body><div class="reading-progress" aria-hidden="true"><span></span></div><main><a href="../index.html#daily">← 每日打怪</a><header class="hero"><h1><span class="day">Day 07</span><span class="kind">语法片</span><span class="sep">｜</span><span class="title">请人做事、说起从前、介绍事物与简短应答</span></h1>
+<p>教材：《剑桥初级英语语法》Unit 35–40（PDF 页 89–100）。从酒店前台的一句「请在这里签字」开始，学会提议一起做事、聊过去的习惯，分清 there 和 it，再练习用两三个词接住对方的话。</p>
+<nav aria-label="本页目录"><a href="#part1">Unit 35</a><a href="#part2">Unit 36</a><a href="#part3">Unit 37</a><a href="#part4">Unit 38</a><a href="#part5">Unit 39</a><a href="#part6">Unit 40</a><a href="#part7">找错短文</a></nav></header><section class="unit"><div class="unit-heading"><h2 id="part1">Unit 35 · Do this! Don't do that! Let's do this!</h2></div><section class="knowledge"><h3>知识点 A｜直接告诉对方做什么：动词放在最前面</h3><p>在前台办入住，工作人员把表格推给你，说 <b>Sign here, please.</b> 这句话里找不到「你」，可你知道要签字的人就是你。这样直接请人做事、给指示或送上祝福的话，叫<b>祈使句</b>。</p>
+<p class="note formula">句式：<b>（Please +）动词原形 + 其余内容</b>。动词是表示动作或状态的词；原形就是词典里最基本的样子，如 sign、take、be。主语就是句子里谈到的人或事物。面对面给指示时，主语 you 通常不说出来，直接从动作开始。please 也能放句末，前面常加逗号。</p>
+<p>要别人「做个动作」，就说 <b>Take a seat.</b>（坐吧。）要别人「保持某种状态」，就用 <b>Be + 形容词</b>。形容词说明人或东西怎么样，如 quiet（安静的）、careful（小心的）。它本身不是动作，所以用 be 把状态接上。这里要原形 be，不是平时跟在 you 后面的 are。</p>
+<p><b>Have + 吃的东西</b> 可以用来招待人；<b>Have + 一段愉快的时光</b> 常用来祝福。句式虽然直接，语气未必强硬。对陌生人尤其可以加 please。</p>
+<p class="note warning">典型错误：✗ Please signing here. → <b>Please sign here.</b> 加了 please，开头的动作仍然用原形。✗ Are careful with the glass. → <b>Be careful with the glass.</b></p>
+<ul class="examples" id="examples-01">
+<li><span class="en" lang="en">Please keep your receipt.</span> <span class="zh"><span class="dash">— </span>请留好小票。</span></li>
+<li><span class="en" lang="en">Sign here, please.</span> <span class="zh"><span class="dash">— </span>请在这里签字。</span></li>
+<li><span class="en" lang="en">Push the door and turn left.</span> <span class="zh"><span class="dash">— </span>推开门，往左拐。</span></li>
+<li><span class="en" lang="en">Take the lift to the third floor.</span> <span class="zh"><span class="dash">— </span>坐电梯到三楼。</span></li>
+<li><span class="en" lang="en">Show me the photo on your phone.</span> <span class="zh"><span class="dash">— </span>把你手机上的那张照片给我看看。</span></li>
+<li><span class="en" lang="en">Be careful with that box of mugs.</span> <span class="zh"><span class="dash">— </span>搬那箱马克杯时小心点。</span></li>
+<li><span class="en" lang="en">Have some more strawberries.</span> <span class="zh"><span class="dash">— </span>再吃点草莓吧。</span></li>
+<li><span class="en" lang="en">Have a lovely weekend by the sea!</span> <span class="zh"><span class="dash">— </span>祝你在海边过个愉快的周末！</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜告诉对方别做什么：Don't 后面仍用原形</h3><p>你看见朋友要把小票扔进垃圾桶，想拦住他。中文在动作前加「别」，英语常在原来的指示前加 <b>Don't</b>。Don't 是 do not 合在一起的简短写法，也叫缩写。告示上常写全称 Do not。</p>
+<p class="note formula">句式：<b>Don't + 动词原形</b>；说「别处于某种状态」用 <b>Don't be + 形容词</b>。要客气一点就在前面加 please。这里 do 帮忙表达否定，也就是「不、别」；真正要阻止的动作放在后面，照用原形。</p>
+<p class="note compare">对照：<b>Be patient.</b> 是「耐心点」；<b>Don't be impatient.</b> 是「别不耐烦」。平时说「你没有迟到」可以说 You aren't late，那是在描述事实。出门前叮嘱「别迟到」要说 Don't be late，是在告诉对方应该怎么做。</p>
+<p class="note warning">典型错误：✗ Don't nervous. → <b>Don't be nervous.</b> nervous 表示「紧张的」，不是动词；还需要 be。✗ Don't to pull. → <b>Don't pull.</b> 动作前不再加 to。</p>
+<ul class="examples" id="examples-02">
+<li><span class="en" lang="en">Don't throw away the receipt.</span> <span class="zh"><span class="dash">— </span>别把小票扔了。</span></li>
+<li><span class="en" lang="en">Please don't leave your luggage in the hall.</span> <span class="zh"><span class="dash">— </span>请别把行李放在过道里。</span></li>
+<li><span class="en" lang="en">Don't pull the door. Push it.</span> <span class="zh"><span class="dash">— </span>别拉门，往里推。</span></li>
+<li><span class="en" lang="en">Don't pay for the same order twice.</span> <span class="zh"><span class="dash">— </span>别把同一笔订单付两遍钱。</span></li>
+<li><span class="en" lang="en">Do not use the lift in a fire.</span> <span class="zh"><span class="dash">— </span>发生火灾时请勿使用电梯。</span></li>
+<li><span class="en" lang="en">Don't be nervous about your first day.</span> <span class="zh"><span class="dash">— </span>第一天上班，别紧张。</span></li>
+<li><span class="en" lang="en">Please don't be angry with the driver.</span> <span class="zh"><span class="dash">— </span>请别生司机的气。</span></li>
+<li><span class="en" lang="en">Don't forget your charger this time.</span> <span class="zh"><span class="dash">— </span>这回别忘了带充电器。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜把自己也算进去：Let's ... / Let's not ...</h3><p>你站在前台，朋友在门口。你说 <b>Wait here</b>，是请朋友在这儿等，你可能要去别处。改成 <b>Let's wait here</b>，你提议两个人都在这儿等。选哪个开头，先看自己参不参加。</p>
+<p class="note formula">句式：<b>Let's + 动词原形</b>，表示「咱们……吧」。Let's 是 let us 的缩写，us 把说话人也算进去。想说「咱们先别……」，用 <b>Let's not + 动词原形</b>，not 放在 Let's 和动作之间。</p>
+<p class="note compare">并排看：<b>Don't order yet.</b> 是你先别下单；<b>Let's not order yet.</b> 是咱们都先别下单。英式口语里也能听到 <b>Don't let's + 原形</b>，自己说时先用 Let's not 就够了。</p>
+<p class="note warning">典型错误：✗ Let's to wait. → <b>Let's wait.</b> 这个 let 后面接「谁做 + 动作原形」，不加 to。✗ Let's not paying yet. → <b>Let's not pay yet.</b> 加 not 也不改变后面的原形。</p>
+<ul class="examples" id="examples-03">
+<li><span class="en" lang="en">Let's wait here for the others.</span> <span class="zh"><span class="dash">— </span>咱们在这儿等其他人吧。</span></li>
+<li><span class="en" lang="en">Let's read the reviews first.</span> <span class="zh"><span class="dash">— </span>我们先看看评价吧。</span></li>
+<li><span class="en" lang="en">Let's split the bill.</span> <span class="zh"><span class="dash">— </span>咱们平摊账单吧。</span></li>
+<li><span class="en" lang="en">Let's ask at reception.</span> <span class="zh"><span class="dash">— </span>咱们去前台问问吧。</span></li>
+<li><span class="en" lang="en">Let's get some cash before the market opens.</span> <span class="zh"><span class="dash">— </span>咱们趁市场还没开门先取点现金吧。</span></li>
+<li><span class="en" lang="en">Let's not order yet.</span> <span class="zh"><span class="dash">— </span>咱们先别下单吧。</span></li>
+<li><span class="en" lang="en">Let's not wake the baby.</span> <span class="zh"><span class="dash">— </span>咱们别吵醒宝宝。</span></li>
+<li><span class="en" lang="en">Let's not decide on a colour today.</span> <span class="zh"><span class="dash">— </span>颜色咱们今天先别定了。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part2">Unit 36 · I used to ...</h2></div><section class="knowledge"><h3>知识点 A｜used to：以前常做，或从前是那样</h3><p>在老街上看见一家书店，你说 <b>I used to buy my books here.</b> 听的人会明白：从前你常来买书，现在不这样了。它不告诉我们买过几次，重点是<b>过去和现在有变化</b>。</p>
+<p class="note formula">句式：<b>主语 + used to + 动词原形</b>。说从前反复做的动作，用 used to buy、used to walk；说以前长期存在的情况，也能用 used to be（以前是）、used to have（以前有）、used to like（以前喜欢）。不管说 I、she 还是 they，都用同一个 used to。</p>
+<p class="note why">为什么不总说 used to？<b>I bought a book here yesterday.</b> 只说昨天买了一本，讲一次已经结束的事，用过去式 bought。<b>I used to buy my books here.</b> 是在回忆旧习惯。说今天的习惯则用一般现在时，也就是平时陈述日常情况的形式：<b>I usually buy my books online now.</b> 这里 usually 是「通常」，放在 buy 前。</p>
+<p class="note compare">同一件事换个人说：<b>She used to pay in cash.</b> 以前她付现金。<b>She usually pays by card now.</b> 现在她通常刷卡。说现在的日常动作，主语是 she、he、it 或一个人、一件东西时，普通动词用带 -s 等变化的形式；在 used to 后面则一律回到原形。</p>
+<p class="note warning">典型错误：✗ She used to paid in cash. → <b>She used to pay in cash.</b> used 已经标明过去，不再把 pay 变成 paid。想说「我现在通常坐公交」也不说 ✗ I use to take the bus now，而说 <b>I usually take the bus now.</b></p>
+<ul class="examples" id="examples-04">
+<li><span class="en" lang="en">I used to buy my books here.</span> <span class="zh"><span class="dash">— </span>我以前常在这儿买书。</span></li>
+<li><span class="en" lang="en">I usually buy my books online now.</span> <span class="zh"><span class="dash">— </span>我现在通常在网上买书。</span></li>
+<li><span class="en" lang="en">She used to pay in cash.</span> <span class="zh"><span class="dash">— </span>她以前付现金。</span></li>
+<li><span class="en" lang="en">She usually pays by card now.</span> <span class="zh"><span class="dash">— </span>她现在通常刷卡。</span></li>
+<li><span class="en" lang="en">This café used to be a bookshop.</span> <span class="zh"><span class="dash">— </span>这间咖啡馆以前是家书店。</span></li>
+<li><span class="en" lang="en">We used to have a barbecue every Sunday.</span> <span class="zh"><span class="dash">— </span>我们以前每周日都烧烤。</span></li>
+<li><span class="en" lang="en">My uncle used to work nights at a hotel.</span> <span class="zh"><span class="dash">— </span>我舅舅以前在酒店上夜班。</span></li>
+<li><span class="en" lang="en">I used to get anxious before every flight.</span> <span class="zh"><span class="dash">— </span>我以前每次坐飞机前都会紧张。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜问从前、否定从前：did 出来，used 变回 use</h3><p>想问老同事「你以前在这儿上班吗」，要把陈述句换成问句。<b>did</b> 是这里帮忙提问、表达过去的词，叫助动词。didn't 是 did not 的缩写，帮你说「以前不……」。</p>
+<p class="note formula">句式：肯定说 <b>人 + used to + 原形</b>；否定说 <b>人 + didn't use to + 原形</b>；提问说 <b>Did + 人 + use to + 原形？</b> 想问地点，把 Where 放到 Did 前面。简答是 Yes, I did. 或 No, I didn't.</p>
+<p class="note why">为什么两个地方都要看？用 <b>She used to live here.</b> 造问句，先把表示过去的任务交给 did，used 退回 use，再保留原来的 to live。结果是 <b>Did she use to live here?</b> 教材和考试里按这个写法最稳，口语里 use to 和 used to 在这里听起来很接近。</p>
+<p class="note compare">对照：<b>Did you stay here last night?</b> 问昨晚这一次；<b>Did you use to stay here on business trips?</b> 问以前出差是不是常住这儿。两句都有 did，只有后一句在追问旧习惯。</p>
+<p class="note warning">典型错误：✗ Did she use live here? → <b>Did she use to live here?</b> did 只让 used 变回 use，不会拿走 to。✗ We didn't use to had a car. → <b>We didn't use to have a car.</b></p>
+<ul class="examples" id="examples-05">
+<li><span class="en" lang="en">Did you use to stay here on business trips?</span> <span class="zh"><span class="dash">— </span>你以前出差常住这儿吗？</span></li>
+<li><span class="en" lang="en">Did this shop use to close at six?</span> <span class="zh"><span class="dash">— </span>这家店以前是六点关门吗？</span></li>
+<li><span class="en" lang="en">Where did you use to buy your school uniform?</span> <span class="zh"><span class="dash">— </span>你以前在哪儿买校服？</span></li>
+<li><span class="en" lang="en">What did you use to do on rainy days?</span> <span class="zh"><span class="dash">— </span>以前碰上下雨天，你常做什么？</span></li>
+<li><span class="en" lang="en">Did your dad use to drive a taxi? Yes, he did.</span> <span class="zh"><span class="dash">— </span>你爸爸以前开出租车吗？是的。</span></li>
+<li><span class="en" lang="en">We didn't use to have a lift in our building.</span> <span class="zh"><span class="dash">— </span>我们这栋楼以前没有电梯。</span></li>
+<li><span class="en" lang="en">I didn't use to read customer reviews.</span> <span class="zh"><span class="dash">— </span>我以前不看顾客评价。</span></li>
+<li><span class="en" lang="en">The hotel didn't use to charge for parking.</span> <span class="zh"><span class="dash">— </span>这家酒店以前停车不收费。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part3">Unit 37 · there is / there are</h2></div><section class="knowledge"><h3>知识点 A｜第一次告诉别人「有什么」：一件、多件和不按件数的东西</h3><p>朋友第一次进屋，你想告诉他「门后有把椅子」。先把新东西介绍出来，再说在哪儿：<b>There is a chair behind the door.</b> 开头的 there 在这里帮你说「有」，并不等于地点「那里」。所以 <b>There's a chair over there.</b> 里只有最后的 over there 在指地方。</p>
+<p class="note formula">句式：<b>There is + 一个东西或不可数的东西 + 地点或时间</b>；<b>There are + 多个东西 + 地点或时间</b>。地点也能放句首，或在大家都知道时省掉。There is 常缩成 There's。</p>
+<p>名词就是人或事物的名字。能直接说一个、两个的叫<b>可数名词</b>，一个是单数，如 a bag；两个以上是复数，如 two bags。说「一个」时，通常在单数名词前用 a 或 an。看紧跟的词怎么读：开头是元音（发音时气流没有明显阻碍）用 an，如 an umbrella；开头是辅音（如 b 的音）用 a，如 a bag。people 表示「人们」，虽不带 -s，这里也按复数算。</p>
+<p>有些东西英语习惯看成一整类，不直接按个数说，叫<b>不可数名词</b>。如 luggage（行李）、cash（现金）、water（水），数量再多也用 is。要数，就换成能数的单位：<b>There is some luggage by the lift.</b> 电梯旁有些行李。<b>There are two suitcases by the lift.</b> 电梯旁有两个行李箱。some 在这里表示「一些」。</p>
+<p class="note warning">典型错误：✗ There are some luggage in the hall. → <b>There is some luggage in the hall.</b> 决定 is 还是 are 的是你说出来的名词，不是眼前有几件行李。写标准句子时，复数用 there are，不把口语里偶尔听见的 there's two ... 当作练习模板。</p>
+<ul class="examples" id="examples-06">
+<li><span class="en" lang="en">There's a receipt in the bag.</span> <span class="zh"><span class="dash">— </span>袋子里有一张小票。</span></li>
+<li><span class="en" lang="en">There are two receipts in the bag.</span> <span class="zh"><span class="dash">— </span>袋子里有两张小票。</span></li>
+<li><span class="en" lang="en">There's an extra key at reception.</span> <span class="zh"><span class="dash">— </span>前台有一把备用钥匙。</span></li>
+<li><span class="en" lang="en">There is some luggage by the lift.</span> <span class="zh"><span class="dash">— </span>电梯旁有些行李。</span></li>
+<li><span class="en" lang="en">There are two suitcases by the lift.</span> <span class="zh"><span class="dash">— </span>电梯旁有两个行李箱。</span></li>
+<li><span class="en" lang="en">There's still some cash in my coat pocket.</span> <span class="zh"><span class="dash">— </span>我的外套口袋里还有些现金。</span></li>
+<li><span class="en" lang="en">There are a few people outside the chemist's.</span> <span class="zh"><span class="dash">— </span>药店外面有几个人。</span></li>
+<li><span class="en" lang="en">There's a boat to the island at noon.</span> <span class="zh"><span class="dash">— </span>中午有一班去岛上的船。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜问有没有、说没有、问有多少</h3><p>订房时不知道房间有没有淋浴，把 <b>There is a shower.</b> 里的 is 移到 there 前面，就是 <b>Is there a shower?</b> 这里的 is、are 都是 be 的形式，自己就能提问和表达否定。</p>
+<p class="note formula">问句公式：<b>Is there + 单数或不可数名词？</b> / <b>Are there + 复数名词？</b> 简答时把 there 放回前面：Yes, there is. / No, there isn't. 或 Yes, there are. / No, there aren't. 肯定答句在 is 处就结束，要念完整，不能只说 Yes, there's.</p>
+<p class="note formula">否定公式：<b>There isn't + a/an + 单数名词</b>；<b>There isn't any + 不可数名词</b>；<b>There aren't any + 复数名词</b>。isn't 是 is not，aren't 是 are not。There is not 也可以缩成 There's not。想问「有一些吗」或说「一点也没有」，常把肯定句里的 some 换成 any。</p>
+<p>想问具体数量，就在 <b>are there</b> 前加 <b>How many + 复数名词</b>。从 There are six rooms. 到 Are there six rooms? 再把 six rooms 换成 how many rooms 放句首：<b>How many rooms are there?</b></p>
+<p class="note warning">典型错误：✗ Does there a shower? → <b>Is there a shower?</b> 不要另加 does。✗ How many rooms there are? → <b>How many rooms are there?</b> 直接提问时，are 仍在 there 前面。</p>
+<ul class="examples" id="examples-07">
+<li><span class="en" lang="en">Is there a shower in the room? Yes, there is.</span> <span class="zh"><span class="dash">— </span>房间有淋浴吗？有。</span></li>
+<li><span class="en" lang="en">Is there any change in your pocket?</span> <span class="zh"><span class="dash">— </span>你口袋里有零钱吗？</span></li>
+<li><span class="en" lang="en">Are there any seats left? No, there aren't.</span> <span class="zh"><span class="dash">— </span>还有空位吗？没有了。</span></li>
+<li><span class="en" lang="en">There isn't a lift in this building.</span> <span class="zh"><span class="dash">— </span>这栋楼没有电梯。</span></li>
+<li><span class="en" lang="en">There isn't any hot water in the bathroom.</span> <span class="zh"><span class="dash">— </span>浴室里一点热水都没有。</span></li>
+<li><span class="en" lang="en">There aren't any reviews for this hotel yet.</span> <span class="zh"><span class="dash">— </span>这家酒店还没有评价。</span></li>
+<li><span class="en" lang="en">How many bags are there in the boot?</span> <span class="zh"><span class="dash">— </span>汽车后备厢里有几个包？</span></li>
+<li><span class="en" lang="en">How many stops are there between here and the airport?</span> <span class="zh"><span class="dash">— </span>从这里到机场中间有几站？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜there is 先介绍，it is 再接着说</h3><p>朋友没去过你家附近，你先说「街角有家面包店」，再说「它周一不开门」。第一句让对方知道有这么一家店，第二句就有了可以指回去的对象。<b>it</b> 在这里相当于「它」，省得把 the bakery 再说一遍。</p>
+<p class="note formula">句式：<b>There is + 一个新事物 + 地点</b>，接着用 <b>It is + 特点或位置</b>。如果说它做什么，直接用 <b>It + 动作</b>，如 It opens at nine. 如果说的是几件东西，用 <b>There are ... → They are ...</b>，they 指「它们」。</p>
+<p class="note compare">并排看：<b>There's a key on the counter.</b> 回答「柜台上有什么？」<b>It's on the counter.</b> 回答「那把钥匙在哪儿？」第二句的听者已经知道你在找哪把钥匙。判断时先问：我在介绍一样东西，还是在接着说它？</p>
+<p class="note warning">典型错误：✗ There's a bakery on the corner. There is closed on Mondays. → <b>There's a bakery on the corner. It's closed on Mondays.</b> closed 说明那家店的状态，需要用 it 指回那家店。</p>
+<ul class="examples" id="examples-08">
+<li><span class="en" lang="en">There's a bakery on the corner. It's closed on Mondays.</span> <span class="zh"><span class="dash">— </span>街角有家面包店，周一不营业。</span></li>
+<li><span class="en" lang="en">There's a key on the counter. It's for room twelve.</span> <span class="zh"><span class="dash">— </span>柜台上有把钥匙，是十二号房的。</span></li>
+<li><span class="en" lang="en">Where's my raincoat? It's behind the door.</span> <span class="zh"><span class="dash">— </span>我的雨衣在哪儿？在门后。</span></li>
+<li><span class="en" lang="en">There's a bookshop downstairs. It sells postcards too.</span> <span class="zh"><span class="dash">— </span>楼下有家书店，也卖明信片。</span></li>
+<li><span class="en" lang="en">There's a delivery for you. It's from your uncle.</span> <span class="zh"><span class="dash">— </span>有你的快递，是你舅舅寄来的。</span></li>
+<li><span class="en" lang="en">What's that noise? It's the hairdryer.</span> <span class="zh"><span class="dash">— </span>什么声音？是吹风机的声音。</span></li>
+<li><span class="en" lang="en">There's some soup in the fridge. It's still good.</span> <span class="zh"><span class="dash">— </span>冰箱里有点汤，还没坏。</span></li>
+<li><span class="en" lang="en">There are two bags by the door. They're both mine.</span> <span class="zh"><span class="dash">— </span>门边有两个包，都是我的。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part4">Unit 38 · there was/were / there has/have been / there will be</h2></div><section class="knowledge"><h3>知识点 A｜回到过去某一刻：there was / there were</h3><p>同一个前台，现在有三个人排队，昨天来时只有一个人排队。介绍「有」的 there 不动，后面的 be 同时告诉你两件事：<b>什么时候、有几个</b>。</p>
+<p class="note formula">句式：<b>There was + 单数或不可数名词</b>；<b>There were + 复数名词</b>。was 是这里 is 的过去式，were 是 are 的过去式。过去式就是用动词的另一种样子，把事情放到已经过去的时间里。</p>
+<p>否定用 <b>There wasn't / weren't ...</b>，也就是在 was / were 后加 not。问句用 <b>Was / Were there ...?</b>，仍然把 be 提前。回答 Was there ...? 用 Yes, there was. / No, there wasn't；回答 Were there ...? 就换成 were / weren't。</p>
+<p class="note compare">对照：<b>There are three people at reception now.</b> 现在有三个人。<b>There was only one person at reception yesterday.</b> 昨天只有一个人。先用 yesterday 选过去，再用 one person 选 was。</p>
+<p class="note warning">典型错误：✗ There were no hot water last night. → <b>There was no hot water last night.</b> water 不能直接按个数数。no hot water 表示「没有热水」，也可以说 There wasn't any hot water last night.</p>
+<ul class="examples" id="examples-09">
+<li><span class="en" lang="en">There are three people at reception now.</span> <span class="zh"><span class="dash">— </span>现在前台有三个人。</span></li>
+<li><span class="en" lang="en">There was only one person at reception yesterday.</span> <span class="zh"><span class="dash">— </span>昨天前台只有一个人。</span></li>
+<li><span class="en" lang="en">There were two missed calls on my phone.</span> <span class="zh"><span class="dash">— </span>我手机上有两个未接来电。</span></li>
+<li><span class="en" lang="en">There was a long queue outside the supermarket this morning.</span> <span class="zh"><span class="dash">— </span>今天早上超市外排了很长的队。</span></li>
+<li><span class="en" lang="en">There wasn't any soap in the shower.</span> <span class="zh"><span class="dash">— </span>当时淋浴间里没有肥皂。</span></li>
+<li><span class="en" lang="en">There weren't any taxis outside the station.</span> <span class="zh"><span class="dash">— </span>当时车站外一辆出租车也没有。</span></li>
+<li><span class="en" lang="en">Was there a price on the box? No, there wasn't.</span> <span class="zh"><span class="dash">— </span>盒子上当时有标价吗？没有。</span></li>
+<li><span class="en" lang="en">Were there any delays on the way back?</span> <span class="zh"><span class="dash">— </span>回来的路上有耽搁吗？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜从过去看到现在：there has been / there have been</h3><p>你到前台取件，想问「从午饭后到现在有人来送过货吗？」你关心的是直到眼下的这段时间。也可以说刚发生的事给现在带来了什么变化。这种把过去和现在连起来的说法叫<b>现在完成时</b>。</p>
+<p class="note formula">句式：<b>There has been + 单数或不可数名词</b>；<b>There have been + 复数名词</b>。been 是 be 放在 has / have 后的专用形式，叫过去分词。把 has 或 have 提到 there 前面就能提问；否定用 hasn't been 或 haven't been。<b>There's been</b> 在这里缩的是 there has been，不能拆成 there is been。</p>
+<p class="note compare">对照：<b>There was a delivery at ten.</b> 把镜头放回十点，说当时来了一趟。<b>There have been three deliveries so far today.</b> 从今天开始数到现在，已经三趟。so far 是「到目前为止」；since 后面放起点，如 since lunch；for 后面放时长，如 for two hours。若情况持续到现在，就能用这套结构。</p>
+<p class="note warning">典型错误：✗ There has been a delivery at ten yesterday. → <b>There was a delivery at ten yesterday.</b> 昨天十点是已经结束的具体过去时间。反过来，说「到现在已有两次变动」用 <b>There have been two changes so far</b>，两次要用 have。</p>
+<ul class="examples" id="examples-10">
+<li><span class="en" lang="en">There was a delivery at ten.</span> <span class="zh"><span class="dash">— </span>十点钟有人来送过一次货。</span></li>
+<li><span class="en" lang="en">There have been three deliveries so far today.</span> <span class="zh"><span class="dash">— </span>今天到现在已经送了三次货。</span></li>
+<li><span class="en" lang="en">There's been a change of plan.</span> <span class="zh"><span class="dash">— </span>计划有变。</span></li>
+<li><span class="en" lang="en">There has been no hot water since breakfast.</span> <span class="zh"><span class="dash">— </span>从早饭后到现在一直没有热水。</span></li>
+<li><span class="en" lang="en">There have been several complaints about the lift.</span> <span class="zh"><span class="dash">— </span>到目前为止已经有好几个人投诉电梯了。</span></li>
+<li><span class="en" lang="en">There hasn't been a single order all morning.</span> <span class="zh"><span class="dash">— </span>整个上午到现在一单都没有。</span></li>
+<li><span class="en" lang="en">Has there been a delivery since lunch?</span> <span class="zh"><span class="dash">— </span>午饭后到现在有人送过货吗？</span></li>
+<li><span class="en" lang="en">Have there been any problems with your room?</span> <span class="zh"><span class="dash">— </span>入住以来，你的房间出过什么问题吗？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜往将来看：there will be</h3><p>现在大厅里没人，不代表一会儿也没人。要说「将会有」，还是从 there 出发，把表示将来的 will 放在 be 前面。</p>
+<p class="note formula">句式：<b>There will be + 人或事物</b>。否定是 <b>There won't be ...</b>，won't 就是 will not。提问是 <b>Will there be ...?</b>，把 will 移到最前面，be 留在原位。简答用 Yes, there will. / No, there won't.</p>
+<p class="note why">为什么不用挑 is 和 are 了？will 后面要接动词原形，所以不管一个还是多个都写 be。<b>There will be one bus tonight.</b> 和 <b>There will be two buses tonight.</b> 只需要改数量和名词。</p>
+<p class="note warning">典型错误：✗ There will have a meeting tomorrow. → <b>There will be a meeting tomorrow.</b> 说「会有一场会」，用 there will be；要说「我们要开会」，换成 <b>We'll have a meeting tomorrow.</b> 后一句有具体的人 we，才用 have 表示我们有这项安排。</p>
+<ul class="examples" id="examples-11">
+<li><span class="en" lang="en">There will be a short break after lunch.</span> <span class="zh"><span class="dash">— </span>午饭后会有一小段休息时间。</span></li>
+<li><span class="en" lang="en">There will be two buses tonight.</span> <span class="zh"><span class="dash">— </span>今晚会有两班公交车。</span></li>
+<li><span class="en" lang="en">There will be someone at reception all night.</span> <span class="zh"><span class="dash">— </span>前台整晚都会有人。</span></li>
+<li><span class="en" lang="en">There will be a small charge for delivery.</span> <span class="zh"><span class="dash">— </span>送货会收一小笔费用。</span></li>
+<li><span class="en" lang="en">There won't be any hot water until noon.</span> <span class="zh"><span class="dash">— </span>中午之前都不会有热水。</span></li>
+<li><span class="en" lang="en">There won't be enough room for both suitcases.</span> <span class="zh"><span class="dash">— </span>地方不够放下两个行李箱。</span></li>
+<li><span class="en" lang="en">Will there be a lift in the new building?</span> <span class="zh"><span class="dash">— </span>新楼里会有电梯吗？</span></li>
+<li><span class="en" lang="en">Will there be time for a shower? Yes, there will.</span> <span class="zh"><span class="dash">— </span>到时候来得及冲个澡吗？来得及。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part5">Unit 39 · It ...</h2></div><section class="knowledge"><h3>知识点 A｜报时间、说日期、量距离：句首的 it 不用翻成「它」</h3><p>中文可以直接说「九点了」。英语说完整的一句话，通常要让动词前面有个主语。报时没有某个具体的人或东西做主语，就用 <b>it</b> 占这个位置。这里的 it 不指前面提过的东西，也不用在中文里硬找一个「它」。</p>
+<p class="note formula">句式：<b>It is / was + 时刻、星期或日期</b>。现在用 is，过去用 was。It's 是 It is 的缩写。问几点用 <b>What time is it?</b>，问星期几用 <b>What day is it?</b>，问几月几号用 <b>What's the date today?</b> 说「该做某事了」用 <b>It's time to + 动词原形</b>。</p>
+<p>说距离用 <b>It's + 距离 + from 起点 + to 终点</b>。问 <b>How far is it from ... to ...?</b> 就是问两地相隔多远。近不近可以问 Is it far? 不远可以说 It isn't far；肯定说「路挺远」时，日常更常说 It's a long way。即便距离是两公里，主语仍是 it，动词仍用 is。</p>
+<p class="note compare">对照：<b>It's ten o'clock.</b> 在报时。<b>There are ten minutes left.</b> 在告诉你还剩多少时间。一个报钟点，一个说有多少，不能因为都和时间有关就选同一个开头。</p>
+<p class="note warning">典型错误：✗ Is nearly nine. → <b>It's nearly nine.</b> 完整报时句里不能漏掉 it。✗ How far is from here to the pier? → <b>How far is it from here to the pier?</b> 问句把 is 提前，it 仍然要留着。</p>
+<ul class="examples" id="examples-12">
+<li><span class="en" lang="en">What time is it in London now?</span> <span class="zh"><span class="dash">— </span>伦敦现在几点？</span></li>
+<li><span class="en" lang="en">It's a quarter past eight.</span> <span class="zh"><span class="dash">— </span>八点一刻了。</span></li>
+<li><span class="en" lang="en">It's time to check out.</span> <span class="zh"><span class="dash">— </span>该退房了。</span></li>
+<li><span class="en" lang="en">What day is it today? It's Friday.</span> <span class="zh"><span class="dash">— </span>今天星期几？星期五。</span></li>
+<li><span class="en" lang="en">It was the first of May yesterday.</span> <span class="zh"><span class="dash">— </span>昨天是五月一号。</span></li>
+<li><span class="en" lang="en">How far is it from the hotel to the pier?</span> <span class="zh"><span class="dash">— </span>从酒店到码头有多远？</span></li>
+<li><span class="en" lang="en">It's about two kilometres from here to the city centre.</span> <span class="zh"><span class="dash">— </span>从这里到市中心大约两公里。</span></li>
+<li><span class="en" lang="en">It isn't far. We can walk.</span> <span class="zh"><span class="dash">— </span>不远，我们可以走过去。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜谈天气：是「冷」、是「在下雨」，还是「有一场雨」？</h3><p>等船时朋友打电话问天气。你可以说天是什么样的，也可以说正在发生的事。这里的 it 和报时的 it 一样，让句子有个主语，不需要先找一个东西让它指代。</p>
+<p class="note formula">句式：描述状态用 <b>It is / was + 形容词</b>，如 It's windy.（风大。）描述此刻正在发生的事，用 <b>It is + 动词的 -ing 形式</b>，如 It's raining.（正在下雨。）回忆那时正在下，用 It was raining。rain、snow 直接加 -ing，分别是 raining、snowing。</p>
+<p>说通常的天气，用 <b>It + rains / snows</b>。这里 it 是单数，普通动词要加 -s。提问换成 <b>Does it + 原形？</b>；说过去某天没下雨用 <b>It didn't rain</b>。为什么不说 Does it rains? 因为 does 已经承担了这个变化，后面的 rain 回到原形。</p>
+<p class="note compare">并排看：<b>It was windy by the lake.</b> 描述湖边风大，windy 是形容词。<b>There was a strong wind by the lake.</b> 说湖边刮着一阵大风，wind 是名词。同样，It rains a lot. 里的 rain 表示「下雨」，There is a lot of rain. 里的 rain 表示「雨水」。</p>
+<p class="note warning">典型错误：✗ It is rain now. → <b>It's raining now.</b> 要说动作正在发生，is 后用 raining；如果只想说天气多雨，可以用形容词 rainy。✗ There is windy. → <b>It's windy.</b> windy 说的是天气怎么样。</p>
+<ul class="examples" id="examples-13">
+<li><span class="en" lang="en">It's windy on the top deck.</span> <span class="zh"><span class="dash">— </span>顶层甲板上风很大。</span></li>
+<li><span class="en" lang="en">Is it still raining at the airport?</span> <span class="zh"><span class="dash">— </span>机场那边还在下雨吗？</span></li>
+<li><span class="en" lang="en">It was snowing on the way home.</span> <span class="zh"><span class="dash">— </span>回家的路上正下着雪。</span></li>
+<li><span class="en" lang="en">It rains almost every afternoon in July.</span> <span class="zh"><span class="dash">— </span>七月几乎每天下午都下雨。</span></li>
+<li><span class="en" lang="en">Does it snow much in your hometown?</span> <span class="zh"><span class="dash">— </span>你家乡经常下雪吗？</span></li>
+<li><span class="en" lang="en">It didn't rain during the barbecue.</span> <span class="zh"><span class="dash">— </span>烧烤期间没下雨。</span></li>
+<li><span class="en" lang="en">It was windy by the lake.</span> <span class="zh"><span class="dash">— </span>当时湖边风很大。</span></li>
+<li><span class="en" lang="en">There was a strong wind by the lake.</span> <span class="zh"><span class="dash">— </span>当时湖边刮着一阵大风。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜评价一件事：It's + 形容词 + to do</h3><p>拿着两个箱子站在楼梯口，你想说「把这两个箱子搬上楼很难」。中文可以先说那件长长的事，英语里常先说 <b>It's hard</b>，让听的人先听到评价，再补上究竟做什么难。</p>
+<p class="note formula">句式：<b>It + is / was + 形容词 + to + 动词原形</b>。这里的 it 先占好主语的位置，真正被评价的事在后面。<b>to + 动词原形</b> 这种组合叫带 to 的不定式，可以把它整块看成「做某件事」。</p>
+<p class="note why">为什么要留着 it？<b>To carry both bags upstairs is hard.</b> 这样说也对，但开头长。把那一长段挪到后面，前面补 it，就成了 <b>It's hard to carry both bags upstairs.</b> 要改成问句，先把 is 提前：<b>Is it hard to carry both bags upstairs?</b></p>
+<p class="note compare">同一件事：<b>It's easy to book a room online.</b> 说操作不难；<b>It's expensive to book a room here.</b> 说价钱高。评价放在 easy、hard、safe、nice 或 expensive 的位置，动作始终放在 to 后面。</p>
+<p>同样的道理，想确认一个消息，也可以问 <b>Is it true that the shop is closing?</b>（这家店真要关门了吗？）that 后面说的是要确认的消息，前面的 it 仍要保留。</p>
+<p class="note warning">典型错误：✗ Is safe to swim here? → <b>Is it safe to swim here?</b> 问句也不能把 it 丢掉。✗ It's difficult find the entrance. → <b>It's difficult to find the entrance.</b> 用 to 把「找入口」接到评价后面。</p>
+<ul class="examples" id="examples-14">
+<li><span class="en" lang="en">It's easy to book a room online.</span> <span class="zh"><span class="dash">— </span>在网上订房很容易。</span></li>
+<li><span class="en" lang="en">It's expensive to park in the city centre.</span> <span class="zh"><span class="dash">— </span>在市中心停车很贵。</span></li>
+<li><span class="en" lang="en">It's hard to carry both bags upstairs.</span> <span class="zh"><span class="dash">— </span>把两个包都拎上楼很费劲。</span></li>
+<li><span class="en" lang="en">Is it safe to leave my luggage here?</span> <span class="zh"><span class="dash">— </span>把行李放在这儿安全吗？</span></li>
+<li><span class="en" lang="en">It's nice to have a day off together.</span> <span class="zh"><span class="dash">— </span>能一起休一天假真好。</span></li>
+<li><span class="en" lang="en">It was embarrassing to ask for my money back.</span> <span class="zh"><span class="dash">— </span>当时开口要求退款挺尴尬的。</span></li>
+<li><span class="en" lang="en">It wasn't easy to get a taxi in the rain.</span> <span class="zh"><span class="dash">— </span>那天雨里打车可不容易。</span></li>
+<li><span class="en" lang="en">It's impossible to concentrate with the TV on.</span> <span class="zh"><span class="dash">— </span>电视开着，根本没法集中注意力。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part6">Unit 40 · I am, I don't 等</h2></div><section class="knowledge"><h3>知识点 A｜不重复整句话：留下 be、have 或 can 等词</h3><p>两个人收拾行李，你说 <b>I'm ready, but Sam isn't.</b> 后半句没有再说 ready，朋友也知道你在说 Sam 没准备好。把上下文已经说清的部分省掉，叫<b>省略</b>。能省的前提是，听的人知道该补回什么。</p>
+<p class="note formula">句式：<b>前面先说完整意思，后面用「新主语 + 对应的词」</b>。先看前面靠哪个词搭起句子，再按新主语和肯定、否定的意思去选。不要只看中文都能翻成「是」或「没有」。</p>
+<p>说状态或正在做，用 <b>am / is / are、was / were</b>：I'm ready, but Sam isn't <b>(ready)</b>。说已经做完或用 have got 表示有，用 <b>have / has</b>：I've paid, but Sam hasn't <b>(paid)</b>。括号里的内容就是可以不再说的部分。</p>
+<p>表示「能、会、可能、必须」的 <b>can、will、might、must</b> 等叫情态动词。它们把说话人的判断加在动作前。对方说 <b>I can't swim</b>，你说 <b>I can</b>，留下 can，双方就知道你会游泳。留哪个词，意思就随哪个词走。</p>
+<p class="note why">为什么句尾要说 <b>I am.</b> 而不能只说 <b>I'm.</b>？肯定句省到这里，留下来的词要能单独读出来，不能缩在主语后面。所以句末用 I am、she is、we have、he will。否定可以用 isn't、haven't、won't；<b>I'm not.</b> 也可以，因为后面还有 not。</p>
+<p class="note warning">典型错误：✗ I'm not hungry, but he's. → <b>I'm not hungry, but he is.</b> 如果想用 he's，就把后面的意思说全：<b>He's hungry.</b></p>
+<ul class="examples" id="examples-15">
+<li><span class="en" lang="en">I'm ready, but Sam isn't.</span> <span class="zh"><span class="dash">— </span>我准备好了，萨姆还没好。</span></li>
+<li><span class="en" lang="en">My sister isn't afraid of dogs, but I am.</span> <span class="zh"><span class="dash">— </span>我妹妹不怕狗，我怕。</span></li>
+<li><span class="en" lang="en">We're not working tomorrow, but Dan is.</span> <span class="zh"><span class="dash">— </span>我们明天不上班，丹要上。</span></li>
+<li><span class="en" lang="en">I wasn't listening, but my daughter was.</span> <span class="zh"><span class="dash">— </span>我那时没在听，但我女儿在听。</span></li>
+<li><span class="en" lang="en">I've got a room key, but Ben hasn't.</span> <span class="zh"><span class="dash">— </span>我有房间钥匙，Ben 没有。</span></li>
+<li><span class="en" lang="en">I haven't paid yet, but my friends have.</span> <span class="zh"><span class="dash">— </span>我还没付钱，我的朋友们已经付了。</span></li>
+<li><span class="en" lang="en">I can't reach the top shelf, but you can.</span> <span class="zh"><span class="dash">— </span>我够不到最上面那层架子，但你够得到。</span></li>
+<li><span class="en" lang="en">I won't be at the barbecue, but my parents will.</span> <span class="zh"><span class="dash">— </span>我不去烧烤聚会了，但我爸妈会去。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜用 Yes / No 简答：听清问句开头，再换成自己的角度</h3><p>别人问你 <b>Are you free?</b>，你不是在问对方，而是在说自己，所以 you 换成 I。再把跟 I 配套的 are 换成 am，就能回答 <b>Yes, I am.</b> 这比只背「照抄第一个词」可靠。</p>
+<p class="note formula">句式：<b>Yes, 主语 + 对应的词.</b> / <b>No, 主语 + 对应的否定形式.</b> 先想清楚回答的是谁，再看问句用哪一组词，最后决定肯定还是否定。</p>
+<p>第一组，问状态或正在做：<b>Are you ...? → Yes, I am. / No, I'm not.</b> 过去则是 <b>Were you ...? → Yes, I was. / No, I wasn't.</b> 问「有吗」时保留 there：<b>Is there ...? → Yes, there is. / No, there isn't.</b></p>
+<p>第二组，问完成没有、能不能、会不会：<b>Have you ...? → Yes, I have. / No, I haven't</b>；<b>Can she ...? → Yes, she can. / No, she can't</b>；<b>Will they ...? → Yes, they will. / No, they won't.</b> 问句里如果是 do、does、did，就用同组的词答，下一点专门看它们。</p>
+<p class="note compare">对照：<b>Are you waiting for a delivery? Yes, I am.</b> 问现在是否正在等。<b>Have you received your delivery? Yes, I have.</b> 问是否已经收到。虽然中文都可以只答「是」，英语留下来的词不同。</p>
+<p class="note warning">典型错误：✗ Can you drive? Yes, I am. → <b>Yes, I can.</b> 问的是能力，答句要把 can 留下。✗ Have you paid? Yes, I've. → <b>Yes, I have.</b> 肯定简答到 have 就结束，不能缩写。</p>
+<ul class="examples" id="examples-16">
+<li><span class="en" lang="en">Are you waiting for a delivery? Yes, I am.</span> <span class="zh"><span class="dash">— </span>你在等快递吗？是的。</span></li>
+<li><span class="en" lang="en">Have you received your delivery? Yes, I have.</span> <span class="zh"><span class="dash">— </span>你收到快递了吗？收到了。</span></li>
+<li><span class="en" lang="en">Is the bookshop open? No, it isn't.</span> <span class="zh"><span class="dash">— </span>书店开着吗？没开。</span></li>
+<li><span class="en" lang="en">Were you on the last boat? No, I wasn't.</span> <span class="zh"><span class="dash">— </span>你当时在最后一班船上吗？不在。</span></li>
+<li><span class="en" lang="en">Has your sister checked in? Yes, she has.</span> <span class="zh"><span class="dash">— </span>你姐姐办好入住了吗？办好了。</span></li>
+<li><span class="en" lang="en">Can I pay by card? Yes, you can.</span> <span class="zh"><span class="dash">— </span>我能刷卡吗？可以。</span></li>
+<li><span class="en" lang="en">Will the driver call us? No, he won't.</span> <span class="zh"><span class="dash">— </span>司机会打电话给我们吗？不会。</span></li>
+<li><span class="en" lang="en">Is there a charge for breakfast? No, there isn't.</span> <span class="zh"><span class="dash">— </span>早餐另收费吗？不收。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜前面只有普通动词：用 do / does / did 接替</h3><p>朋友说 <b>I always keep my receipts.</b> 你也一直留着小票，想说「我也一样」。前面只有表示动作的 keep，没有可以直接留下的 am、have 或 can。这时让 <b>do</b> 替你接住 keep my receipts，说 <b>I do too.</b></p>
+<p class="note formula">句式：<b>现在的习惯或一般情况 → I / you / we / they + do 或 don't；he / she / it 或一个人、一个东西 + does 或 doesn't</b>。后一组叫第三人称单数：不是我，也不是听话的你，说的是另一个人或事物，而且只有一个。<b>已经结束的过去 → 所有主语 + did 或 didn't</b>。</p>
+<p class="note compare">同一件事：<b>I keep my receipts, but Ben doesn't.</b> 平时我留着小票，Ben 不留。<b>I kept my receipt, but Ben didn't.</b> 那次我留了小票，Ben 没留。人物没变，换成讲过去那一次，就从 doesn't 换成 didn't。答 Did Ben keep it? 也用 Yes, he did. / No, he didn't.</p>
+<p>还要看 have 的工作。<b>Do you have a key? Yes, I do.</b> 这里 have 是表示「有」的普通动词，问句由 do 帮忙。<b>Have you got a key? Yes, I have.</b> 这里 have 已经在开头帮忙提问，就把它留下。两种问法别混着答。</p>
+<p class="note warning">典型错误：✗ My brother likes seafood, but I am not. → <b>My brother likes seafood, but I don't.</b> 补回去是 I don't like seafood，不是 I am not like seafood。✗ Did she call? Yes, she does. → <b>Yes, she did.</b> 问的是过去那一次。</p>
+<ul class="examples" id="examples-17">
+<li><span class="en" lang="en">I keep my receipts, but Ben doesn't.</span> <span class="zh"><span class="dash">— </span>我平时会留小票，Ben 不留。</span></li>
+<li><span class="en" lang="en">I kept my receipt, but Ben didn't.</span> <span class="zh"><span class="dash">— </span>那次我留了小票，Ben 没留。</span></li>
+<li><span class="en" lang="en">My parents don't shop online, but I do.</span> <span class="zh"><span class="dash">— </span>我爸妈不网购，但我会。</span></li>
+<li><span class="en" lang="en">I don't work on Sundays, but my wife does.</span> <span class="zh"><span class="dash">— </span>我星期天不上班，但我妻子上班。</span></li>
+<li><span class="en" lang="en">“I enjoyed the boat trip.” “I did too.”</span> <span class="zh"><span class="dash">— </span>我很喜欢那次乘船旅行。我也喜欢。</span></li>
+<li><span class="en" lang="en">Do you need a bag? No, I don't.</span> <span class="zh"><span class="dash">— </span>你需要袋子吗？不用。</span></li>
+<li><span class="en" lang="en">Does the price include breakfast? Yes, it does.</span> <span class="zh"><span class="dash">— </span>这个价格含早餐吗？含。</span></li>
+<li><span class="en" lang="en">Did you get your change? Yes, I did.</span> <span class="zh"><span class="dash">— </span>你拿到找零了吗？拿到了。</span></li>
+</ul></section></section><section class="unit exercise"><div class="unit-heading"><h2 id="part7">找错短文｜A Ticket for Captain Joe</h2></div><p class="essay-intro">妈妈六十岁生日这天，我们订的是火车蛋糕，打开盒子却看到了一艘船。先读一遍，看看蛋糕最后去了哪儿，再找出文中的 17 处错误。每句至多一处，不必句句都改。</p><div class="essay" lang="en"><p>Last Saturday my brother Ben and I took Mum to a small hotel for her sixtieth birthday. The hotel used to was a railway station. When Mum was eighteen, she sold tickets there. The old ticket office is now a café.</p><p>Ben pointed to a little window. “Did you use to sat here, Mum?” “Yes, I am,” she said. “Look, that's my old chair!” We sat down by the window. There were a white cake box on our table. I had ordered a cake in the shape of a train.</p><p>My phone rang just before tea. It was Tom from the bakery. I stepped into the hall. “There have been a mix-up with the deliveries,” he said. “Please checking the name on the cake.” He sounded worried. “Don't to show it to your mum yet.”</p><p>Ben brought the box into the hall. I lifted the lid. “There are a little boat on the cake,” I told Tom. “Does there a flag on the boat?” “Yes, there is.” I took a closer look at the flag. “There is bright red,” I said. I turned the box round. “It's hard read the name on it.” I couldn't make out the last word, but Ben was. “Happy Birthday, Captain Joe!” he read aloud.</p><p>“I'll call the other customer,” Tom said. Ben looked at his watch. “There's half past four already!” The café closed at five on Saturdays. It was rain hard outside. The bakery was a mile away. Ben booked a taxi on his phone. “There will is a taxi here in two minutes,” he said. “Let's to take this cake back.”</p><p>Before we could leave, a man in a blue coat came up to us. He was holding a cake in the shape of a train. “Captain Joe?” I asked. He nodded. His party was just across the hall! We swapped cakes, and Ben cancelled the taxi.</p><p>Mum laughed when she heard the story. She got a pen and drew a train ticket on a napkin. “One free ride for Captain Joe,” she wrote. The captain, who was also sixty that day, put the ticket in his pocket. I didn't get a photo of that moment, but Ben does.</p></div><section class="complex-guide"><h3>复杂句简讲｜先抓住主句，再看哪一段补充信息</h3><p>主句是拿出来也能说清主要意思的那一部分；从句就是嵌进来补充信息的小句。先找出谁做了什么，再看其他部分补的是时间还是人物信息。</p>
+<ul class="complex-list">
+<li>When Mum was eighteen, she sold tickets there. <span>— 主句说妈妈在那里卖票。开头的 When Mum was eighteen 补充她当时的年龄，把故事带回她十八岁那年。</span></li>
+<li>Before we could leave, a man in a blue coat came up to us. <span>— 主句说一位穿蓝外套的男士朝我们走来。Before 引出的部分交代先后：我们还没来得及动身，他就来了。</span></li>
+<li>Mum laughed when she heard the story. <span>— 主句只有 Mum laughed。后面的 when 小句补上妈妈是什么时候笑的：听到这件事时。</span></li>
+<li>The captain, who was also sixty that day, put the ticket in his pocket. <span>— 主句说船长把车票放进了口袋。两个逗号之间的 who 小句补充船长的情况：那天他也满六十岁。先跳过这段，就能看出是谁把票放进了口袋。</span></li>
+</ul></section></section><section class="answers"><div aria-live="polite"><article hidden><b>Unit 36 · A</b><p>原句：The hotel used to was a railway station.</p><p>可以改成：The hotel used to be a railway station.</p><p>这里说的是这家酒店从前是什么。used to 已经把时间放在过去，后面只接原形 be，不能再用 was。</p></article><article hidden><b>Unit 36 · B</b><p>原句：“Did you use to sat here, Mum?”</p><p>可以改成：“Did you use to sit here, Mum?”</p><p>Ben 问的是妈妈以前常坐的位置。句首 Did 已标明过去，用 Did + 人 + use to + 原形；sit 的过去式 sat 不能跟在这里的 to 后。</p></article><article hidden><b>Unit 40 · B</b><p>原句：“Yes, I am,” she said.</p><p>可以改成：“Yes, I did,” she said.</p><p>上一句用 Did you ...? 问过去的习惯。妈妈用 I 指自己，接住 Did，回答 Yes, I did。am 回答的是 Are you ...? 这一类问题。</p></article><article hidden><b>Unit 38 · A</b><p>原句：There were a white cake box on our table.</p><p>可以改成：There was a white cake box on our table.</p><p>故事发生在上周六，桌上只有一个盒子。white 和 cake 都用来说明是哪种盒子，决定用 was 的是单数 a ... box。</p></article><article hidden><b>Unit 38 · B</b><p>原句：“There have been a mix-up with the deliveries,” he said.</p><p>可以改成：“There has been a mix-up with the deliveries,” he said.</p><p>送错蛋糕影响着眼下的生日会。说出了一次差错，用 There has been a mix-up。后面的 deliveries 虽然是复数，却不是在数差错。</p></article><article hidden><b>Unit 35 · A</b><p>原句：“Please checking the name on the cake.”</p><p>可以改成：“Please check the name on the cake.”</p><p>Tom 正请对方核对名字。please 让语气客气，真正发出指示的是开头的动词原形 check，不用 checking。</p></article><article hidden><b>Unit 35 · B</b><p>原句：“Don't to show it to your mum yet.”</p><p>可以改成：“Don't show it to your mum yet.”</p><p>Tom 嘱咐对方先别把蛋糕给妈妈看。Don't 后面直接放动作原形 show，中间没有 to。</p></article><article hidden><b>Unit 37 · A</b><p>原句：“There are a little boat on the cake,” I told Tom.</p><p>可以改成：“There is a little boat on the cake,” I told Tom.</p><p>第一次告诉 Tom 蛋糕上有什么，用 there 引出一艘小船。a little boat 只有一个，要配 is。</p></article><article hidden><b>Unit 37 · B</b><p>原句：“Does there a flag on the boat?”</p><p>可以改成：“Is there a flag on the boat?”</p><p>把 There is a flag ... 变成问句，只需把 is 提到 there 前。原句里已有 be，不用 does 另起一个问句。</p></article><article hidden><b>Unit 37 · C</b><p>原句：“There is bright red,” I said.</p><p>可以改成：“It is bright red,” I said.</p><p>刚才已经说到那面旗了，现在描述它的颜色。用 It 指回 the flag，bright red 表示它是什么样的，不是在介绍一个新东西。</p></article><article hidden><b>Unit 39 · C</b><p>原句：“It's hard read the name on it.”</p><p>可以改成：“It's hard to read the name on it.”</p><p>评价「看清名字」这件事有多难，用 It's + 形容词 + to + 动词原形。hard 说难度，to read 才把做什么接上来。</p></article><article hidden><b>Unit 40 · A</b><p>原句：I couldn't make out the last word, but Ben was.</p><p>可以改成：I couldn't make out the last word, but Ben could.</p><p>前半句说我辨认不出最后一个词，后半句说 Ben 能。把相同的 make out the last word 省掉，留下表示「能」的 could；前文没有可以用 was 接替的内容。</p></article><article hidden><b>Unit 39 · A</b><p>原句：“There's half past four already!”</p><p>可以改成：“It's half past four already!”</p><p>Ben 在看表报时刻，不是在说有多少时间。报「四点半」用 It's half past four；There's half an hour left 才是「还剩半小时」。</p></article><article hidden><b>Unit 39 · B</b><p>原句：It was rain hard outside.</p><p>可以改成：It was raining hard outside.</p><p>说那一刻雨下得正大，要用过去进行时 was + raining。也可以说 It rained hard outside，不能把原形 rain 直接放在 was 后。</p></article><article hidden><b>Unit 38 · C</b><p>原句：“There will is a taxi here in two minutes,” he said.</p><p>可以改成：“There will be a taxi here in two minutes,” he said.</p><p>说两分钟后会有车到，用 There will be。will 后面只用原形 be，不会因为只有一辆车就改成 is。</p></article><article hidden><b>Unit 35 · C</b><p>原句：“Let's to take this cake back.”</p><p>可以改成：“Let's take this cake back.”</p><p>这是 Ben 提议两个人一起把蛋糕送回去。Let's 后面直接说动作 take，不加 to。</p></article><article hidden><b>Unit 40 · C</b><p>原句：I didn't get a photo of that moment, but Ben does.</p><p>可以改成：I didn't get a photo of that moment, but Ben did.</p><p>两个人说的是上周六拍照的同一个瞬间。前半句 didn't get 表示没拍到，后半句把重复的 get a photo of that moment 省掉，用 did 表示 Ben 当时拍到了，不能换成表示现在的 does。</p></article></div><button id="next" type="button">查看下一处解析</button></section><div class="mode-switch"><p id="mode-instructions">看中文回忆英文，卡住时可逐词提示。</p><button id="switch-mode" type="button">练习</button></div></main><script>
+(() => {
+  const progress = document.querySelector('.reading-progress span');
+  function updateProgress() {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (total > 0 ? Math.min(100, Math.max(0, scrollY / total * 100)) : 0) + '%';
+  }
+  const practice = document.documentElement.classList.contains('practice');
+  const mode = document.querySelector('#switch-mode');
+  mode.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.hash = '';
+    if (practice) url.searchParams.delete('mode');
+    else url.searchParams.set('mode', 'practice');
+    location.assign(url.href);
+  });
+  if (practice) {
+    mode.textContent = '返回学习';
+    document.querySelector('#mode-instructions').textContent = '回到学习模式，查看全部双语例句。';
+    document.querySelectorAll('.examples li').forEach((line, index) => {
+      const en = line.querySelector('.en');
+      const answer = en.textContent;
+      const words = answer.split(' ');
+      en.textContent = '';
+      en.id = 'recall-' + (index + 1);
+      en.setAttribute('aria-live', 'polite');
+      const actions = document.createElement('div');
+      actions.className = 'example-actions';
+      let shown = 0;
+      function reveal(n) {
+        shown = Math.min(n, words.length);
+        const complete = shown === words.length;
+        en.textContent = complete ? answer : words.slice(0, shown).join(' ');
+        hint.disabled = full.disabled = complete;
+        updateProgress();
+      }
+      function control(name, label, onClick) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = name;
+        button.textContent = label;
+        button.setAttribute('aria-controls', en.id);
+        button.addEventListener('click', onClick);
+        actions.append(button);
+        return button;
+      }
+      const hint = control('hint', '提示', () => reveal(shown + 1));
+      const full = control('full', '完整', () => reveal(words.length));
+      line.append(actions);
+      line.classList.add('ready');
+    });
+  }
+  const next = document.querySelector('#next');
+  const rows = [...document.querySelectorAll('.answers article')];
+  let index = 0;
+  next.addEventListener('click', () => {
+    if (index >= rows.length) return;
+    const row = rows[index++];
+    row.hidden = false;
+    if (index === rows.length) {
+      next.disabled = true;
+      next.textContent = '解析已全部展开';
+    }
+    row.scrollIntoView({block:'nearest',behavior:'instant'});
+    updateProgress();
+  });
+  addEventListener('scroll', updateProgress, {passive:true});
+  addEventListener('resize', updateProgress);
+  updateProgress();
+})();
+</script></body></html>
