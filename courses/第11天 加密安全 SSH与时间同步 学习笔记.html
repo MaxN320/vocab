@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第11天 加密安全、SSH与时间同步：重点分级学习笔记</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --ink:#1d2125; --ink2:#5d6670; --line:#e3e0d8;
+  --soft:#efede7; --accent:#2563c9; --accent-tint:rgba(37,99,201,.10);
+  --axis:#9aa1a9; --grid:#dcdad3;
+  --lv3:#c2410c; --lv3-bg:#fdece3; --lv2:#1d58c9; --lv2-bg:#e7eefc; --lv1:#6b7280; --lv1-bg:#eeeeec;
+  --code-bg:#1c2026; --code-ink:#e6ebf0; --code-cm:#8a96a3;
+  --inline-code:#eceae3;
+  --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131518; --surface:#1b1e22; --ink:#e7e9ec; --ink2:#a3abb5; --line:#2c3137;
+    --soft:#22262b; --accent:#6ea0ff; --accent-tint:rgba(110,160,255,.14);
+    --axis:#6f7782; --grid:#30353c;
+    --lv3:#ff8a57; --lv3-bg:rgba(255,138,87,.14); --lv2:#7fa8ff; --lv2-bg:rgba(127,168,255,.14); --lv1:#a3abb5; --lv1-bg:rgba(163,171,181,.14);
+    --code-bg:#0f1114; --inline-code:#262a30;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:48px;padding:0 32px}
+
+/* ---------- sidebar ---------- */
+nav.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:40px 0 32px}
+.brand{font-size:13px;color:var(--ink2);letter-spacing:.04em;margin-bottom:6px}
+.brand-title{font-weight:700;font-size:17px;line-height:1.4;margin-bottom:20px}
+.toc{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink2);font-size:14.5px;line-height:1.45}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.lv3{background:var(--lv3)} .dot.lv2{background:var(--lv2)} .dot.lv1{background:var(--lv1)}
+.side-box{margin-top:24px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:13.5px}
+.side-box .k{color:var(--ink2)}
+.bar{height:6px;background:var(--soft);border-radius:3px;margin:8px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lv3);transition:width .3s}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+button.tool{font:inherit;font-size:13.5px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+button.tool:hover{border-color:var(--axis)}
+
+/* ---------- main ---------- */
+main{padding:48px 0 120px;max-width:800px}
+header.hero{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.kicker{font-size:13px;color:var(--lv3);font-weight:600;letter-spacing:.06em}
+header.hero h1{font-size:34px;line-height:1.3;margin:10px 0 12px;letter-spacing:-.01em}
+header.hero p{margin:0;color:var(--ink2);font-size:16.5px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.legend span{font-size:13.5px;padding:4px 10px;border-radius:999px}
+.legend .l3{background:var(--lv3-bg);color:var(--lv3)} .legend .l2{background:var(--lv2-bg);color:var(--lv2)} .legend .l1{background:var(--lv1-bg);color:var(--lv1)}
+
+section.sec{padding-top:40px}
+h2{font-size:26px;line-height:1.35;margin:16px 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+h3{font-size:18.5px;margin:34px 0 10px;line-height:1.45}
+h3#ss1,h3[id]{scroll-margin-top:24px}
+.lv{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em;line-height:1.6}
+.lv3{background:var(--lv3-bg);color:var(--lv3)} .lv2{background:var(--lv2-bg);color:var(--lv2)} .lv1{background:var(--lv1-bg);color:var(--lv1)}
+h2 .lv{order:-1}
+p{margin:12px 0}
+ul,ol{padding-left:1.4em;margin:12px 0} li{margin:5px 0}
+li>p{margin:4px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--inline-code);padding:1px 6px;border-radius:5px;word-break:break-word}
+strong{font-weight:650}
+
+.code{position:relative;margin:16px 0}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.7}
+.code pre code{background:none;padding:0;font-size:inherit;color:inherit;word-break:normal;white-space:pre}
+.code .cm{color:var(--code-cm)}
+.copy{position:absolute;top:8px;right:8px;font:12px/1 inherit;font-family:inherit;padding:6px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#c9d1d9;cursor:pointer;opacity:.75}
+.copy:hover{opacity:1}
+
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{padding:9px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td code{font-size:.84em}
+
+figure.dia{margin:20px 0;padding:18px 18px 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+figure.dia svg{display:block;width:100%;height:auto}
+figure.dia figcaption{font-size:13px;color:var(--ink2);text-align:center;margin-top:6px}
+.t-ink{fill:var(--ink)} .t-q{fill:var(--ink2)}
+.card{fill:var(--surface);stroke:var(--axis)}
+.card-acc{fill:var(--accent-tint);stroke:var(--accent)}
+.ln{fill:none;stroke:var(--axis)} .mk{fill:var(--axis)} .grid,.grid line{stroke:var(--grid);fill:none}
+
+.ans-group{display:flex;flex-direction:column;gap:8px;margin:16px 0 8px}
+details.ans{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+details.ans summary{cursor:pointer;list-style:none;padding:9px 14px;font-size:14.5px;display:flex;align-items:center;gap:10px;color:var(--ink2)}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::after{content:"展开";margin-left:auto;font-size:12.5px;color:var(--accent)}
+details.ans[open] summary::after{content:"收起"}
+details.ans[open] summary{color:var(--ink);border-bottom:1px solid var(--line)}
+.ans-tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+details.ans[open] .ans-tag{background:var(--lv2-bg);color:var(--lv2)}
+.ans-body{padding:4px 16px 8px}
+
+ul.tasks{list-style:none;padding:0}
+li.task label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;margin:8px 0}
+li.task input{width:18px;height:18px;margin-top:4px;accent-color:var(--lv3);flex:none}
+li.task input:checked+span{color:var(--ink2);text-decoration:line-through}
+
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+
+.fab{display:none}
+@media (max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr);padding:0 18px;gap:0}
+  nav.side{position:fixed;inset:0 30% 0 0;max-width:320px;height:100%;background:var(--bg);z-index:20;padding:28px 18px;transform:translateX(-105%);transition:transform .25s;border-right:1px solid var(--line)}
+  nav.side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .fab{display:block;position:fixed;right:16px;bottom:16px;z-index:21;font:inherit;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  main{padding-top:28px}
+  header.hero h1{font-size:27px}
+  h2{font-size:22px}
+}
+@media print{
+  nav.side,.fab,.copy,.btns{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .code pre{background:#f4f4f4;color:#000;border:1px solid #ddd;white-space:pre-wrap}
+  .code .cm{color:#666}
+  section.sec{break-inside:auto}
+  figure.dia,.tbl,details.ans{break-inside:avoid}
+  details.ans summary::after{content:""}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side">
+    <div class="brand">LINUX 云运维 · 第 11 天</div>
+    <div class="brand-title">加密安全、SSH 与时间同步</div>
+    <ol class="toc"><li><a href="#s1" data-sec="s1"><i class="dot"></i>先看这里：重点分级总览</a></li><li><a href="#s2" data-sec="s2"><i class="dot lv3"></i>SSH 远程登录与远程执行</a></li><li><a href="#s3" data-sec="s3"><i class="dot lv3"></i>SSH 免密认证（密钥登录）与多机互联</a></li><li><a href="#s4" data-sec="s4"><i class="dot lv3"></i>scp 与 rsync：跨主机传文件</a></li><li><a href="#s5" data-sec="s5"><i class="dot lv3"></i>sudo：让普通用户临时用 root 的权限</a></li><li><a href="#s6" data-sec="s6"><i class="dot lv3"></i>时间同步 chrony</a></li><li><a href="#s7" data-sec="s7"><i class="dot lv2"></i>三种加密方式：对称、非对称、单向哈希</a></li><li><a href="#s8" data-sec="s8"><i class="dot lv2"></i>证书、CA 与 HTTPS</a></li><li><a href="#s9" data-sec="s9"><i class="dot lv1"></i>了解即可的内容</a></li><li><a href="#s10" data-sec="s10"><i class="dot"></i>课件里需要纠正的几处说法</a></li><li><a href="#s11" data-sec="s11"><i class="dot"></i>综合练习与参考答案</a></li></ol>
+    <div class="side-box">
+      <div class="k">自查进度</div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div><b id="pnum">0</b> / <span id="ptot">0</span> 项已掌握</div>
+      <div class="btns">
+        <button class="tool" type="button" id="toggleAll">展开全部答案</button>
+        <button class="tool" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <header class="hero">
+      <div class="kicker">LINUX 云运维 · 第 11 天 · 重点分级学习笔记</div>
+      <h1>加密安全、SSH 与时间同步</h1>
+      <p>按入门运维岗位的日常工作重新分级：必会的多讲多练，了解的一笔带过。练习答案默认折叠，先自己做再展开。</p>
+      <div class="legend">
+        <span class="l3">必会 ★★★ · 约 70% 时间</span>
+        <span class="l2">理解 ★★ · 约 25% 时间</span>
+        <span class="l1">了解 ★ · 约 5% 时间</span>
+      </div>
+    </header>
+    <section class="sec"><h2 id="s1">先看这里：重点分级总览</h2>
+<p>第11天课件有150页，但入门运维真正要练到手熟的只有5块：SSH 登录、免密认证、scp/rsync、sudo、chrony 时间同步。加密和证书要求能用自己的话讲清楚，其余内容知道名字就够了。</p>
+<p>这份课件的主线可以用三句话串起来：</p>
+<ol>
+<li>运维要远程管理服务器，网络不安全，所以需要加密（三种加密方式、证书）。</li>
+<li>SSH 就是把这些加密技术用在"远程登录"上的工具，登录、执行命令、传文件都靠它。</li>
+<li>登录进去之后，普通用户要临时借 root 的权限（sudo）；多台服务器一起工作，时间必须一致（chrony）。</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>内容</th>
+<th>学到什么程度</th>
+<th>建议时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★ 必会</td>
+<td>SSH 登录与远程执行、sshd 常用配置、免密认证、scp/rsync、sudo、chrony</td>
+<td>不看笔记能敲出命令，出错能自己排查</td>
+<td>约 70%</td>
+</tr>
+<tr>
+<td>★★ 理解</td>
+<td>三种加密方式、数字签名、证书与 HTTPS、文件校验</td>
+<td>能用自己的话讲清楚，面试答得上</td>
+<td>约 25%</td>
+</tr>
+<tr>
+<td>★ 了解</td>
+<td>攻击类型、TLS 握手细节、DH 算法、多级 CA、Base64、openssl 加解密命令、证书吊销、sshpass、PAM</td>
+<td>听过名字，用到再查</td>
+<td>约 5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>课件里标"[熟练]"的地方不全是入门岗位的重点，比如整套自建 CA 流程。上表是按入门运维的日常工作重新排的。</p>
+<p>练习环境沿用课件的设定：A 是 10.0.0.12（Rocky），B 是 10.0.0.13（Ubuntu），C 是 10.0.0.15（Ubuntu），都用 root 操作。每道练习的答案折叠在下方，先自己做，再点开对照。</p>
+</section><section class="sec"><h2 id="s2"><span class="lv lv3">必会</span>SSH 远程登录与远程执行</h2>
+<p>SSH 是运维登录服务器的正门：服务端跑 sshd 服务，默认监听 TCP 22 端口；客户端用 ssh 命令连接。服务器放在机房或云上，你不会每次都跑过去插显示器，SSH 就是一根加密的"远程网线"。</p>
+<h3 id="ss1">三种用法</h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">ssh root@10.0.0.13                 <span class="cm"># 登录到 B，exit 退出</span>
+ssh root@10.0.0.13 &quot;df -h&quot;         <span class="cm"># 不登录，只在 B 上执行一条命令，执行完自动断开</span>
+ssh -p 2222 root@10.0.0.13         <span class="cm"># 对方把端口改成了 2222（小写 p）</span>
+</code></pre></div>
+<ul>
+<li>不写用户名，就用你当前的用户名去连，对方必须有同名用户。</li>
+<li>服务端软件：Rocky 默认装好了；Ubuntu 需要 <code>apt install openssh-server</code>。</li>
+<li>检查服务端是否在跑：<code>systemctl status sshd</code>（Ubuntu 上服务名是 ssh），<code>ss -tnlp | grep :22</code>。</li>
+</ul>
+<h3 id="ss2">第一次连接时的 yes 是什么</h3>
+<p>第一次连 B 时会问 <code>Are you sure you want to continue connecting (yes/no)?</code>。这是 B 把自己的"身份证"（主机公钥，存在 B 的 <code>/etc/ssh/ssh_host_*_key.pub</code>）发给你。你输入 yes 后，它被记到你自己的 <code>~/.ssh/known_hosts</code> 里，以后每次连都会自动比对。</p>
+<p>如果哪天看到 <code>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</code>，意思是同一个 IP 的身份证变了：</p>
+<ul>
+<li>实验环境最常见的原因：B 重装或克隆了，IP 没变但主机密钥变了。处理：<code>ssh-keygen -R 10.0.0.13</code> 删掉旧记录，再连一次输 yes。</li>
+<li>生产环境如果没人动过那台机器，要警惕中间人攻击，先问清楚再删。</li>
+<li>脚本里不想被 yes 卡住：<code>ssh -o StrictHostKeyChecking=no root@10.0.0.13</code>。</li>
+</ul>
+<h3 id="ss3">两个配置文件别搞混</h3>
+<ul>
+<li><code>/etc/ssh/ssh_config</code>：客户端配置（你去连别人时的默认行为）。</li>
+<li><code>/etc/ssh/sshd_config</code>：服务端配置（别人来连你时的规则）。多出来的 d 是 daemon（守护进程），运维改的基本都是这个。</li>
+</ul>
+<h3 id="ss4">sshd_config 常改的几项</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>作用</th>
+<th>常见设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>监听端口</td>
+<td>生产常改成非 22，减少被扫描和暴力破解</td>
+</tr>
+<tr>
+<td>PermitRootLogin</td>
+<td>root 能否远程登录</td>
+<td>no（禁止）、prohibit-password（只允许密钥）、yes</td>
+</tr>
+<tr>
+<td>PasswordAuthentication</td>
+<td>是否允许用密码登录</td>
+<td>配好密钥后改成 no</td>
+</tr>
+<tr>
+<td>PubkeyAuthentication</td>
+<td>是否允许用密钥登录</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>UseDNS</td>
+<td>是否反查客户端主机名</td>
+<td>no，连接更快</td>
+</tr>
+<tr>
+<td>AllowUsers</td>
+<td>只允许列出的用户登录</td>
+<td>按需填写</td>
+</tr>
+</tbody>
+</table></div>
+<p>改完配置固定走三步，这是防止把自己锁在门外的铁律：</p>
+<ol>
+<li><code>sshd -t</code> 检查语法，没有任何输出就是对的。</li>
+<li><code>systemctl restart sshd</code> 重启服务。</li>
+<li>当前窗口不要关，新开一个窗口测试能登录，确认没问题再关旧窗口。</li>
+</ol>
+<p>两个系统差异要注意：</p>
+<ul>
+<li>主配置文件开头用 Include 引入了 <code>/etc/ssh/sshd_config.d/*.conf</code>，同一个参数以先读到的为准，所以子目录里的设置会盖过主文件。Rocky 10 自带的 <code>01-permitrootlogin.conf</code> 就是这样让 root 能登录的。改之前先 <code>grep -r PermitRootLogin /etc/ssh/</code>，改完用 <code>sshd -T | grep -i permitrootlogin</code> 看最终生效的值。</li>
+<li>Ubuntu 24.04 的 ssh 由 ssh.socket 负责监听端口。改了 Port 之后要执行 <code>systemctl daemon-reload &amp;&amp; systemctl restart ssh.socket</code>，否则端口可能不变。</li>
+</ul>
+<h3 id="ss5">练习</h3>
+<ol>
+<li>动手：从 A 登录 B，执行 <code>hostname -I</code> 后退出；再不登录，直接在 A 上远程执行 B 的 <code>cat /etc/os-release</code>。</li>
+<li>动手：在 B 上建用户 test1 并设密码，从 A 用 test1 登录 B；再在 A 上执行 <code>ssh 10.0.0.13</code>（不写用户名），看提示输入的是谁的密码。</li>
+<li>排错：在 B 上重新生成主机密钥（模拟重装），A 再连 B 会看到什么？怎么处理？</li>
+<li>动手：把 B 的 SSH 端口改成 2222，从 A 连上去，按"改完三步"操作。</li>
+<li>排错：同事在 Rocky 10 上把主配置里的 PermitRootLogin 改成 no 并重启了，root 还是能登录，为什么？怎么查？</li>
+<li>判断：ssh_config 和 sshd_config，哪个管"别人能不能登录我"？</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><p><code>ssh root@10.0.0.13</code>，登录后执行 <code>hostname -I</code>，再 <code>exit</code>。远程执行：<code>ssh root@10.0.0.13 "cat /etc/os-release"</code>，输完密码直接看到结果，连接随即断开。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><p>B 上：<code>useradd -m test1 &amp;&amp; passwd test1</code>。A 上：<code>ssh test1@10.0.0.13</code>。不写用户名时提示的是 <code>root@10.0.0.13's password</code>，因为你在 A 上是 root，默认用 root 去连。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>B 上执行：<code>rm -f /etc/ssh/ssh_host_* &amp;&amp; ssh-keygen -A &amp;&amp; systemctl restart sshd</code>（ssh-keygen -A 会补齐缺失的主机密钥）。A 再连会看到 REMOTE HOST IDENTIFICATION HAS CHANGED 并拒绝连接。处理：A 上 <code>ssh-keygen -R 10.0.0.13</code>，再连并输入 yes。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><p>B 上 <code>vim /etc/ssh/sshd_config</code>，把 <code>#Port 22</code> 改成 <code>Port 2222</code>；<code>sshd -t</code> 检查；然后 <code>systemctl daemon-reload &amp;&amp; systemctl restart ssh.socket</code>；如果开了防火墙要 <code>ufw allow 2222/tcp</code>。保持旧窗口不关，新开窗口在 A 上执行 <code>ssh -p 2222 root@10.0.0.13</code>。</p>
+<p>如果改的是 Rocky，还会被 SELinux 拦住，需要 <code>semanage port -a -t ssh_port_t -p tcp 2222</code>，并在 firewalld 里放行端口。这就是生产上改端口前要先想好的原因。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 5</summary><div class="ans-body"><p>因为 <code>/etc/ssh/sshd_config.d/01-permitrootlogin.conf</code> 里写着 <code>PermitRootLogin yes</code>，子配置先被读到，盖过了主文件。查法：<code>grep -r PermitRootLogin /etc/ssh/</code> 找出所有出现的位置，<code>sshd -T | grep -i permitrootlogin</code> 看最终生效值。处理：删除或修改那个子文件，再 <code>sshd -t</code> 并重启 sshd。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 6</summary><div class="ans-body"><p>sshd_config。它是服务端配置，决定别人能不能、怎样登录到这台机器。ssh_config 只影响你从这台机器去连别人。</p></div></details></div>
+</section><section class="sec"><h2 id="s3"><span class="lv lv3">必会</span>SSH 免密认证（密钥登录）与多机互联</h2>
+<p>免密认证就是把自己的公钥放进对方的 <code>~/.ssh/authorized_keys</code>，以后登录靠私钥证明身份，不再输密码。批量管理、自动化脚本、定时备份都建立在它上面，是这一天最重要的实操。</p>
+<p>打个比方：公钥是一把"挂锁"，私钥是唯一能打开它的"钥匙"。你把挂锁寄给服务器，服务器把它挂在门上（写进 authorized_keys）。你来登录时，服务器出一道只有钥匙才能解的题，你解出来，就证明你是本人。钥匙始终在你手里，从不经过网络。</p>
+<h3 id="ss6">三步操作</h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># 在 A 上做：谁要去登录别人，就在谁身上生成密钥</span>
+ssh-keygen                      <span class="cm"># 一路回车，生成私钥和公钥，放在 ~/.ssh/</span>
+ssh-copy-id root@10.0.0.13      <span class="cm"># 把公钥追加到 B 的 /root/.ssh/authorized_keys，要输一次 B 的密码</span>
+ssh root@10.0.0.13 hostname     <span class="cm"># 验证：直接出结果，不再要密码</span>
+</code></pre></div>
+<p>新版系统（OpenSSH 9.5 起）直接 <code>ssh-keygen</code> 生成的是 <code>id_ed25519</code> 和 <code>id_ed25519.pub</code>，不是课件里的 <code>id_rsa</code>。这是正常的，用法完全一样；想和课件一致就用 <code>ssh-keygen -t rsa</code>。</p>
+<h3 id="ss7">免密认证的逻辑（背诵作业）</h3>
+<figure class="dia"><svg viewBox="0 0 760 668" role="img" aria-label="私钥从不离开 A，B 只验证 A 有没有配对的私钥" font-size="13"><defs><marker id="key-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><text x="24" y="30" class="t-ink" text-anchor="start" font-size="15" font-weight="600">私钥从不离开 A，B 只验证 A 有没有配对的私钥</text><g class="grid" stroke-width="1.25" stroke-dasharray="4 4"><line x1="170" y1="76" x2="170" y2="556"/><line x1="590" y1="76" x2="590" y2="588"/></g><text x="170" y="60" class="t-ink" text-anchor="middle" font-weight="600">客户端 A（发起登录）</text><text x="590" y="60" class="t-ink" text-anchor="middle" font-weight="600">服务端 B（被登录）</text><text x="380" y="100" class="t-q" text-anchor="middle" font-size="11.5">第一次配置（只做一次）</text><line x1="40" y1="290" x2="720" y2="290" class="grid" stroke-width="1.25"/><text x="380" y="310" class="t-q" text-anchor="middle" font-size="11.5">以下每次登录自动完成，不再输密码</text><path d="M300 144H520V204" class="ln" stroke-width="1.25" marker-end="url(#key-arrow)"/><path d="M300 352H520V412" class="ln" stroke-width="1.25" marker-end="url(#key-arrow)"/><path d="M460 440H240V500" class="ln" stroke-width="1.25" marker-end="url(#key-arrow)"/><path d="M300 528H520V588" class="ln" stroke-width="1.25" marker-end="url(#key-arrow)"/><g><rect x="40" y="116" width="260" height="56" rx="8" class="card" stroke-width="1.25"/><text x="170.0" y="140" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">① ssh-keygen</text><text x="170.0" y="157" class="t-q" text-anchor="middle" font-size="12.5">生成私钥 id_rsa 和公钥 id_rsa.pub</text></g><g><rect x="460" y="204" width="260" height="56" rx="8" class="card" stroke-width="1.25"/><text x="590.0" y="228" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">② 保存公钥</text><text x="590.0" y="245" class="t-q" text-anchor="middle" font-size="12.5">写入 /root/.ssh/authorized_keys</text></g><g><rect x="40" y="324" width="260" height="56" rx="8" class="card" stroke-width="1.25"/><text x="170.0" y="348" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">③ 发起登录</text><text x="170.0" y="365" class="t-q" text-anchor="middle" font-size="12.5">ssh root@10.0.0.13</text></g><g><rect x="460" y="412" width="260" height="56" rx="8" class="card" stroke-width="1.25"/><text x="590.0" y="436" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">④ 出题</text><text x="590.0" y="453" class="t-q" text-anchor="middle" font-size="12.5">用这把公钥加密一个随机字符串</text></g><g><rect x="40" y="500" width="260" height="56" rx="8" class="card" stroke-width="1.25"/><text x="170.0" y="524" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">⑤ 解题</text><text x="170.0" y="541" class="t-q" text-anchor="middle" font-size="12.5">用私钥解密，把结果发回 B</text></g><g><rect x="460" y="588" width="260" height="56" rx="8" class="card-acc" stroke-width="2"/><text x="590.0" y="612" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">⑥ 放行</text><text x="590.0" y="629" class="t-ink" text-anchor="middle" font-size="12.5">结果一致，免密登录成功</text></g><text x="410" y="136" class="t-q" text-anchor="middle" font-size="11.5">ssh-copy-id 发送公钥</text><text x="410" y="344" class="t-q" text-anchor="middle" font-size="11.5">我是 root，要用密钥登录</text><text x="350" y="432" class="t-q" text-anchor="middle" font-size="11.5">发来密文</text><text x="410" y="520" class="t-q" text-anchor="middle" font-size="11.5">发回解密结果</text></svg><figcaption>SSH 免密认证：配置一次，之后每次登录自动完成</figcaption></figure>
+<p>上半部分只在配置时做一次；下半部分每次 ssh 登录都会自动发生，所以你感觉不到。下面是文字版，背诵用。</p>
+<ol>
+<li>客户端用 <code>ssh-keygen</code> 生成一对密钥：私钥自己留着，公钥可以给别人。</li>
+<li>用 <code>ssh-copy-id</code> 把公钥送到服务端，存进目标用户家目录的 <code>~/.ssh/authorized_keys</code>。</li>
+<li>客户端再次登录时，告诉服务端"我是 root，我要用密钥登录"。</li>
+<li>服务端在 authorized_keys 里找到对应的公钥，用它加密一个随机字符串发给客户端。</li>
+<li>客户端用私钥解密，把结果发回；服务端比对一致就放行。</li>
+</ol>
+<p>一句话总结：服务端验证的是"你手里有没有和这把公钥配对的私钥"，私钥本身从不离开客户端。现在的 SSH 实际是让客户端用私钥签名、服务端用公钥验签，但道理相同，背诵用上面的版本没问题。</p>
+<h3 id="ss8">这几个文件分别在哪、是什么</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>在哪台机器</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\~/.ssh/id_rsa（或 id_ed25519）</td>
+<td>客户端</td>
+<td>私钥，权限 600，绝不外传</td>
+</tr>
+<tr>
+<td>\~/.ssh/id_rsa.pub</td>
+<td>客户端</td>
+<td>公钥，可以随便给别人</td>
+</tr>
+<tr>
+<td>\~/.ssh/authorized_keys</td>
+<td>服务端，被登录的那个用户的家目录</td>
+<td>允许谁免密进来，一行一个公钥</td>
+</tr>
+<tr>
+<td>\~/.ssh/known_hosts</td>
+<td>客户端</td>
+<td>我连过的服务器的"身份证"（主机公钥）</td>
+</tr>
+<tr>
+<td>/etc/ssh/ssh_host_*_key</td>
+<td>服务端</td>
+<td>服务器自己的主机密钥</td>
+</tr>
+</tbody>
+</table></div>
+<p>记法：authorized_keys 是"谁能进我家"，known_hosts 是"我去过谁家"。</p>
+<h3 id="ss9">配好了还要密码？三个高频原因</h3>
+<ul>
+<li>权限不对（最常见）：服务端的 <code>~/.ssh</code> 必须是 700，<code>authorized_keys</code> 必须是 600，家目录不能让别人可写。sshd 发现权限太松会直接拒绝密钥。</li>
+<li>用户不对：免密是按"用户@主机"生效的。root 配好了，换成 sswang 去登录照样要密码。</li>
+<li>方向不对：A 能免密到 B，不代表 B 能免密到 A，反方向要在 B 上再做一遍。</li>
+</ul>
+<p>排查工具：客户端用 <code>ssh -v root@10.0.0.13</code> 看过程；服务端看日志，Rocky 是 <code>/var/log/secure</code>，Ubuntu 是 <code>/var/log/auth.log</code>。</p>
+<h3 id="ss10">多机互联</h3>
+<p>课件的做法是让所有机器共用同一对密钥：</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># 在 A 上</span>
+ssh-keygen
+ssh-copy-id 127.0.0.1                     <span class="cm"># 把自己的公钥也加进自己的 authorized_keys</span>
+ssh-keyscan 10.0.0.12 10.0.0.13 10.0.0.15 &gt;&gt; ~/.ssh/known_hosts   <span class="cm"># 提前收集所有主机的身份证，免得弹 yes</span>
+scp -r ~/.ssh root@10.0.0.13:/root/       <span class="cm"># 整个 .ssh 目录发给每台机器</span>
+scp -r ~/.ssh root@10.0.0.15:/root/
+</code></pre></div>
+<p>这样每台机器都有同一把私钥，authorized_keys 里也都有对应公钥，任意两台互相免密。对比一下工作量：每台各自生成密钥再互相分发，100 台要做约 9900 次 ssh-copy-id；共用一对只要生成 1 次、分发 99 次。</p>
+<p>工作中的提醒：所有机器共用一把私钥，一台被攻破就等于全部沦陷。生产环境更常见的做法是只让一台管理机（跳板机或 Ansible 控制机）免密登录其他机器，单向，不做全互通。课件说这一节"重要的是工作思路"，指的就是按需求选方案。</p>
+<h3 id="ss11">练习</h3>
+<ol>
+<li>动手（视频作业）：实现 A 免密登录 B，<code>ssh root@10.0.0.13 hostname</code> 不要密码。</li>
+<li>动手：再实现 B 免密登录 A。说出 <code>ssh-keygen</code> 要在哪台机器上执行。</li>
+<li>排错：在 B 上执行 <code>chmod 777 /root/.ssh</code>，A 再登录会怎样？去 B 的日志里找原因，然后恢复。</li>
+<li>判断：A 的 root 已免密到 B 的 root。在 A 上 <code>su - sswang</code> 后执行 <code>ssh 10.0.0.13</code>，要不要密码？为什么？</li>
+<li>动手：用课件方法让 A、B、C 三台两两互通。写出：如果这把私钥泄露，会影响哪些机器？</li>
+<li>理解：authorized_keys 和 known_hosts 分别在哪台机器上，各自存的是谁的公钥？</li>
+<li>背诵自测：合上笔记，写出免密认证的 5 步逻辑。</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><p>A 上依次执行 <code>ssh-keygen</code>（一路回车）、<code>ssh-copy-id root@10.0.0.13</code>（输入 B 的 root 密码）、<code>ssh root@10.0.0.13 hostname</code>。最后一条直接打印出 B 的主机名就成功了。可以到 B 上 <code>cat /root/.ssh/authorized_keys</code>，内容和 A 的 <code>~/.ssh/id_*.pub</code> 一样。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><p>在 B 上执行 <code>ssh-keygen</code>，再 <code>ssh-copy-id root@10.0.0.12</code>。规律：谁是发起登录的一方，密钥就在谁身上生成。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>A 会退回到要求输密码。B 的日志（Ubuntu 是 <code>/var/log/auth.log</code>）里能看到类似 <code>Authentication refused: bad ownership or modes for directory /root/.ssh</code>。恢复：<code>chmod 700 /root/.ssh &amp;&amp; chmod 600 /root/.ssh/authorized_keys</code>。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><p>要密码。这时你是 sswang，连的是 B 上的 sswang 用户；sswang 自己没有密钥，B 上 sswang 的 authorized_keys 里也没有它的公钥。免密只对配过的那一对"用户@主机"生效。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 5</summary><div class="ans-body"><p>按上面"多机互联"的五条命令执行，然后在每台上轮流 <code>ssh</code> 另外两台验证。私钥泄露会影响 A、B、C 三台，以及任何 authorized_keys 里有这把公钥的机器。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 6</summary><div class="ans-body"><p>authorized_keys 在服务端（被登录的机器），存的是允许登录进来的客户端用户的公钥。known_hosts 在客户端（发起连接的机器），存的是连过的服务器的主机公钥。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 7</summary><div class="ans-body"><p>对照上面"免密认证的逻辑"五步。关键词不能漏：ssh-keygen、ssh-copy-id、authorized_keys、公钥加密随机字符串、私钥解密后比对。</p></div></details></div>
+</section><section class="sec"><h2 id="s4"><span class="lv lv3">必会</span>scp 与 rsync：跨主机传文件</h2>
+<p>scp 和 rsync 都走 SSH 加密传输：临时传一两个文件用 scp，备份、同步目录、需要反复传的用 rsync。配好免密之后，两者都不用输密码，可以直接写进脚本和定时任务。</p>
+<h3 id="ss12">一个口诀看懂格式</h3>
+<p><code>命令 [选项] 源 目标</code>，远程路径写成 <code>用户@IP:路径</code>。哪边写了 IP，哪边就是远程：目标是远程叫推送，源是远程叫拉取。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># scp</span>
+scp file.txt root@10.0.0.13:/tmp/            <span class="cm"># 推送一个文件到 B 的 /tmp</span>
+scp -r /etc/nginx root@10.0.0.13:/tmp/       <span class="cm"># 推送目录，必须加 -r</span>
+scp root@10.0.0.13:/var/log/syslog ./        <span class="cm"># 从 B 拉取到当前目录</span>
+scp -P 2222 file.txt root@10.0.0.13:/tmp/    <span class="cm"># 指定端口用大写 P（ssh 是小写 p）</span>
+
+<span class="cm"># rsync（两端都要装：yum/apt install rsync）</span>
+rsync -av /data/ root@10.0.0.13:/backup/              <span class="cm"># 同步目录内容，-a 保留权限时间等属性，-v 显示过程</span>
+rsync -av --delete /data/ root@10.0.0.13:/backup/     <span class="cm"># 让目标和源完全一致，目标多出来的文件会被删</span>
+rsync -avn --delete /data/ root@10.0.0.13:/backup/    <span class="cm"># -n 只演习不执行，先看会删什么</span>
+rsync -av -e &quot;ssh -p 2222&quot; /data/ root@10.0.0.13:/backup/   <span class="cm"># 对方不是 22 端口</span>
+</code></pre></div>
+<h3 id="ss13">scp 和 rsync 怎么选</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>对比</th>
+<th>scp</th>
+<th>rsync</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传输方式</td>
+<td>每次全部重传</td>
+<td>只传有变化的文件（增量）</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>临时传少量文件</td>
+<td>备份、迁移、定时同步</td>
+</tr>
+<tr>
+<td>目标目录不存在</td>
+<td>报错，父目录必须先存在</td>
+<td>自动创建最后一级目录</td>
+</tr>
+<tr>
+<td>删除目标多余文件</td>
+<td>不支持</td>
+<td><code>--delete</code></td>
+</tr>
+<tr>
+<td>断点续传</td>
+<td>不支持</td>
+<td><code>-P</code></td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>只需要 SSH</td>
+<td>两端都要装 rsync</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ss14">rsync 最大的坑：源路径末尾的 /</h3>
+<ul>
+<li><code>rsync -av /root/0525 B:/tmp/</code>：B 上得到 <code>/tmp/0525/fstab</code>，整个目录过去了。</li>
+<li><code>rsync -av /root/0525/ B:/tmp/</code>：B 上得到 <code>/tmp/fstab</code>，只传了目录里面的东西。</li>
+</ul>
+<p>记法：源带 / 是"目录里面的东西"，不带 / 是"目录本身"。目标末尾加不加 / 不影响结果。scp 没有这个区别，<code>scp -r dir</code> 和 <code>scp -r dir/</code> 都会把整个目录传过去。</p>
+<p>两个习惯：用 <code>-a</code> 而不是 <code>-r</code>，否则属性不保留，下次会重复传；用 <code>--delete</code> 前一定先加 <code>-n</code> 演习，源路径写错时它会把目标清空。</p>
+<h3 id="ss15">和前面学过的内容串起来：定时备份</h3>
+<p>免密 + rsync + crontab（第8天）就是最常见的备份方案：</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># A 上 crontab -e，每天凌晨 2 点把本机 /etc 同步到 B</span>
+0 2 * * * rsync -a --delete /etc/ root@10.0.0.13:/backup/A-etc/
+</code></pre></div>
+<h3 id="ss16">练习</h3>
+<ol>
+<li>动手：A 上建 <code>/root/0525</code>，放入 fstab 和 issue，用 scp 推到 B 的 <code>/tmp/</code>；再从 B 把 <code>/etc/hostname</code> 拉到 A 的当前目录。</li>
+<li>对比实验：分别执行 <code>rsync -av /root/0525 root@10.0.0.13:/tmp/t1/</code> 和 <code>rsync -av /root/0525/ root@10.0.0.13:/tmp/t2/</code>，到 B 上用 tree 看区别。</li>
+<li>增量实验：往 0525 里再加一个文件，重复第 2 题的第一条命令，观察输出里传了哪些文件；再用 <code>scp -r</code> 传一次对比输出。</li>
+<li>动手：在 A 上删掉 <code>0525/issue</code>，先用 <code>rsync -avn --delete</code> 演习，再去掉 n 真正执行，确认 B 上的 issue 也没了。</li>
+<li>判断：B 上没有 <code>/opt/a</code> 目录，执行 <code>scp file root@10.0.0.13:/opt/a/b/</code> 会怎样？换成 rsync 呢？</li>
+<li>综合：每天凌晨 2 点把 B 的 <code>/etc</code> 备份到 A 的 <code>/backup/B-etc/</code>，定时任务放在 A 上。写出需要提前准备什么、crontab 怎么写。</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">mkdir /root/0525 &amp;&amp; cp /etc/fstab /etc/issue /root/0525/
+scp -r /root/0525 root@10.0.0.13:/tmp/
+scp root@10.0.0.13:/etc/hostname ./
+</code></pre></div></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><p>t1 里是 <code>t1/0525/fstab</code>、<code>t1/0525/issue</code>；t2 里直接是 <code>t2/fstab</code>、<code>t2/issue</code>。区别只来自源路径末尾有没有 /。t1、t2 不存在也没关系，rsync 会自动创建这一级目录。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>rsync 的输出里只列出新加的那个文件，旧文件被跳过；<code>scp -r</code> 会把所有文件重新传一遍，每个文件都显示 100%。这就是"增量"和"全量"的区别。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">rm /root/0525/issue
+rsync -avn --delete /root/0525/ root@10.0.0.13:/tmp/t2/   <span class="cm"># 输出里会出现 deleting issue，但并没真删</span>
+rsync -av --delete /root/0525/ root@10.0.0.13:/tmp/t2/
+ssh root@10.0.0.13 ls /tmp/t2
+</code></pre></div></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 5</summary><div class="ans-body"><p>scp 会报错 No such file or directory，因为它不会帮你建目录。rsync 只会自动建最后一级：如果 <code>/opt/a</code> 不存在，rsync 也会报错；如果 <code>/opt/a</code> 存在、只缺 b，rsync 会创建 b。稳妥做法是先 <code>ssh root@10.0.0.13 mkdir -p /opt/a/b</code>。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 6</summary><div class="ans-body"><p>准备：A 能免密登录 B（A 上 ssh-keygen + ssh-copy-id root@10.0.0.13）；两台都装 rsync；A 上 <code>mkdir -p /backup</code>。</p>
+<p>A 上 <code>crontab -e</code> 写入：</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">0 2 * * * rsync -a --delete root@10.0.0.13:/etc/ /backup/B-etc/
+</code></pre></div>
+<p>这是"拉取"：源是远程。先手动执行一次确认能成功，再交给定时任务。</p></div></details></div>
+</section><section class="sec"><h2 id="s5"><span class="lv lv3">必会</span>sudo：让普通用户临时用 root 的权限</h2>
+<p>sudo 让普通用户输入自己的密码，就能以 root（或指定用户）身份执行被授权的命令。授权规则写在 <code>/etc/sudoers</code>，只能用 <code>visudo</code> 修改。</p>
+<p>为什么要有它：公司不会把 root 密码告诉每个人。用 su 切换必须知道 root 密码；sudo 只要本人密码，还能限定只准执行哪几条命令，并且每条操作都会写进日志，出事能查到是谁干的。</p>
+<h3 id="ss17">最常用的做法：把用户加进管理员组</h3>
+<p>大多数时候不用改配置文件，系统已经给管理员组授权好了：</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">usermod -aG wheel sswang     <span class="cm"># Rocky：管理员组叫 wheel</span>
+usermod -aG sudo sswang      <span class="cm"># Ubuntu：管理员组叫 sudo</span>
+<span class="cm"># 让 sswang 重新登录一次才生效，然后验证：</span>
+sudo -l                      <span class="cm"># 看自己被授权了什么</span>
+sudo whoami                  <span class="cm"># 输出 root 说明成功</span>
+</code></pre></div>
+<h3 id="ss18">规则怎么读</h3>
+<p>格式是"谁 在哪台主机=(以谁的身份) 执行什么命令"。课件的比喻：wo 在 wanda=(以 sicong 的身份) 去 chifan。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">root      ALL=(ALL:ALL)  ALL                                   <span class="cm"># root 在所有主机上以任何身份执行任何命令</span>
+%wheel    ALL=(ALL)      ALL                                   <span class="cm"># % 开头表示组</span>
+sswang    ALL=(root)     /usr/bin/systemctl restart nginx      <span class="cm"># 只允许这一条命令</span>
+zhangsan  ALL=(ALL)      NOPASSWD: ALL                         <span class="cm"># NOPASSWD 表示执行时不用输密码</span>
+</code></pre></div>
+<ul>
+<li>命令要写绝对路径，用 <code>which systemctl</code> 查。</li>
+<li>多条命令用逗号隔开。</li>
+<li>用 <code>sudo -u zhangsan 命令</code> 可以以别的用户身份执行（需要规则里允许）。</li>
+</ul>
+<h3 id="ss19">正确的修改方式</h3>
+<ul>
+<li>推荐：<code>visudo -f /etc/sudoers.d/sswang</code>，每个人单独一个文件，好管理，删掉文件就撤销授权。文件名里不要带点，带点的文件会被忽略。</li>
+<li>也可以：<code>visudo</code> 编辑主文件，保存时会自动检查语法。</li>
+<li>检查所有规则：<code>visudo -c</code>。</li>
+<li>不要用 vim 直接改 <code>/etc/sudoers</code>：写错一个字符，所有人的 sudo 都会失效，只能用 root 密码或救援模式去修。</li>
+</ul>
+<h3 id="ss20">其他要知道的</h3>
+<ul>
+<li>输一次密码后一段时间内免输：Rocky 5 分钟，Ubuntu 15 分钟。</li>
+<li>日志：Rocky 在 <code>/var/log/secure</code>，Ubuntu 在 <code>/var/log/auth.log</code>，能查到谁用 sudo 执行了什么。</li>
+<li>提示 <code>xxx is not in the sudoers file</code> 表示这个用户没有被授权。</li>
+</ul>
+<h3 id="ss21">练习</h3>
+<ol>
+<li>动手：在 A（Rocky）上建用户 tom，用加组的方法让他能 sudo 执行任何命令，验证 <code>sudo ls /root</code>。</li>
+<li>动手：在 A 上建用户 jerry，只允许他 sudo 执行 <code>systemctl restart sshd</code> 和 <code>cat /var/log/secure</code>，别的都不行。用 <code>/etc/sudoers.d/</code> 实现，并用 <code>sudo -l</code> 验证。</li>
+<li>动手：让 jerry 执行上面两条命令时不用输密码。</li>
+<li>排错：在 jerry 的规则文件里故意删掉等号，用 <code>visudo -c</code> 检查，看会提示什么。</li>
+<li>查日志：用 tom 执行几次 sudo，再到日志里找出 tom 执行过哪些命令。</li>
+<li>理解：说出 su 和 sudo 的两点区别。</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">useradd tom &amp;&amp; passwd tom
+usermod -aG wheel tom
+su - tom
+sudo ls /root       <span class="cm"># 输入 tom 自己的密码</span>
+</code></pre></div></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">useradd jerry &amp;&amp; passwd jerry
+visudo -f /etc/sudoers.d/jerry
+<span class="cm"># 写入一行：</span>
+jerry ALL=(root) /usr/bin/systemctl restart sshd, /usr/bin/cat /var/log/secure
+</code></pre></div>
+<p><code>su - jerry</code> 后执行 <code>sudo -l</code>，只能看到这两条。试 <code>sudo ls /root</code> 会被拒绝。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>把那一行改成：<code>jerry ALL=(root) NOPASSWD: /usr/bin/systemctl restart sshd, /usr/bin/cat /var/log/secure</code>。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><p><code>visudo -c</code> 会指出哪个文件第几行有 syntax error。用 visudo 编辑时，保存时也会提示 What now?，按 e 回去改。这就是必须用 visudo 的原因。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 5</summary><div class="ans-body"><p><code>grep tom /var/log/secure | grep COMMAND</code>，每一行都记录了时间、用户、所在目录和执行的命令。Ubuntu 上换成 <code>/var/log/auth.log</code>。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 6</summary><div class="ans-body"><p>su 要输入目标用户（通常是 root）的密码，切换后拥有全部权限；sudo 输入的是自己的密码，可以只授权部分命令，而且每条操作都有日志记录。</p></div></details></div>
+</section><section class="sec"><h2 id="s6"><span class="lv lv3">必会</span>时间同步 chrony</h2>
+<p>多台服务器的时间必须一致。Rocky 和 Ubuntu 都用 chrony 自动对时，客户端配置只有一行 <code>server</code>，判断是否同步成功只看 <code>chronyc sources</code> 里有没有 <code>^*</code>。每日要点里第11天没写这部分，但课件里有，而且是装完系统必做的初始化之一。</p>
+<h3 id="ss22">时间不对会怎样</h3>
+<ul>
+<li>HTTPS 访问失败：证书有效期是按本机时间判断的。课件把时间改到 10 年后，<code>curl https://www.baidu.com</code> 就报 certificate has expired。</li>
+<li>日志对不上：排查故障时，几台机器的日志时间差几分钟，就没法还原事件顺序。</li>
+<li>定时任务跑错时间，数据库和 k8s 等集群也可能异常。</li>
+</ul>
+<h3 id="ss23">常用命令</h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">timedatectl                               <span class="cm"># 看时间、时区；System clock synchronized: yes 表示已同步</span>
+timedatectl set-timezone Asia/Shanghai    <span class="cm"># 改时区，装完系统常做</span>
+chronyc sources -v                        <span class="cm"># 看从哪些服务器对时、哪台在用</span>
+chronyc tracking                          <span class="cm"># 看本机和标准时间差多少</span>
+chronyc makestep                          <span class="cm"># 差得太多时，立刻跳到正确时间</span>
+</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Rocky</th>
+<th>Ubuntu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否自带</td>
+<td>默认已装并启动</td>
+<td>要 <code>apt install chrony</code>，装完自动启动</td>
+</tr>
+<tr>
+<td>配置文件</td>
+<td>/etc/chrony.conf</td>
+<td>/etc/chrony/chrony.conf</td>
+</tr>
+<tr>
+<td>服务名</td>
+<td>chronyd</td>
+<td>chrony（chronyd 也能用）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ss24">读懂 chronyc sources 的输出</h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">MS Name/IP address         Stratum Poll Reach LastRx Last sample
+^* 203.107.6.88                  2   6    377    54   -837us[-1976us] +/-   18ms
+</code></pre></div>
+<ul>
+<li>第一个符号 <code>^</code>：这个源是一台时间服务器。</li>
+<li>第二个符号最关键：<code>*</code> 表示正在用它同步，<code>+</code> 是备选，<code>?</code> 是连不上。</li>
+<li>Stratum：层级，数字越小离原子钟等标准时间源越近。</li>
+<li>Reach 377：最近 8 次请求都通了；是 0 说明一直连不上。</li>
+<li>Last sample：和对方差多少，us 是微秒，ms 是毫秒。</li>
+</ul>
+<h3 id="ss25">客户端配置：指定从哪对时</h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">vim /etc/chrony.conf            <span class="cm"># Ubuntu 是 /etc/chrony/chrony.conf</span>
+<span class="cm"># 注释掉默认的 pool 行，加上：</span>
+server ntp.aliyun.com iburst    <span class="cm"># iburst：启动时连发几次请求，加快第一次同步</span>
+
+systemctl restart chronyd       <span class="cm"># Ubuntu 是 chrony</span>
+chronyc sources                 <span class="cm"># 看到 ^* 就成功了</span>
+</code></pre></div>
+<h3 id="ss26">自建内网时间服务器</h3>
+<p>内网机器不能上外网时，让一台能上网的机器（这里用 B）对外同步，再给内网其他机器授时。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># B 上（服务端）：/etc/chrony/chrony.conf</span>
+server ntp.aliyun.com iburst
+allow 10.0.0.0/24        <span class="cm"># 允许这个网段的机器来对时</span>
+local stratum 10         <span class="cm"># 外网断了也继续用本机时间给内网授时</span>
+systemctl restart chrony
+ufw allow 123/udp        <span class="cm"># 开了防火墙才需要；Rocky 是 firewall-cmd --add-service=ntp --permanent &amp;&amp; firewall-cmd --reload</span>
+
+<span class="cm"># A、C 上（客户端）：注释掉 pool 行，加上</span>
+server 10.0.0.13 iburst  <span class="cm"># 生产上至少配两台，一台挂了还有另一台</span>
+
+<span class="cm"># 回到 B 上确认：能看到 A 和 C 来对过时</span>
+chronyc clients
+</code></pre></div>
+<p>端口：对外授时用 UDP 123；323 只给本机的 chronyc 管理用。</p>
+<h3 id="ss27">练习</h3>
+<ol>
+<li>动手：在 A、B 上执行 timedatectl，确认时区是 Asia/Shanghai、已同步。不是就改过来。</li>
+<li>动手：把 A 的 chrony 改成只用 ntp.aliyun.com，直到 <code>chronyc sources</code> 看到 <code>^*</code>。</li>
+<li>实验：在 A 上 <code>timedatectl set-ntp false</code>，再 <code>date -s "+10 year"</code>，然后 <code>curl https://www.baidu.com</code> 看报错。最后把时间恢复正常。</li>
+<li>动手：搭内网时间服务器，B 是服务端，A、C 只从 B 同步，在 B 上用 <code>chronyc clients</code> 看到 A 和 C。</li>
+<li>读输出：下面两行里，哪台正在用、哪台有问题？<code>^? 10.0.0.13  0  6  0  -  +0ns[+0ns] +/- 0ns</code> 和 <code>^* 203.107.6.88  2  6  377  54  -837us[-1976us] +/- 18ms</code></li>
+<li>理解：为什么时间不对会导致 HTTPS 访问失败？</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><p><code>timedatectl</code> 看 Time zone 和 System clock synchronized 两行。时区不对就 <code>timedatectl set-timezone Asia/Shanghai</code>。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><p>编辑 <code>/etc/chrony.conf</code>，把 <code>pool 2.rocky.pool.ntp.org iburst</code> 前面加 #，新增 <code>server ntp.aliyun.com iburst</code>；<code>systemctl restart chronyd</code>；等十几秒执行 <code>chronyc sources</code>。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>curl 会报 <code>SSL certificate problem: certificate has expired</code>，<code>echo $?</code> 是 60。恢复：<code>timedatectl set-ntp true</code>，还没变回来就执行 <code>chronyc makestep</code>，再用 date 确认。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><p>按上面"自建内网时间服务器"部分操作。A 和 C 上 <code>chronyc sources</code> 只能看到 <code>^* 10.0.0.13</code>。如果一直是 <code>^?</code>，先查三样：B 的 allow 网段写对没有、B 重启了没有、B 的防火墙放行 UDP 123 没有。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 5</summary><div class="ans-body"><p>203.107.6.88 标着 <code>*</code>，正在用它同步。 10.0.0.13 标着 <code>?</code> 且 Reach 是 0，说明一直连不上。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 6</summary><div class="ans-body"><p>每张证书都有"从哪天到哪天有效"。浏览器或 curl 用本机时间去对比，本机时间跑到有效期外面，就会把正常的证书当成过期或还没生效，拒绝连接。</p></div></details></div>
+</section><section class="sec"><h2 id="s7"><span class="lv lv2">理解</span>三种加密方式：对称、非对称、单向哈希</h2>
+<p>对称加密负责快速加密大量数据，非对称加密负责安全地送钥匙和证明身份，哈希负责检查内容有没有被改。没有一种能包办全部，所以 SSH、HTTPS 都是三种组合着用。这一节不用背命令，要能用自己的话讲清楚。</p>
+<h3 id="ss28">先用生活里的东西理解</h3>
+<ul>
+<li>对称加密：一把钥匙，锁门开门都用它。很快，但难在怎么把钥匙安全地交给对方，半路被人复制就全完了。</li>
+<li>非对称加密：一把挂锁（公钥）配一把钥匙（私钥）。挂锁可以发给所有人，谁都能把箱子锁上，但只有你能打开。</li>
+<li>单向哈希：给文件按指纹。同一个文件指纹永远一样，改一个字指纹就完全不同；但从指纹还原不出文件。</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>对比</th>
+<th>对称加密</th>
+<th>非对称加密</th>
+<th>单向哈希</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>钥匙</td>
+<td>加密解密同一把</td>
+<td>一对：公钥和私钥</td>
+<td>没有钥匙</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>快</td>
+<td>慢</td>
+<td>快</td>
+</tr>
+<tr>
+<td>解决的问题</td>
+<td>传输中别人看不懂（机密性）</td>
+<td>安全交换密钥、证明身份（数字签名）</td>
+<td>内容有没有被改（完整性）</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>密钥难分发，确认不了来源</td>
+<td>慢，不适合大量数据</td>
+<td>不能还原，只能比对</td>
+</tr>
+<tr>
+<td>常见算法</td>
+<td>AES、3DES</td>
+<td>RSA、ECC（ed25519）</td>
+<td>SHA-256、MD5（已不安全，只适合做校验）</td>
+</tr>
+<tr>
+<td>你在哪见过</td>
+<td>SSH 和 HTTPS 连上之后传数据</td>
+<td>ssh-keygen、证书</td>
+<td>sha256sum、/etc/shadow 里的密码</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ss29">非对称加密的两种用法（最容易绕晕）</h3>
+<ul>
+<li>公钥加密、私钥解密：用来保密。别人用你的公钥加密，只有你能解开。</li>
+<li>私钥加密（签名）、公钥解密（验签）：用来证明身份。只有你能用私钥签出来，谁都能用你的公钥验证"确实是你发的"，这就是数字签名。</li>
+</ul>
+<p>口诀：加密用对方的公钥，签名用自己的私钥。</p>
+<h3 id="ss30">实际通信怎么组合</h3>
+<ol>
+<li>先用非对称加密，安全地商量出一把对称密钥。</li>
+<li>之后的数据都用这把对称密钥加密，因为快。</li>
+<li>每段数据附带哈希或签名，保证没被篡改、确实来自对方。</li>
+</ol>
+<h3 id="ss31">背诵作业参考答案：三种加密方式及其作用</h3>
+<ul>
+<li>对称加密：加密解密用同一个密钥，速度快，用于加密传输过程中的大量数据，保证机密性。缺点是密钥分发困难、无法确认来源。</li>
+<li>非对称加密：公钥和私钥成对使用，公钥公开、私钥自己保存。公钥加密实现保密传输，私钥签名实现身份认证。缺点是速度慢。</li>
+<li>单向加密（哈希）：任意长度输入得到固定长度的摘要，不可逆，内容稍有改动摘要就完全不同，用于验证文件完整性。</li>
+</ul>
+<h3 id="ss32">动手 5 分钟</h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">echo hello &gt; a.txt
+sha256sum a.txt          <span class="cm"># 记下结果</span>
+echo hello &gt;&gt; a.txt
+sha256sum a.txt          <span class="cm"># 只多了一行，结果完全不同</span>
+sha256sum Rocky-10.iso   <span class="cm"># 下载完镜像后和官网公布的值对比</span>
+</code></pre></div>
+<h3 id="ss33">练习</h3>
+<ol>
+<li>下载了一个 ISO 镜像，怎么确认文件没下坏、没被篡改？</li>
+<li>张三要给李四发一份机密文件，只想让李四能看。用谁的什么钥匙加密？</li>
+<li>张三发一份公告，想让大家确认确实是他本人发的。用谁的什么钥匙？</li>
+<li>为什么 HTTPS 不全程用非对称加密？</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><p>用官网同样的算法算一下摘要，例如 <code>sha256sum xxx.iso</code>，和官网公布的值逐位对比。一致就说明文件完整。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><p>用李四的公钥加密。只有李四手里的私钥能解开。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>用张三自己的私钥签名。大家用张三公开的公钥验签，能验过就说明是他发的，而且内容没被改。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><p>非对称加密太慢，不适合加密网页、文件这类大量数据。所以只用它来安全地交换一把对称密钥，后面的数据用对称加密传。</p></div></details></div>
+</section><section class="sec"><h2 id="s8"><span class="lv lv2">理解</span>证书、CA 与 HTTPS</h2>
+<p>公钥本身没法证明"我就是真的 www.magedu.com"，所以要由大家都信任的第三方 CA 给网站的公钥盖章，盖了章的公钥就叫证书。HTTPS = HTTP + SSL/TLS：先用证书确认网站身份，再商量出对称密钥加密数据。</p>
+<h3 id="ss34">为什么需要 CA</h3>
+<p>上一节的加密方法有个漏洞：如果有人在中间把网站的公钥换成自己的，你加密给"网站"的东西就全被他看了。这叫中间人攻击。</p>
+<p>打个比方：证书是身份证，CA 是公安局。你（浏览器）不认识这个网站，但你信公安局，公安局盖了章的身份证你就信。操作系统和浏览器里预装了一批可信 CA 的"公章"（根证书），所以能自动验章。</p>
+<p>课堂画板上老师问过：CA 认可的网站就一定安全吗？不是。证书只证明"这个网站确实是这个域名的主人"，不证明网站内容好坏，就像产品合格证和商家人品无关。</p>
+<h3 id="ss35">从申请证书到加密通信</h3>
+<figure class="dia"><svg viewBox="0 0 760 728" role="img" aria-label="证书就是 CA 盖过章的公钥，浏览器用预装的根证书验章" font-size="13"><defs><marker id="ca-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><text x="24" y="30" class="t-ink" text-anchor="start" font-size="15" font-weight="600">证书就是 CA 盖过章的公钥，浏览器用预装的根证书验章</text><text x="120" y="64" class="t-ink" text-anchor="middle" font-weight="600">CA 机构</text><text x="380" y="64" class="t-ink" text-anchor="middle" font-weight="600">网站服务器</text><text x="640" y="64" class="t-ink" text-anchor="middle" font-weight="600">浏览器</text><text x="380" y="92" class="t-q" text-anchor="middle" font-size="11.5">申请证书（只做一次）</text><line x1="20" y1="348" x2="740" y2="348" class="grid" stroke-width="1.25"/><text x="380" y="368" class="t-q" text-anchor="middle" font-size="11.5">以下每次访问 https 网站都会发生</text><path d="M280 132H170V184" class="ln" stroke-width="1.25" marker-end="url(#ca-arrow)"/><path d="M220 212H330V264" class="ln" stroke-width="1.25" marker-end="url(#ca-arrow)"/><path d="M540 412H430V464" class="ln" stroke-width="1.25" marker-end="url(#ca-arrow)"/><path d="M480 492H590V544" class="ln" stroke-width="1.25" marker-end="url(#ca-arrow)"/><path d="M640 616V648" class="ln" stroke-width="1.25" marker-end="url(#ca-arrow)"/><path d="M220 580H540" class="ln" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#ca-arrow)"/><g><rect x="280" y="104" width="200" height="56" rx="8" class="card" stroke-width="1.25"/><text x="380.0" y="128" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">① 生成私钥和申请表</text><text x="380.0" y="145" class="t-q" text-anchor="middle" font-size="12.5">私钥 .key + 申请表 .csr</text></g><g><rect x="20" y="184" width="200" height="56" rx="8" class="card" stroke-width="1.25"/><text x="120.0" y="208" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">② 核实身份并签名</text><text x="120.0" y="225" class="t-q" text-anchor="middle" font-size="12.5">用 CA 私钥给公钥盖章</text></g><g><rect x="280" y="264" width="200" height="56" rx="8" class="card" stroke-width="1.25"/><text x="380.0" y="288" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">③ 部署证书</text><text x="380.0" y="305" class="t-q" text-anchor="middle" font-size="12.5">证书 + 私钥配到 nginx</text></g><g><rect x="540" y="384" width="200" height="56" rx="8" class="card" stroke-width="1.25"/><text x="640.0" y="408" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">④ 访问网站</text><text x="640.0" y="425" class="t-q" text-anchor="middle" font-size="12.5">https://www.magedu.com</text></g><g><rect x="280" y="464" width="200" height="56" rx="8" class="card" stroke-width="1.25"/><text x="380.0" y="488" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">⑤ 发送证书</text><text x="380.0" y="505" class="t-q" text-anchor="middle" font-size="12.5">证书里有公钥、域名、有效期</text></g><g><rect x="20" y="544" width="200" height="72" rx="8" class="card" stroke-width="1.25"/><text x="120.0" y="568" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">根证书</text><text x="120.0" y="585" class="t-q" text-anchor="middle" font-size="12.5">CA 的公钥（公章）</text><text x="120.0" y="601" class="t-q" text-anchor="middle" font-size="12.5">预装在系统和浏览器里</text></g><g><rect x="540" y="544" width="200" height="72" rx="8" class="card" stroke-width="1.25"/><text x="640.0" y="568" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">⑥ 验证证书</text><text x="640.0" y="585" class="t-q" text-anchor="middle" font-size="12.5">用预装的 CA 根证书验章</text><text x="640.0" y="601" class="t-q" text-anchor="middle" font-size="12.5">再查域名是否一致、是否过期</text></g><g><rect x="280" y="648" width="460" height="56" rx="8" class="card-acc" stroke-width="2"/><text x="510.0" y="672" class="t-ink" text-anchor="middle" font-size="13" font-weight="600">⑦ 协商会话密钥，开始加密通信</text><text x="510.0" y="689" class="t-ink" text-anchor="middle" font-size="12.5">握手时用非对称加密商量出对称密钥，之后的数据都用它加密</text></g><text x="225" y="124" class="t-q" text-anchor="middle" font-size="11.5">提交 .csr</text><text x="275" y="204" class="t-q" text-anchor="middle" font-size="11.5">颁发证书 .crt</text><text x="485" y="404" class="t-q" text-anchor="middle" font-size="11.5">请求 443 端口</text><text x="535" y="484" class="t-q" text-anchor="middle" font-size="11.5">发来证书</text><text x="380" y="572" class="t-q" text-anchor="middle" font-size="11.5">提供验章用的公章</text></svg><figcaption>HTTPS 证书：申请一次，每次访问都要验章</figcaption></figure>
+<p>上半部分是网站向 CA 申请证书，只做一次；下半部分是每次打开 https 网站时浏览器自动做的事。下面是逐步的文字版。</p>
+<ol>
+<li>网站管理员生成私钥（.key）。</li>
+<li>用私钥生成签名请求（.csr），里面有公钥和域名、公司等信息，交给 CA。</li>
+<li>CA 核实身份，用 CA 自己的私钥签名，颁发证书（.crt）。</li>
+<li>网站把证书和私钥配到 Web 服务器（如 nginx）上。</li>
+<li>浏览器访问 https，收到证书。</li>
+<li>浏览器用内置的 CA 公钥验章：是不是可信 CA 签的、域名对不对、过没过期。</li>
+<li>验过后，双方利用证书里的公钥商量出一把对称密钥。</li>
+<li>之后的数据都用这把对称密钥加密传输。</li>
+</ol>
+<p>面试版（四句话）：客户端连服务器 443 端口，服务器发来证书；客户端用内置的 CA 根证书验证它；验证通过后用非对称加密协商出会话密钥；之后用这个对称的会话密钥加密所有数据。</p>
+<h3 id="ss36">文件后缀一眼认出</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>后缀</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.key</td>
+<td>私钥，只留在服务器上</td>
+</tr>
+<tr>
+<td>.csr</td>
+<td>证书签名请求，相当于申请表</td>
+</tr>
+<tr>
+<td>.crt / .pem</td>
+<td>证书；.pem 是文本格式，打开能看到 BEGIN CERTIFICATE</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ss37">运维实际会用到的三条命令</h3>
+<p>课件的自建 CA 流程（index.txt、serial、openssl ca、吊销）照着敲一遍，体会 key→csr→crt 的顺序就够了。工作里公网证书一般在云厂商申请或用 Let’s Encrypt，下面三条更常用，照抄会用即可：</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># 1. 一条命令生成自签名证书（测试环境给 nginx 配 https 用）</span>
+openssl req -x509 -newkey rsa:2048 -nodes -keyout test.key -out test.crt -days 365 -subj &quot;/CN=www.test.com&quot;
+
+<span class="cm"># 2. 查看证书的主体、颁发者和有效期</span>
+openssl x509 -in test.crt -noout -subject -issuer -dates
+
+<span class="cm"># 3. 查线上网站证书什么时候过期（证书过期是常见的线上事故）</span>
+echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2&gt;/dev/null | openssl x509 -noout -dates
+</code></pre></div>
+<h3 id="ss38">练习</h3>
+<ol>
+<li>动手：用第 1 条命令生成自签名证书，再用第 2 条查看。为什么 subject 和 issuer 一样？</li>
+<li>动手：查 www.baidu.com 的证书到期时间。</li>
+<li>理解：用浏览器访问自签名证书的网站会提示"不安全"，为什么？怎样让它不提示？</li>
+<li>理解：用自己的话说出 HTTPS 的访问过程，不超过四步。</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>练习 1</summary><div class="ans-body"><p>自签名证书是自己用自己的私钥给自己盖章，申请人和颁发人是同一个，所以 subject 和 issuer 都是 CN = www.test.com。课件里 CA 的根证书 cacert.pem 也是这样。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 2</summary><div class="ans-body"><p>执行第 3 条命令，输出的 notAfter 就是过期时间。注意输出是 GMT 时间，北京时间要加 8 小时。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 3</summary><div class="ans-body"><p>因为这张证书不是浏览器内置信任的 CA 签发的，浏览器无法验章。办法：换成公认 CA 签发的证书；或者像课件那样，把自建 CA 的根证书导入电脑的"受信任的根证书颁发机构"，这只对这台电脑有效。</p></div></details><details class="ans"><summary><span class="ans-tag">答案</span>练习 4</summary><div class="ans-body"><p>参考上面的"面试版（四句话）"。关键词：443、证书、CA 验证、协商会话密钥、对称加密。</p></div></details></div>
+</section><section class="sec"><h2 id="s9"><span class="lv lv1">了解</span>了解即可的内容</h2>
+<p>下面这些占了课件一半以上的篇幅，入门阶段知道它们是什么就够了，不必背命令和细节。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>一句话知道它是什么</th>
+<th>什么时候再深入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常见攻击：DDoS、XSS、SQL 注入、中间人、暴力破解、端口扫描</td>
+<td>知道名字和大致意思。和 SSH 相关的是暴力破解，防法是改端口、禁密码登录、用密钥</td>
+<td>做安全加固或面试被问到时</td>
+</tr>
+<tr>
+<td>OWASP、安全设计原则</td>
+<td>Web 安全的风险清单和通用原则</td>
+<td>做 Web 安全时</td>
+</tr>
+<tr>
+<td>DH 密钥交换</td>
+<td>双方在不安全的网络上各自算出同一把密钥，密钥本身不在网络上传</td>
+<td>学网络安全时</td>
+</tr>
+<tr>
+<td>TLS 握手细节、三个随机数、前向保密</td>
+<td>HTTPS 协商会话密钥的内部细节</td>
+<td>排查 TLS 故障或专门学网络时</td>
+</tr>
+<tr>
+<td>多级 CA、证书链、PKI</td>
+<td>根 CA 签中间 CA，中间 CA 再签网站证书</td>
+<td>配 nginx 证书时会遇到"证书链不完整"</td>
+</tr>
+<tr>
+<td>Base64</td>
+<td>把二进制变成可打印字符的编码，不是加密，谁都能解：<code>base64</code> / <code>base64 -d</code></td>
+<td>学 k8s 的 Secret 时</td>
+</tr>
+<tr>
+<td>openssl rand</td>
+<td>生成随机字符串：<code>openssl rand -base64 12</code> 可以当随机密码</td>
+<td>写脚本批量改密码时</td>
+</tr>
+<tr>
+<td>openssl 加解密、签名命令（rsautl、pkeyutl、dgst）</td>
+<td>用命令行演示公私钥加密和签名</td>
+<td>基本用不到</td>
+</tr>
+<tr>
+<td>openssl ca 签发、index.txt / serial、吊销证书 CRL</td>
+<td>自建 CA 的内部管理</td>
+<td>公司要自建内部 CA 时</td>
+</tr>
+<tr>
+<td>pem / der 格式转换</td>
+<td>同一张证书的文本版和二进制版</td>
+<td>某个软件只认另一种格式时</td>
+</tr>
+<tr>
+<td>sshpass</td>
+<td>在命令行里直接写密码给 ssh，用于批量分发公钥的脚本。密码是明文，会留在历史记录里，只在实验或初始化时用</td>
+<td>第一次批量部署机器时</td>
+</tr>
+<tr>
+<td>SSH 端口转发、隧道</td>
+<td>借 SSH 加密通道访问内网的数据库等服务</td>
+<td>工作中遇到再学</td>
+</tr>
+<tr>
+<td>SSH 协议版本、课件"公钥交换原理"</td>
+<td>现在都是 SSH2；只要记住先协商会话密钥、再验证身份</td>
+<td>不用再深入</td>
+</tr>
+<tr>
+<td>sudo 别名、指定主机、有效期修改</td>
+<td>规则多了以后的简写方式</td>
+<td>管理很多用户时</td>
+</tr>
+<tr>
+<td>systemd-timesyncd、ntpdate</td>
+<td>其他对时工具；服务器上统一用 chrony</td>
+<td>不用再深入</td>
+</tr>
+<tr>
+<td>PAM 模块（pam_nologin、谷歌动态验证码）</td>
+<td>Linux 登录认证的插件机制</td>
+<td>做登录安全加固时</td>
+</tr>
+</tbody>
+</table></div>
+<p>这一级里只有一条建议多看一眼：ulimit。服务报 <code>Too many open files</code> 是很常见的线上问题，原因是一个进程能同时打开的文件数（包括网络连接）默认只有 1024。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">ulimit -n                        <span class="cm"># 查看当前限制</span>
+ulimit -n 65535                  <span class="cm"># 临时调大，只对当前终端有效</span>
+<span class="cm"># 永久修改：在 /etc/security/limits.conf 末尾加两行，重新登录生效</span>
+*  soft  nofile  65535
+*  hard  nofile  65535
+</code></pre></div>
+</section><section class="sec"><h2 id="s10">课件里需要纠正的几处说法</h2>
+<p>课件有几处写法不准确，照着做会踩坑或者让人更糊涂。下表左边是课件原意，右边是实际情况。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>课件里的说法</th>
+<th>实际情况</th>
+<th>正确做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ssh 用 -C 选项远程执行命令</td>
+<td>-C 是压缩数据，和执行命令无关</td>
+<td>命令直接写在后面：<code>ssh root@IP "命令"</code></td>
+</tr>
+<tr>
+<td>没有密钥对时，ssh 客户端会自动生成</td>
+<td>不会。客户端只会自动生成 known_hosts；连接用的会话密钥在内存里，用完就丢</td>
+<td>需要密钥对就手动 <code>ssh-keygen</code></td>
+</tr>
+<tr>
+<td>ssh-keygen 生成 id_rsa</td>
+<td>新版 OpenSSH（9.5 起）默认生成 id_ed25519</td>
+<td>用法一样；想要 rsa 就加 <code>-t rsa</code></td>
+</tr>
+<tr>
+<td>普通用户写不了 /tmp，就 <code>chmod o+w /tmp</code></td>
+<td>/tmp 默认就是 1777（所有人可写，带粘滞位）。课件截图里的 drwxr-xrwx 是被改乱的样子</td>
+<td>恢复用 <code>chmod 1777 /tmp</code>，<code>ls -ld /tmp</code> 应看到 drwxrwxrwt</td>
+</tr>
+<tr>
+<td>vim 改 /etc/sudoers，保存用 wq!</td>
+<td>能存进去，但没有语法检查，写错会让所有人的 sudo 失效</td>
+<td>用 <code>visudo</code> 或 <code>visudo -f /etc/sudoers.d/文件名</code></td>
+</tr>
+<tr>
+<td>NOPASSWD: 后面不能加空格</td>
+<td>加不加空格都行，sudoers 官方手册的例子就带空格</td>
+<td>按习惯写 <code>NOPASSWD: ALL</code> 即可</td>
+</tr>
+<tr>
+<td>chronyc sources 里 ^ 表示被选为参考源，* 表示可用</td>
+<td>^ 只表示这个源是一台服务器；* 才表示正在用它同步</td>
+<td>判断同步成功看有没有 <code>^*</code></td>
+</tr>
+<tr>
+<td>SSH 公钥交换原理（客户端公钥异或会话 ID 那段）</td>
+<td>和 SSH2 的真实过程不一致</td>
+<td>不用背；记住"先用 DH 协商会话密钥，再验证身份"就够了</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="s11">综合练习与参考答案</h2>
+<p>下面这个实验把今天所有 ★★★ 内容串在一起，接近入职后拿到一批新服务器时的真实初始化工作。能独立做完，这一天就过关了。</p>
+<h3 id="ss39">综合实验：初始化三台新服务器</h3>
+<p>A（10.0.0.12，Rocky）是你的管理机，B（10.0.0.13）和 C（10.0.0.15）是 Ubuntu 业务机。依次完成：</p>
+<ol>
+<li>A 能免密登录 B 和 C（只要单向）。</li>
+<li>在 B、C 上创建运维用户 ops，ops 能用 sudo 执行任何命令。</li>
+<li>B 作为内网时间服务器，A 和 C 只从 B 同步时间。</li>
+<li>B、C 禁止 root 用密码登录，只允许密钥。</li>
+<li>每天凌晨 2 点，把 B 的 /etc 备份到 A 的 /backup/B-etc/。</li>
+<li>在 A 上用一个 for 循环，一次打印出 B、C 的主机名和当前时间。</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>综合实验</summary><div class="ans-body"><div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash"><span class="cm"># 1. A 上</span>
+ssh-keygen
+ssh-copy-id root@10.0.0.13
+ssh-copy-id root@10.0.0.15
+
+<span class="cm"># 2. A 上远程执行（B、C 是 Ubuntu，管理员组是 sudo）</span>
+for ip in 10.0.0.13 10.0.0.15; do
+  ssh root@$ip &quot;useradd -m -s /bin/bash ops &amp;&amp; echo 'ops:Ops@2026' | chpasswd &amp;&amp; usermod -aG sudo ops&quot;
+done
+
+<span class="cm"># 3. B 的 /etc/chrony/chrony.conf 加：server ntp.aliyun.com iburst / allow 10.0.0.0/24 / local stratum 10</span>
+<span class="cm">#    A 和 C 注释 pool 行，加：server 10.0.0.13 iburst</span>
+<span class="cm">#    三台分别重启 chrony，B 上 chronyc clients 确认</span>
+
+<span class="cm"># 4. B、C 的 sshd_config 设 PermitRootLogin prohibit-password</span>
+<span class="cm">#    先 grep -r PermitRootLogin /etc/ssh/ 查子配置，再 sshd -t，再 systemctl restart ssh</span>
+<span class="cm">#    保持旧窗口，新窗口从 A 登录验证；从别的没配密钥的机器用密码登 root 应该失败</span>
+
+<span class="cm"># 5. 两端装好 rsync，A 上 mkdir -p /backup，然后 crontab -e 写入：</span>
+0 2 * * * rsync -a --delete root@10.0.0.13:/etc/ /backup/B-etc/
+
+<span class="cm"># 6. A 上</span>
+for ip in 10.0.0.13 10.0.0.15; do ssh root@$ip &quot;hostname; date&quot;; done
+</code></pre></div>
+<p>顺序很重要：第 4 步必须在第 1 步之后做，否则禁掉密码后你自己也登不进去。</p></div></details></div>
+<h3 id="ss40">面试常问 5 题</h3>
+<ol>
+<li>免密登录配好了还是要密码，怎么排查？</li>
+<li>scp 和 rsync 有什么区别？</li>
+<li>怎么禁止 root 远程登录？改完要注意什么？</li>
+<li>HTTPS 为什么安全？</li>
+<li>服务器之间时间不同步会有什么问题，怎么解决？</li>
+</ol>
+<div class="ans-group"><details class="ans"><summary><span class="ans-tag">答案</span>面试题</summary><div class="ans-body"><ol>
+<li>一查权限：服务端 \~/.ssh 是 700、authorized_keys 是 600、家目录不能让别人可写。二查用户：公钥是不是放在了要登录的那个用户的家目录。三查配置：PubkeyAuthentication 是否为 yes。工具上用 <code>ssh -v</code> 看客户端过程，看服务端的 /var/log/secure 或 auth.log。</li>
+<li>scp 每次全量复制，简单，适合临时传少量文件；rsync 只传有变化的文件，支持保留属性、--delete 同步删除、断点续传，适合备份和定时同步。</li>
+<li>sshd_config 里设 <code>PermitRootLogin no</code>，同时检查 sshd_config.d 里有没有覆盖的设置；<code>sshd -t</code> 检查后重启。改之前确认有一个能 sudo 的普通用户可以登录，改完不要关当前窗口，新开窗口验证。</li>
+<li>证书由可信 CA 签发，浏览器能验证网站身份，防止中间人冒充；用非对称加密安全地协商会话密钥，再用对称加密传数据，防止窃听；数据附带校验，防止篡改。</li>
+<li>会导致 HTTPS 证书校验失败、日志时间对不上、定时任务和集群异常。用 chrony 自动同步；内网搭一台或两台 chrony 时间服务器，其他机器都指向它，用 <code>chronyc sources</code> 检查。</li>
+</ol></div></details></div>
+<h3 id="ss41">复习自查清单</h3>
+<ul class="tasks">
+<li class="task"><label><input type="checkbox"><span>不看笔记，能在两台机器之间配好免密登录</span></label></li>
+<li class="task"><label><input type="checkbox"><span>能说清 authorized_keys 和 known_hosts 的区别</span></label></li>
+<li class="task"><label><input type="checkbox"><span>能写出用 rsync 定时备份的 crontab</span></label></li>
+<li class="task"><label><input type="checkbox"><span>能用 /etc/sudoers.d/ 给用户授权指定命令</span></label></li>
+<li class="task"><label><input type="checkbox"><span>能配 chrony 并看懂 <code>^*</code></span></label></li>
+<li class="task"><label><input type="checkbox"><span>能口头说出三种加密方式和 HTTPS 的过程</span></label></li>
+</ul></section>
+    <footer>整理自第 11 天课件《加密和安全及时间同步服务》和课堂画板 · 2026-12-21</footer>
+  </main>
+</div>
+<button class="fab" type="button" id="fab">目录</button>
+<script>
+(function(){
+  // copy buttons
+  function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();}
+  document.querySelectorAll('.code .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode.querySelector('code').innerText;
+      var done=function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1400)};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}else{fallbackCopy(t);done()}
+    });
+  });
+  // expand / collapse all answers
+  var all=document.querySelectorAll('details.ans'), btn=document.getElementById('toggleAll'), opened=false;
+  btn.addEventListener('click',function(){opened=!opened;all.forEach(function(d){d.open=opened});btn.textContent=opened?'收起全部答案':'展开全部答案'});
+  var before=[];
+  window.addEventListener('beforeprint',function(){before=[];all.forEach(function(d){before.push(d.open);d.open=true})});
+  window.addEventListener('afterprint',function(){all.forEach(function(d,i){d.open=before[i]})});
+  // checklist with saved progress
+  var KEY='day11-ssh-checklist', boxes=document.querySelectorAll('li.task input'), saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});document.getElementById('pnum').textContent=n;document.getElementById('ptot').textContent=boxes.length;document.getElementById('pbar').style.width=(boxes.length?n/boxes.length*100:0)+'%'}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',function(){saved[i]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}upd()})});
+  upd();
+  // scrollspy
+  var links={};document.querySelectorAll('.toc a').forEach(function(a){links[a.dataset.sec]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.querySelector('h2').id;Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===id)})}})},{rootMargin:'-30% 0px -65% 0px'});
+    document.querySelectorAll('section.sec').forEach(function(s){io.observe(s)});
+  }
+  // mobile drawer
+  var side=document.getElementById('side'), fab=document.getElementById('fab');
+  fab.addEventListener('click',function(){side.classList.toggle('open')});
+  document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(){side.classList.remove('open')})});
+})();
+</script>
+</body>
+</html>
