@@ -1,0 +1,400 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 08 语法片｜初级语法 Unit 41–46</title><script>if(new URLSearchParams(location.search).get("mode")==="practice"){document.documentElement.classList.add("practice")}</script><style>
+:root{color-scheme:dark;--paper:#0f1714;--card:#18231f;--ink:#edf4f0;--muted:#a5b4ac;--accent:#58c9a4;--accent-dark:#8bddc0;--accent-soft:#20382f;--line:#304139;--blue-soft:#171f24;--warning:#efbd75;--warning-soft:#34291b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d3228 0,transparent 28rem),var(--paper);color:var(--ink);font:16px/1.82 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:20}.reading-progress span{display:block;width:0;height:100%;background:#53b895}
+main{max-width:860px;margin:auto;padding:24px clamp(18px,4vw,32px) 72px}
+a{color:var(--accent)}
+main>a{display:inline-flex;align-items:center;margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:650;text-decoration:none}
+main>a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,42px);border-radius:28px;background:linear-gradient(140deg,#143c32,#216651);box-shadow:0 18px 50px rgba(0,0,0,.28);color:#fff}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-105px;top:-120px;border:42px solid rgba(255,255,255,.055);border-radius:50%;pointer-events:none}
+h1{position:relative;z-index:1;margin:0;line-height:1.25;letter-spacing:-.02em}
+h1:before{content:"90 DAYS · ENGLISH GRAMMAR";display:block;margin-bottom:20px;color:#a9d7c5;font-size:11px;font-weight:750;letter-spacing:.16em}
+h1 .day{display:block;font-size:clamp(2.8rem,9vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.055em}
+h1 .kind{display:inline-block;margin-top:15px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#d7eee4;font-size:12px;font-weight:700;letter-spacing:.12em}
+h1 .sep{display:none}
+h1 .title{display:block;max-width:680px;margin-top:14px;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:700;line-height:1.45;letter-spacing:0}
+.hero>p{position:relative;z-index:1;margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);color:#dcebe5;font-size:14px;line-height:1.85}
+nav{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.09);color:#f2faf6;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.17)}
+.unit{margin:48px 0 0}
+.unit-heading{padding:0 4px}
+.unit-heading h2{position:relative;margin:0 0 18px;padding:0 0 0 17px;border:0;color:var(--ink);font-size:clamp(1.25rem,4vw,1.65rem);font-weight:760;line-height:1.45;letter-spacing:-.02em}
+.unit-heading h2:before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:5px;background:var(--accent)}
+.knowledge{margin:0 0 20px;padding:clamp(20px,4vw,32px);border:1px solid rgba(65,85,75,.72);border-radius:22px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+h3{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--accent-dark);font-size:clamp(1.05rem,3.5vw,1.22rem);font-weight:750;line-height:1.55}
+p{margin:14px 0}
+b{color:#79d8b5;font-weight:720}
+.note{margin:16px 0;padding:13px 16px;border-left:3px solid #628d7b;border-radius:0 12px 12px 0;background:#1b2822}
+.note.formula{border-left-color:#58b596;background:var(--accent-soft)}
+.note.why{border-left-color:#719fba;background:#19262e}
+.note.compare{border-left-color:#9a8ed0;background:#252234}
+.note.warning{border-left-color:#d89b4e;background:var(--warning-soft)}
+.note.warning:before{content:"别踩坑";display:block;margin-bottom:3px;color:var(--warning);font-size:11px;font-weight:800;letter-spacing:.12em}
+ul{margin:22px 0 0;padding:0;list-style:none}
+ul.examples{padding:8px 18px 10px;border:1px solid #2d3b44;border-radius:16px;background:var(--blue-soft);counter-reset:example}
+ul.examples:before{content:"原创例句 · EXAMPLES";display:block;padding:9px 0 7px 32px;color:#9bb0bd;font-size:10px;font-weight:800;letter-spacing:.13em}
+ul.examples li{position:relative;padding:13px 0 13px 32px;border:0;counter-increment:example;color:#e7eef2;font-size:15.5px;line-height:1.65}
+ul.examples li+li{border-top:1px solid #2d3a42}
+ul.examples li:before{content:counter(example,decimal-leading-zero);position:absolute;left:0;top:15px;color:#879eac;font-size:10px;font-weight:700;letter-spacing:.02em}
+li span{display:block;margin-top:4px;color:#a9b8c0;font-size:13.5px;line-height:1.65}
+ul.concept-list{padding:6px 18px;border:1px solid var(--line);border-radius:14px;background:#1b2621}
+ul.concept-list li{padding:11px 0;list-style:none}
+ul.concept-list li+li{border-top:1px solid var(--line)}
+.exercise .unit-heading h2{padding-left:17px}
+.essay-intro{margin:0 4px 14px;color:var(--muted);font-size:14px}
+.essay{padding:clamp(21px,4vw,34px);border:1px solid #423b2e;border-radius:22px;background:#242119;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.essay p{margin:0;color:#eee8dc;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.95}
+.essay p+p{margin-top:18px;padding-top:18px;border-top:1px dashed #4a4233}
+.complex-guide{margin-top:20px;padding:clamp(20px,4vw,30px);border:1px solid #2d3e48;border-radius:22px;background:#172229}
+.complex-guide h3{border-bottom-color:#30434e;color:#9ecce0}
+ul.complex-list{padding:0;counter-reset:complex}
+ul.complex-list li{position:relative;padding:14px 0 14px 32px;counter-increment:complex;color:#dce8ed;font-size:15px}
+ul.complex-list li+li{border-top:1px solid #2d3e47}
+ul.complex-list li:before{content:counter(complex);position:absolute;left:0;top:15px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a414e;color:#c0dbe7;font-size:10px;font-weight:750}
+.answers{margin-top:22px}
+button{width:100%;min-height:52px;padding:13px 20px;border:0;border-radius:14px;background:#247e63;box-shadow:0 7px 18px rgba(23,107,86,.18);color:#fff;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .2s}
+button:hover{background:#2b9373;transform:translateY(-1px)}
+button:disabled{background:#3b4a43;box-shadow:none;cursor:default;transform:none}
+article{margin:12px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #65b99c;border-radius:14px;background:#1a2621;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+article>b{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent-dark);font-size:12px}
+article p{margin:8px 0;font-size:14px;line-height:1.75}
+article p:first-of-type{color:#dfa696}
+article p:nth-of-type(2){color:#82d9b6}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ main{padding:16px 13px 56px}
+ .hero{border-radius:22px}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ .unit{margin-top:38px}
+ .unit-heading h2{font-size:20px}
+ .knowledge{border-radius:18px}
+ ul.examples{padding-left:14px;padding-right:14px}
+ ul.examples li{font-size:15px}
+ .essay p{font-size:16.5px}
+}
+@media(min-width:760px){.knowledge:nth-of-type(odd){}.hero>p{font-size:15px}}
+@media print{:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#17231f;--muted:#65716b;--accent:#176b56;--accent-dark:#124d3f;--accent-soft:#e8f3ed;--line:#dfe6e0;--blue-soft:#f2f6f9;--warning:#a86019;--warning-soft:#fff7e9}body{background:#fff;color:#17231f}.reading-progress,nav,button{display:none}.hero{box-shadow:none}.knowledge,.essay{box-shadow:none;break-inside:avoid}article[hidden]{display:block!important}}
+
+main{overflow-wrap:anywhere}
+.essay p{font-family:Georgia,"Times New Roman","DejaVu Serif",serif}
+.examples .en{font-size:inherit;color:inherit;margin:0;line-height:inherit}
+.examples .zh .dash{display:inline;margin:0}
+.practice .kind:after{content:" · 练习模式"}
+.practice ul.examples:before{content:"看中文，回忆英文";font-size:12px;letter-spacing:.06em;color:#9cdec9}
+.practice ul.examples li{display:flex;flex-direction:column;gap:9px;padding-block:17px}
+.practice ul.examples li:before{top:19px}
+.practice .examples .en,.practice .examples .zh .dash{display:none}
+.practice .examples .zh{order:1;font-size:15.5px;color:var(--ink);margin:0}
+.practice .examples li.ready .en{order:2;display:block;min-height:1.65em;color:#91e0bf;border-bottom:1px dashed #415853;padding-bottom:5px}
+.example-actions{display:flex;gap:10px;order:3}
+.example-actions button{flex:1;min-height:44px;padding:7px 6px;border-radius:10px;font-size:14px;box-shadow:none;touch-action:manipulation}
+.example-actions .full:not(:disabled){color:#c1e7da;background:#233930;border:1px solid #3f685c}
+.example-actions button:disabled{background:#25312e;color:#9aaba5}
+.mode-switch{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.mode-switch p{text-align:center;color:var(--muted);font-size:14px;margin:0 0 12px}
+#switch-mode{min-height:56px;font-size:17px;background:var(--accent);color:#0b2920}
+button:focus-visible,a:focus-visible{outline:3px solid #fabd72;outline-offset:3px}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+@media print{.mode-switch,.example-actions{display:none}article[hidden]{display:none!important}}
+</style></head><body><div class="reading-progress" aria-hidden="true"><span></span></div><main><a href="../index.html#daily">← 每日打怪</a><header class="hero"><h1><span class="day">Day 08</span><span class="kind">语法片</span><span class="sep">｜</span><span class="title">接话、附和、否定与提问</span></h1>
+<p>教材：《剑桥初级英语语法》Unit 41–46（PDF 页 101–112）。从朋友间的一句「真的吗？」开始，学会接话和句尾的小问句、说「我也是 / 我也不」、把句子变否定，再系统练习英语问句的语序：谁在问、问谁、介词放哪儿。</p>
+<nav aria-label="本页目录"><a href="#part1">Unit 41</a><a href="#part2">Unit 42</a><a href="#part3">Unit 43</a><a href="#part4">Unit 44</a><a href="#part5">Unit 45</a><a href="#part6">Unit 46</a><a href="#part7">找错短文</a></nav></header><section class="unit"><div class="unit-heading"><h2 id="part1">Unit 41 · have you? are you? don't you? 等</h2></div><section class="knowledge"><h3>知识点 A｜接住对方的话：用简短问句表示兴趣或惊讶</h3><p>朋友说 <b>I'm ordering the tomato soup.</b>（我要点番茄汤。）你想表示「真的吗？聊聊看」，不必重复整句，接一句 <b>Are you?</b> 就够了。这种接在对方话后、表示兴趣或惊讶的简短问句，叫<b>回应问句</b>。它不是真的在索取信息，而是在说「我在听，这事值得聊下去」，后面常再补一句自己的话。</p>
+<p>先认两个零件。<b>主语</b>是句子里谈到的人或事物；<b>助动词</b>是帮忙构成时态、疑问或否定的词，如 am/is/are、have/has、will、can。be 动词和情态动词（can/will/must 这类加判断的词）在这里照同样办法处理。</p>
+<p class="note formula">句式：<b>对方句子里有 am/is/are/was/were/have/has/can/will 等 → 留下同一个词，只换人称</b>；<b>对方只有普通动作动词 → 一般现在时用 Do/Does，一般过去时用 Did</b>。人称从听话的角度换：对方说 I，你接 you；对方说 you，你接 I。动词原形指词典里最基本的样子，如 go、like；do/does/did 后面要用它。</p>
+<p class="note why">为什么不能一律接 Do you?：do 只替普通动作动词干活。对方句子里已经有 am/have/can 在帮忙，就轮不到 do 出场。肯否也要跟着对方走：对方说肯定，你接肯定；对方说 <b>I'm not hungry.</b>，你接 <b>Aren't you?</b>，不是 Are you?。这一点和下一点的句尾小问句正好相反，别混。</p>
+<p class="note warning">典型错误：✗ “I'm tired.” “Do you?” → <b>“Are you?”</b> 前面是 am，接话留下 are。✗ “I went home early.” “Went you?” → <b>“Did you?”</b> 过去时的普通动词请 did 帮忙，不能把 went 直接提前。</p>
+<ul class="examples" id="examples-01">
+<li><span class="en" lang="en">“I'm moving to a new house next month.” “Are you? That's exciting!”</span> <span class="zh"><span class="dash">— </span>我下个月要搬新家。真的吗？真让人兴奋！</span></li>
+<li><span class="en" lang="en">“I've found a new job.” “Have you? Congratulations!”</span> <span class="zh"><span class="dash">— </span>我找到了新工作。是吗？恭喜！</span></li>
+<li><span class="en" lang="en">“I don't drink coffee.” “Don't you? What do you drink in the morning?”</span> <span class="zh"><span class="dash">— </span>我不喝咖啡。不喝吗？那你早上喝什么？</span></li>
+<li><span class="en" lang="en">“Sam plays tennis every weekend.” “Does he? I didn't know that.”</span> <span class="zh"><span class="dash">— </span>萨姆每周末都打网球。是吗？我之前不知道。</span></li>
+<li><span class="en" lang="en">“We saw a great comedy last night.” “Did you? What was it about?”</span> <span class="zh"><span class="dash">— </span>我们昨晚看了部很棒的喜剧。是吗？讲的什么？</span></li>
+<li><span class="en" lang="en">“I can't cook very well.” “Can't you? I'll teach you.”</span> <span class="zh"><span class="dash">— </span>我做饭不太行。不会吗？我来教你。</span></li>
+<li><span class="en" lang="en">“There's a new restaurant near the cinema.” “Is there? Let's go tonight.”</span> <span class="zh"><span class="dash">— </span>电影院附近开了家新餐馆。有吗？咱们今晚就去。</span></li>
+<li><span class="en" lang="en">“I wasn't at the meeting yesterday.” “Weren't you? Where were you?”</span> <span class="zh"><span class="dash">— </span>我昨天没在会上。没在吗？那你在哪儿？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜句尾的小问句：前肯后否，前否后肯</h3><p>天气很好，你想跟同事搭话确认一下：<b>It's a lovely evening, isn't it?</b>（今晚真舒服，是吧？）句尾的 isn't it 叫<b>附加疑问句</b>：先说一个判断，再挂一个小问句请对方确认。它和上一点的回应问句方向相反——回应问句是「接对方的话」，附加疑问句是「给自己的话加个尾巴」。</p>
+<p class="note formula">句式：<b>肯定句 + 否定小问句</b>；<b>否定句 + 肯定小问句</b>。肯定句就是不带 not 的句子，否定句带 not。小问句只留「帮忙的词 + 主语代词」，主语换成 it/they/he/she 等代词。</p>
+<p>两步走：第一步，找前面句子的第一个助动词、be 或情态动词；没有就用 do/does/did。第二步，前面肯定，后面就否定（isn't/doesn't/haven't...）；前面否定，后面就肯定。not 和前面的词缩在一起写，叫<b>缩写</b>，如 is not → isn't。</p>
+<p class="note compare">并排看（同一件事，只改前面的肯否）：<b>You've tried their desserts, haven't you?</b> 你吃过他们的甜点，想确认「没错吧」。/ <b>You haven't tried their desserts, have you?</b> 你没吃过，想确认「对吧」。前面一换，后面跟着换。</p>
+<p>回答看事实，不看小问句的肯否：<b>That isn't our table, is it?</b> 如果确实不是，答 <b>No, it isn't.</b> 中文习惯说「是的，不是我们的」，英语按事实选 Yes/No，别被句尾的 is it 带跑。</p>
+<p>提醒：I am 开头的句子，尾巴习惯用 <b>aren't I</b>：<b>I'm late, aren't I?</b>（我迟到了，对吧？）英语里没有 amn't 这种缩写。</p>
+<p class="note warning">典型错误：✗ You like coffee, do you? → <b>You like coffee, don't you?</b> 前面肯定，后面要否定。✗ She isn't ready, isn't she? → <b>She isn't ready, is she?</b> 前面已有 not，后面用肯定。</p>
+<ul class="examples" id="examples-02">
+<li><span class="en" lang="en">“It's a lovely evening, isn't it?” “Yes, it's perfect for a walk.”</span> <span class="zh"><span class="dash">— </span>今晚真舒服，是吧？是啊，正适合散步。</span></li>
+<li><span class="en" lang="en">“You locked the door, didn't you?” “Yes, I did it before we left.”</span> <span class="zh"><span class="dash">— </span>你锁门了吧？锁了，走之前锁的。</span></li>
+<li><span class="en" lang="en">“Your sister works at the hospital, doesn't she?” “Yes, she's a nurse there.”</span> <span class="zh"><span class="dash">— </span>你姐姐在医院工作，对吧？对，她在那儿当护士。</span></li>
+<li><span class="en" lang="en">“These starters are fresh, aren't they?” “Yes, very fresh.”</span> <span class="zh"><span class="dash">— </span>这些开胃菜很新鲜，是吧？是啊，很新鲜。</span></li>
+<li><span class="en" lang="en">“The waiter will bring the menu, won't he?” “Yes, in a minute.”</span> <span class="zh"><span class="dash">— </span>服务员会拿菜单来的，对吧？对，马上。</span></li>
+<li><span class="en" lang="en">“That isn't our table, is it?” “No, ours is by the window.”</span> <span class="zh"><span class="dash">— </span>那不是我们的桌子，对吧？对，我们的在窗边。</span></li>
+<li><span class="en" lang="en">“You haven't paid the bill, have you?” “No, I'll do it now.”</span> <span class="zh"><span class="dash">— </span>你还没付账单，对吧？没，我现在付。</span></li>
+<li><span class="en" lang="en">“The menu doesn't include drinks, does it?” “No, it doesn't.”</span> <span class="zh"><span class="dash">— </span>菜单不含饮品，对吧？对，不含。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part2">Unit 42 · too / either / so am I / neither do I 等</h2></div><section class="knowledge"><h3>知识点 A｜「也」放句尾：肯定 too，否定 either</h3><p>朋友说 <b>I'm excited about the trip.</b>（我对这次旅行很兴奋。）你也兴奋，最省事的接法是把 too 放在句尾：<b>I'm excited too.</b>（我也很兴奋。）too 的意思是「也」，放在肯定句末尾。</p>
+<p class="note formula">句式：<b>肯定句 + too</b>；<b>否定句 + either</b>。两个词都放句尾，前面可以不加逗号。</p>
+<p class="note why">为什么分两个词：英语把「也是」和「也不是」交给不同的词。too 只跟在肯定形式后面；either 只跟在否定形式后面，也就是句子里有 don't/isn't/haven't/can't 这类否定词的时候。</p>
+<p class="note compare">完整路径对照（同一件事，只改肯否）：</p>
+<p>肯定路线：A: I enjoyed the film. → B: I enjoyed it <b>too</b>.</p>
+<p>否定路线：A: I didn't enjoy the film. → B: I didn't enjoy it <b>either</b>.</p>
+<p>混搭错例：✗ I didn't enjoy it too. ✗ I enjoyed it either. 两句都不成立。</p>
+<p>提醒：这里只学句尾的 either（也不）。either 放在名词前表示「两者之一」是另一个用法，以后再学。</p>
+<p class="note warning">典型错误：✗ I'm not hungry too. → <b>I'm not hungry either.</b> 前面有 not，句尾用 either。✗ I can't swim too. → <b>I can't swim either.</b></p>
+<ul class="examples" id="examples-03">
+<li><span class="en" lang="en">“I'm excited about the trip.” “I'm excited too.”</span> <span class="zh"><span class="dash">— </span>我对这次旅行很兴奋。我也很兴奋。</span></li>
+<li><span class="en" lang="en">“We loved the comedy.” “We loved it too.”</span> <span class="zh"><span class="dash">— </span>我们很喜欢那部喜剧。我们也很喜欢。</span></li>
+<li><span class="en" lang="en">“My brother plays football. I play football too.”</span> <span class="zh"><span class="dash">— </span>我哥哥踢足球。我也踢足球。</span></li>
+<li><span class="en" lang="en">“I don't eat meat.” “I don't either.”</span> <span class="zh"><span class="dash">— </span>我不吃肉。我也不吃。</span></li>
+<li><span class="en" lang="en">“I can't swim.” “I can't either.”</span> <span class="zh"><span class="dash">— </span>我不会游泳。我也不会。</span></li>
+<li><span class="en" lang="en">“Sam doesn't drink alcohol. His wife doesn't either.”</span> <span class="zh"><span class="dash">— </span>萨姆不喝酒。他妻子也不喝。</span></li>
+<li><span class="en" lang="en">“I haven't seen the new thriller.” “I haven't either.”</span> <span class="zh"><span class="dash">— </span>我没看过那部新惊悚片。我也没看过。</span></li>
+<li><span class="en" lang="en">“The café wasn't open, and the restaurant wasn't either.”</span> <span class="zh"><span class="dash">— </span>咖啡馆没开门，餐馆也没开。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜「我也是 / 我也不」：so / neither + 助动词 + 主语</h3><p>对方说 <b>I'm working tonight.</b>（我今晚要加班。）你也加班，可以说 I'm working too，但更地道的短接法是 <b>So am I.</b>（我也是。）对方说 <b>I'm not hungry.</b>，你也不饿，接 <b>Neither am I.</b>（我也不。）</p>
+<p class="note formula">句式：<b>So + 帮忙的词 + 主语</b>（肯定附和）；<b>Neither + 帮忙的词 + 主语</b>（否定附和）。neither 也可以换成 nor，意思一样：<b>“I'm not married.” “Nor am I.”</b></p>
+<p>选哪个词，完全跟对方句子走。完整路径：</p>
+<p>对方有 am/is/are/was/were → 照留：<b>I'm tired. → So am I.</b> / <b>I wasn't late. → Neither was I.</b></p>
+<p>对方有 have/has（完成时或 have got）→ 照留：<b>I've finished. → So have I.</b> / <b>I haven't got a key. → Neither have I.</b></p>
+<p>对方有 can/will/would 等情态动词 → 照留：<b>I can't cook. → Neither can I.</b> / <b>I'd like to go. → So would I.</b></p>
+<p>对方只有普通动作动词 → 请 do/does/did：<b>I take the bus. → So do I.</b> / <b>I didn't sleep well. → Neither did I.</b></p>
+<p class="note why">为什么词序倒过来：so/neither 开头时，主语要放到帮忙的词后面，像问句的语序。这是固定结构，不能按中文「我也是」的顺序直译。</p>
+<p class="note compare">对照（同一件事，中文都是「我也不」）：<b>I don't eat meat. → Neither do I.</b> 前面是 don't，用 do 接。/ <b>I'm not hungry. → Neither am I.</b> 前面是 'm not，用 am 接。选错词，附和就接错了句子。</p>
+<p class="note warning">典型错误：✗ “I like tennis.” “So I do.” → <b>“So do I.”</b> 主语放到 do 后面。✗ “I haven't got a bike.” “Neither I have.” → <b>“Neither have I.”</b> ✗ “I don't eat meat.” “Neither am I.” → <b>“Neither do I.”</b> 前面没有 am，不能用 am 接。</p>
+<ul class="examples" id="examples-04">
+<li><span class="en" lang="en">“I'm working tonight.” “So am I.”</span> <span class="zh"><span class="dash">— </span>我今晚要加班。我也是。</span></li>
+<li><span class="en" lang="en">“I was late for work today.” “So was Sam.”</span> <span class="zh"><span class="dash">— </span>我今天上班迟到了。萨姆也迟到了。</span></li>
+<li><span class="en" lang="en">“I take the bus to work.” “So do I.”</span> <span class="zh"><span class="dash">— </span>我坐公交通勤。我也是。</span></li>
+<li><span class="en" lang="en">“We went to the cinema last night.” “Did you? So did we.”</span> <span class="zh"><span class="dash">— </span>我们昨晚去看电影了。是吗？我们也去了。</span></li>
+<li><span class="en" lang="en">“I'd like to try the new restaurant.” “So would I.”</span> <span class="zh"><span class="dash">— </span>我想去试试那家新餐馆。我也想。</span></li>
+<li><span class="en" lang="en">“I haven't got a key.” “Neither have I.”</span> <span class="zh"><span class="dash">— </span>我没带钥匙。我也没带。</span></li>
+<li><span class="en" lang="en">“Kate can't cook.” “Neither can Tom.”</span> <span class="zh"><span class="dash">— </span>凯特不会做饭。汤姆也不会。</span></li>
+<li><span class="en" lang="en">“I won't be here tomorrow.” “Neither will I.”</span> <span class="zh"><span class="dash">— </span>我明天不在这儿。我也不在。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part3">Unit 43 · isn't, haven't, don't 等（否定句）</h2></div><section class="knowledge"><h3>知识点 A｜be、have、情态动词：后面直接加 not</h3><p>想说「汤不热」，英语在 is 后面加 not：<b>The soup isn't hot.</b> 否定句就是在帮忙的词后面加 not，再缩写成一个词。</p>
+<p class="note formula">句式：<b>主语 + am/is/are/was/were/have/has/will/can/could/must/should/would + not + 其余内容</b>。</p>
+<p class="note why">为什么这些词能直接加 not：它们本来就是助动词、be 或情态动词，自己扛得动否定。普通动作动词（work/like/go）扛不动，要请 do 帮忙，那是下一点。</p>
+<p>缩写成组列全（肯定 → 否定）：</p>
+<p>am → am not（I am not 只能缩成 <b>I'm not</b>，没有 amn't）</p>
+<p>is → isn't（或 It's not 这种 's not）</p>
+<p>are → aren't（或 They're not 这种 're not）</p>
+<p>was → wasn't；were → weren't</p>
+<p>have → haven't；has → hasn't</p>
+<p>will → won't（注意：不是 willn't）</p>
+<p>can → can't（全称 cannot 连写成一个词）</p>
+<p>could → couldn't；must → mustn't；should → shouldn't；would → wouldn't</p>
+<p>提醒：mustn't 是「禁止、千万别」；「不必」是 don't need to / don't have to（Unit 31、33 学过），意思不同，别混。</p>
+<p class="note warning">典型错误：✗ The soup not is hot. → <b>The soup isn't hot.</b> not 放在 is 后面，不是前面。✗ I amn't ready. → <b>I'm not ready.</b> am 没有 amn't 缩写。✗ I don't can swim. → <b>I can't swim.</b> can 自己加 not，不请 do。</p>
+<ul class="examples" id="examples-05">
+<li><span class="en" lang="en">“I'm not tired today.”</span> <span class="zh"><span class="dash">— </span>我今天不累。</span></li>
+<li><span class="en" lang="en">“It isn't raining now.”</span> <span class="zh"><span class="dash">— </span>现在没下雨。</span></li>
+<li><span class="en" lang="en">“They aren't here yet.”</span> <span class="zh"><span class="dash">— </span>他们还没到。</span></li>
+<li><span class="en" lang="en">“My parents weren't at home last night.”</span> <span class="zh"><span class="dash">— </span>我爸妈昨晚不在家。</span></li>
+<li><span class="en" lang="en">“I haven't finished my work.”</span> <span class="zh"><span class="dash">— </span>我还没干完活。</span></li>
+<li><span class="en" lang="en">“Sam hasn't got his bicycle today.”</span> <span class="zh"><span class="dash">— </span>萨姆今天没带自行车。</span></li>
+<li><span class="en" lang="en">“I won't be at the meeting tomorrow.”</span> <span class="zh"><span class="dash">— </span>我明天不去开会。</span></li>
+<li><span class="en" lang="en">“You can't park here.”</span> <span class="zh"><span class="dash">— </span>这儿不能停车。</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜普通动词的否定：don't / doesn't / didn't + 动词原形</h3><p>想说「我哥哥不喜欢鱼」。like 是普通动作动词，自己不能加 not，要请 do 家族帮忙：<b>My brother doesn't like fish.</b></p>
+<p class="note formula">句式：<b>I/you/we/they + don't + 动词原形</b>；<b>he/she/it + doesn't + 动词原形</b>；<b>过去（所有主语）+ didn't + 动词原形</b>。he/she/it 这一组叫<b>第三人称单数</b>：不是我，也不是听话的你，说的是另一个人或事物，而且只有一个。</p>
+<p class="note why">为什么动词要退回原形：否定的活儿由 don't/doesn't/didn't 干了，时态和第三人称单数的 -s 都体现在它们身上，后面的动词就退回原形。✗ She doesn't likes... 把 -s 又留给动词，等于同一件事干了两遍。</p>
+<p class="note compare">完整路径对照（同一件事，只改时间和肯否）：</p>
+<p>现在肯定：Liz plays the guitar. → 现在否定：Liz <b>doesn't play</b> the guitar.</p>
+<p>过去肯定：Liz played the guitar. → 过去否定：Liz <b>didn't play</b> the guitar.</p>
+<p>看 doesn't/didn't 怎么换、动词怎么退回原形。</p>
+<p>do 自己当「做」讲时，也要请 do 帮忙：<b>I don't do much sport on Mondays.</b> 前一个 don't 帮忙否定，后一个 do 是「做」。</p>
+<p>提醒：昨天学过的祈使句否定 <b>Don't + 动词原形</b>（Don't wait for me.）是同一族：don't 帮忙，动词用原形。</p>
+<p class="note warning">典型错误：✗ She doesn't likes coffee. → <b>She doesn't like coffee.</b> ✗ I didn't went to the party. → <b>I didn't go to the party.</b> didn't 后面用原形 go。✗ He don't work here. → <b>He doesn't work here.</b> he 是第三人称单数。</p>
+<ul class="examples" id="examples-06">
+<li><span class="en" lang="en">“I don't want to go out tonight.”</span> <span class="zh"><span class="dash">— </span>我今晚不想出门。</span></li>
+<li><span class="en" lang="en">“They don't work on Sundays.”</span> <span class="zh"><span class="dash">— </span>他们周日不上班。</span></li>
+<li><span class="en" lang="en">“My brother doesn't play basketball.”</span> <span class="zh"><span class="dash">— </span>我哥哥不打篮球。</span></li>
+<li><span class="en" lang="en">“Sam doesn't eat meat.”</span> <span class="zh"><span class="dash">— </span>萨姆不吃肉。</span></li>
+<li><span class="en" lang="en">“I didn't sleep well last night.”</span> <span class="zh"><span class="dash">— </span>我昨晚没睡好。</span></li>
+<li><span class="en" lang="en">“We didn't watch the film last night.”</span> <span class="zh"><span class="dash">— </span>我们昨晚没看那部电影。</span></li>
+<li><span class="en" lang="en">“Sam didn't have breakfast today.”</span> <span class="zh"><span class="dash">— </span>萨姆今天没吃早饭。</span></li>
+<li><span class="en" lang="en">“I didn't do my homework last night.”</span> <span class="zh"><span class="dash">— </span>我昨晚没做作业。</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part4">Unit 44 · is it...? have you...? do they...? 等（疑问句 1）</h2></div><section class="knowledge"><h3>知识点 A｜把第一个助动词提到主语前面</h3><p>想说「你饿吗」，把 Are you hungry 里的 are 提到主语 you 前面：<b>Are you hungry?</b> 英语问句靠「换位置」，不靠句尾加「吗」。</p>
+<p class="note formula">句式：<b>（疑问词 +）第一个助动词/be/情态动词 + 主语 + 其余内容</b>。疑问词（where/when/why/what 等）放在最前面。</p>
+<p class="note why">为什么主语不能跟着跑：提前的只是第一个帮忙的词，主语留在它后面。✗ Where has gone David? → <b>Where has David gone?</b> ✗ Are waiting those people? → <b>Are those people waiting?</b></p>
+<p>两组路径：</p>
+<p>句子里已有 am/is/are/was/were/have/has/will/can 等 → 直接把它提前：That seat is free. → <b>Is that seat free?</b> / You have got a car. → <b>Have you got a car?</b> / Paula can swim. → <b>Can Paula swim?</b></p>
+<p>句子里只有普通动作动词 → 请 do/does/did 提前，下一点专门练。</p>
+<p>提醒：被动句（Unit 21–22 学过）也一样，提前 be：<b>When was the telephone invented?</b>（电话是什么时候发明的？）was 提前，主语 the telephone 留在后面。</p>
+<p class="note warning">典型错误：✗ Where you are going? → <b>Where are you going?</b> are 要提到 you 前面。✗ Why he is angry? → <b>Why is he angry?</b></p>
+<ul class="examples" id="examples-07">
+<li><span class="en" lang="en">“Are you waiting for the bus?”</span> <span class="zh"><span class="dash">— </span>你在等公交吗？</span></li>
+<li><span class="en" lang="en">“Is this table free?”</span> <span class="zh"><span class="dash">— </span>这张桌子有人吗？</span></li>
+<li><span class="en" lang="en">“Why was Sam late this morning?”</span> <span class="zh"><span class="dash">— </span>萨姆今早为什么迟到？</span></li>
+<li><span class="en" lang="en">“Where has my phone gone?”</span> <span class="zh"><span class="dash">— </span>我的手机跑哪儿去了？</span></li>
+<li><span class="en" lang="en">“Have you got the menu?”</span> <span class="zh"><span class="dash">— </span>你拿到菜单了吗？</span></li>
+<li><span class="en" lang="en">“When will the waiter come back?”</span> <span class="zh"><span class="dash">— </span>服务员什么时候回来？</span></li>
+<li><span class="en" lang="en">“Can your sister play tennis?”</span> <span class="zh"><span class="dash">— </span>你妹妹会打网球吗？</span></li>
+<li><span class="en" lang="en">“What are you doing tonight?”</span> <span class="zh"><span class="dash">— </span>你今晚打算做什么？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜只有普通动词：请 do / does / did 帮忙</h3><p>想说「萨姆踢足球吗」。句子里只有 plays，没有可以提前的词，就请 does 放到主语前，动词退回原形：<b>Does Sam play football?</b></p>
+<p class="note formula">句式：<b>Do + I/you/we/they + 动词原形</b>；<b>Does + he/she/it + 动词原形</b>；<b>Did + 所有主语 + 动词原形</b>（过去）。疑问词放最前。</p>
+<p class="note why">为什么用 does/did 后动词变原形：和否定一样，时态和第三人称单数的 -s 由 does/did 承担，动词退回原形。✗ Does Sam plays...? 错在把 -s 又给了动词。</p>
+<p>do 自己当「做」讲时，一句里会出现两个 do：<b>What do you usually do at weekends?</b>（你周末一般做什么？）前一个 do 帮忙提问，后一个 do 是「做」。✗ How did you that? → <b>How did you do that?</b> 「做」不能丢。</p>
+<p class="note compare">对照（同一件事，只改时间）：<b>Sam plays football. → Does Sam play football?</b>（现在）/ <b>Sam played football. → Did Sam play football?</b>（过去）</p>
+<p class="note warning">典型错误：✗ Does she likes tennis? → <b>Does she like tennis?</b> ✗ Did you went there? → <b>Did you go there?</b> ✗ What you do at weekends? → <b>What do you do at weekends?</b> 问句要请 do 提前。</p>
+<ul class="examples" id="examples-08">
+<li><span class="en" lang="en">“Do you live near the park?”</span> <span class="zh"><span class="dash">— </span>你住得离公园近吗？</span></li>
+<li><span class="en" lang="en">“How often do you go cycling?”</span> <span class="zh"><span class="dash">— </span>你多久骑一次车？</span></li>
+<li><span class="en" lang="en">“Does Sam play football?”</span> <span class="zh"><span class="dash">— </span>萨姆踢足球吗？</span></li>
+<li><span class="en" lang="en">“What time does the café open?”</span> <span class="zh"><span class="dash">— </span>咖啡馆几点开门？</span></li>
+<li><span class="en" lang="en">“Did you enjoy the comedy?”</span> <span class="zh"><span class="dash">— </span>你喜欢那部喜剧吗？</span></li>
+<li><span class="en" lang="en">“What did you order for lunch?”</span> <span class="zh"><span class="dash">— </span>你午饭点了什么？</span></li>
+<li><span class="en" lang="en">“What time did the film start?”</span> <span class="zh"><span class="dash">— </span>电影几点开始的？</span></li>
+<li><span class="en" lang="en">“What did you do last night?”</span> <span class="zh"><span class="dash">— </span>你昨晚做什么了？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 C｜Why + 否定式：问原因，也提建议</h3><p>朋友没来聚会，你想问「他为什么没来」：<b>Why isn't he here?</b> 也可以提建议：<b>Why don't we take a break?</b>（咱们何不休息一下？）</p>
+<p class="note formula">句式：<b>Why + 否定助动词（isn't/aren't/don't/doesn't/didn't/can't/won't...）+ 主语 + 其余内容</b>。语序和一般问句一样：帮忙的词在主语前面。</p>
+<p>两种用途：一是问原因，常带一点惊讶或责备：<b>Why didn't you phone me?</b>（你怎么没给我打电话？）二是提建议，<b>Why don't we/you...</b> 相当于「不如……吧」：<b>Why don't you try the vegetable soup?</b>（你不如尝尝蔬菜汤？）</p>
+<p class="note why">为什么用否定式问：字面是「为什么不……」。问原因时，是想知道「没做」的理由；提建议时，是觉得「不做」没什么理由，那就做吧。</p>
+<p class="note warning">典型错误：✗ Why you didn't call me? → <b>Why didn't you call me?</b> didn't 提到 you 前面。✗ Why we don't go now? → <b>Why don't we go now?</b></p>
+<ul class="examples" id="examples-09">
+<li><span class="en" lang="en">“Where's Sam? Why isn't he here yet?”</span> <span class="zh"><span class="dash">— </span>萨姆呢？他怎么还没到？</span></li>
+<li><span class="en" lang="en">“Why can't we sit by the window?”</span> <span class="zh"><span class="dash">— </span>我们为什么不能坐窗边？</span></li>
+<li><span class="en" lang="en">“Why didn't you tell me the news?”</span> <span class="zh"><span class="dash">— </span>你怎么没告诉我这个消息？</span></li>
+<li><span class="en" lang="en">“Why don't we take a break?”</span> <span class="zh"><span class="dash">— </span>咱们何不休息一下？</span></li>
+<li><span class="en" lang="en">“Why don't you try the vegetable soup?”</span> <span class="zh"><span class="dash">— </span>你不如尝尝蔬菜汤？</span></li>
+<li><span class="en" lang="en">“Why isn't the café open today?”</span> <span class="zh"><span class="dash">— </span>咖啡馆今天怎么没开门？</span></li>
+<li><span class="en" lang="en">“Why hasn't Sam paid yet?”</span> <span class="zh"><span class="dash">— </span>萨姆怎么还没付钱？</span></li>
+<li><span class="en" lang="en">“Why won't you come with us?”</span> <span class="zh"><span class="dash">— </span>你怎么不肯跟我们一起去？</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part5">Unit 45 · Who saw you? Who did you see?（疑问句 2）</h2></div><section class="knowledge"><h3>知识点 A｜who / what 问主语：不用 do / does / did</h3><p>蛋糕被人吃了，你想问「谁吃了蛋糕」。who 问的是「做动作的人」，也就是主语：<b>Who ate the cake?</b> 语序和陈述句一样，不用请 do 帮忙。</p>
+<p>先分清两个位置：<b>主语</b>是做动作的人或物，<b>宾语</b>是动作落到谁或什么上。<b>Silvia saw Paul.</b> 里 Silvia 是主语，Paul 是宾语。问 Silvia（主语）：<b>Who saw Paul?</b> 问 Paul（宾语）：<b>Who did Silvia see?</b> 同一件事，问的位置不同，结构不同。</p>
+<p class="note formula">句式：<b>Who/What + 动词 + 其余内容</b>。who/what 作主语时通常按单数处理：Who lives...? / What happens...? / Who wants more coffee?</p>
+<p class="note why">为什么不用 do：do/does/did 是帮普通动词构成疑问的；但 who/what 本来就站在主语位置，句子还是「主语 + 动词」的陈述语序，不需要帮忙。✗ Who does live here? → <b>Who lives here?</b> ✗ What did happen? → <b>What happened?</b></p>
+<p class="note warning">典型错误：✗ Who did make this cake? → <b>Who made this cake?</b> who 是主语，直接用过去式 made。✗ What did happen to your bicycle? → <b>What happened to your bicycle?</b></p>
+<ul class="examples" id="examples-10">
+<li><span class="en" lang="en">“Who lives next door?”</span> <span class="zh"><span class="dash">— </span>谁住在隔壁？</span></li>
+<li><span class="en" lang="en">“What happened to your bicycle?”</span> <span class="zh"><span class="dash">— </span>你的自行车怎么了？</span></li>
+<li><span class="en" lang="en">“What's happening in the kitchen?”</span> <span class="zh"><span class="dash">— </span>厨房里在干什么？</span></li>
+<li><span class="en" lang="en">“Who's got the menu?”</span> <span class="zh"><span class="dash">— </span>谁拿着菜单？</span></li>
+<li><span class="en" lang="en">“Who made this cake?”</span> <span class="zh"><span class="dash">— </span>这蛋糕是谁做的？</span></li>
+<li><span class="en" lang="en">“Who told you the news?”</span> <span class="zh"><span class="dash">— </span>谁告诉你这个消息的？</span></li>
+<li><span class="en" lang="en">“Who wants more coffee?”</span> <span class="zh"><span class="dash">— </span>谁还要咖啡？</span></li>
+<li><span class="en" lang="en">“What's in the soup?”</span> <span class="zh"><span class="dash">— </span>汤里有什么？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜who / what 问宾语：照常请 do / does / did</h3><p>你想知道朋友昨天见了谁。「见」的动作是朋友发出的，who 问的是被见的人（宾语）：<b>Who did you meet yesterday?</b> 这时句子有真正的主语 you，普通动词 meet 要请 did 帮忙，并退回原形。</p>
+<p class="note formula">句式：<b>Who/What + do/does/did + 主语 + 动词原形</b>（一般现在/过去）；句子里已有 be/have/情态动词时照旧提前：<b>Who are you calling?</b> / <b>What was Sam wearing?</b></p>
+<p class="note compare">并排看（同一件事，只换问的对象）：<b>Sam likes thrillers.</b> 问「谁喜欢惊悚片」（主语）→ <b>Who likes thrillers?</b> 问「萨姆喜欢什么」（宾语）→ <b>What does Sam like?</b> 人物没变，问的位置变了，结构就变了。</p>
+<p class="note why">为什么一边用 do 一边不用：问主语时 who/what 自己就是主语，语序不动；问宾语时主语另有其人，动词要请 do/does/did 提到主语前。</p>
+<p class="note warning">典型错误：✗ Who you met yesterday? → <b>Who did you meet yesterday?</b> 问宾语要请 did。✗ What he said? → <b>What did he say?</b></p>
+<ul class="examples" id="examples-11">
+<li><span class="en" lang="en">“Who did you meet at the cinema?”</span> <span class="zh"><span class="dash">— </span>你在电影院碰见谁了？</span></li>
+<li><span class="en" lang="en">“What did the waiter say?”</span> <span class="zh"><span class="dash">— </span>服务员说什么了？</span></li>
+<li><span class="en" lang="en">“Who are you calling?”</span> <span class="zh"><span class="dash">— </span>你在给谁打电话？</span></li>
+<li><span class="en" lang="en">“What was Sam wearing at the party?”</span> <span class="zh"><span class="dash">— </span>萨姆在聚会上穿的什么？</span></li>
+<li><span class="en" lang="en">“What does your sister like?”</span> <span class="zh"><span class="dash">— </span>你妹妹喜欢什么？</span></li>
+<li><span class="en" lang="en">“What did you buy at the shop?”</span> <span class="zh"><span class="dash">— </span>你在店里买了什么？</span></li>
+<li><span class="en" lang="en">“Who did they invite to the party?”</span> <span class="zh"><span class="dash">— </span>他们邀请了谁来聚会？</span></li>
+<li><span class="en" lang="en">“What are you reading?”</span> <span class="zh"><span class="dash">— </span>你在读什么？</span></li>
+</ul></section></section><section class="unit"><div class="unit-heading"><h2 id="part6">Unit 46 · Who is she talking to? What is it like?（疑问句 3）</h2></div><section class="knowledge"><h3>知识点 A｜介词留在句尾</h3><p>朋友在打电话，你想问「她在跟谁说话」。talk 要接 to 才带出对象：<b>Who is she talking to?</b> <b>介词</b>是 to/from/with/of/about 这类放在名词前表示关系的词。在口语问句里，介词通常留在句尾。</p>
+<p class="note formula">句式：<b>疑问词 + 一般问句语序 + ... + 介词</b>。先想陈述句：She is talking <b>to</b> somebody. 把 somebody 换成 who 提到句首，to 留在原地。</p>
+<p class="note why">为什么不能丢介词：✗ Who is she talking? 意思不完整——「跟谁」必须靠 to 带出来。中文「跟谁说话」的「跟」，英语就是句尾那个 to。</p>
+<p>更多路径（陈述 → 问句）：</p>
+<p>You are from Thailand. → <b>Where are you from?</b></p>
+<p>He was afraid of something. → <b>What was he afraid of?</b></p>
+<p>These books belong to somebody. → <b>Who do these books belong to?</b></p>
+<p>She is going with somebody. → <b>Who is she going with?</b></p>
+<p>You want to talk about something. → <b>What do you want to talk about?</b></p>
+<p>提醒：正式文体可以把介词提前（To whom is she talking?），日常口语先把介词放句尾就对了。</p>
+<p class="note warning">典型错误：✗ Who is she talking? → <b>Who is she talking to?</b> ✗ What was he afraid? → <b>What was he afraid of?</b> ✗ Where do you from? → <b>Where are you from?</b> from 前面要有 be，不是 do。</p>
+<ul class="examples" id="examples-12">
+<li><span class="en" lang="en">“Where are you from?” “I'm from a small town.”</span> <span class="zh"><span class="dash">— </span>你是哪里人？我来自一个小镇。</span></li>
+<li><span class="en" lang="en">“Who is she talking to?”</span> <span class="zh"><span class="dash">— </span>她在跟谁说话？</span></li>
+<li><span class="en" lang="en">“What was he afraid of?”</span> <span class="zh"><span class="dash">— </span>他当时怕什么？</span></li>
+<li><span class="en" lang="en">“Who does this bag belong to?” “It's mine.”</span> <span class="zh"><span class="dash">— </span>这包是谁的？是我的。</span></li>
+<li><span class="en" lang="en">“Which class are you in?”</span> <span class="zh"><span class="dash">— </span>你在哪个班？</span></li>
+<li><span class="en" lang="en">“Who is she going with?”</span> <span class="zh"><span class="dash">— </span>她跟谁一起去？</span></li>
+<li><span class="en" lang="en">“What do you want to talk about?”</span> <span class="zh"><span class="dash">— </span>你想聊什么？</span></li>
+<li><span class="en" lang="en">“What are you looking for?”</span> <span class="zh"><span class="dash">— </span>你在找什么？</span></li>
+</ul></section><section class="knowledge"><h3>知识点 B｜What's it like? 问「怎么样」</h3><p>听说街上新开了家餐馆，你想知道它好不好、什么风格：<b>What's it like?</b>（它怎么样？）回答描述情况：It's small but nice.</p>
+<p class="note formula">句式：<b>What + be + 主语 + like?</b> 这里的 like 是介词，意思是「像……」，整句字面是「它像什么样子」，用来问好坏、大小、新旧、性格等。What's = What is。</p>
+<p class="note why">为什么不用 How：✗ How's it like? 是典型混搭。How 问状况（How are you?），What...like 问「什么样」。问天气两种都能说：<b>What's the weather like?</b> 回答描述：It's sunny.</p>
+<p class="note compare">对照（同一件事，问的不是一个问题）：<b>Do you like the new café?</b> 问「你喜欢吗」，like 是动词「喜欢」，答 Yes/No。<b>What's the new café like?</b> 问「它什么样」，like 是介词，答描述。</p>
+<p class="note warning">典型错误：✗ How's the new café like? → <b>What's the new café like?</b> ✗ What does it like? 想问「它怎么样」，却写成了「它喜欢什么」。</p>
+<ul class="examples" id="examples-13">
+<li><span class="en" lang="en">“There's a new café near my office.” “What's it like?”</span> <span class="zh"><span class="dash">— </span>我办公室附近开了家新咖啡馆。怎么样？</span></li>
+<li><span class="en" lang="en">“What's the new menu like?” “It's short and clear.”</span> <span class="zh"><span class="dash">— </span>新菜单怎么样？简短清楚。</span></li>
+<li><span class="en" lang="en">“I met Sam's parents yesterday.” “Did you? What are they like?” “They're very nice.”</span> <span class="zh"><span class="dash">— </span>我昨天见到萨姆的父母了。是吗？他们人怎么样？很和善。</span></li>
+<li><span class="en" lang="en">“What was the film like?” “It was really funny.”</span> <span class="zh"><span class="dash">— </span>那部电影怎么样？特别搞笑。</span></li>
+<li><span class="en" lang="en">“What's the weather like today?” “It's sunny.”</span> <span class="zh"><span class="dash">— </span>今天天气怎么样？晴天。</span></li>
+<li><span class="en" lang="en">“What's your new flat like?” “It's small but bright.”</span> <span class="zh"><span class="dash">— </span>你的新公寓怎么样？小但明亮。</span></li>
+<li><span class="en" lang="en">“What was the hotel like?” “It was clean and quiet.”</span> <span class="zh"><span class="dash">— </span>那家酒店怎么样？干净安静。</span></li>
+<li><span class="en" lang="en">“What's the food like there?” “It's delicious.”</span> <span class="zh"><span class="dash">— </span>那儿吃的怎么样？很好吃。</span></li>
+</ul></section></section><section class="unit exercise"><div class="unit-heading"><h2 id="part7">找错短文｜A Table by the Window</h2></div><p class="essay-intro">周五晚上，我和萨姆去试那家新开的素食餐馆。先读一遍，看看这顿饭出了什么小状况，再找出文中的 13 处错误。每句至多一处，不必句句都改。</p><div class="essay" lang="en"><p>Last Friday my friend Sam and I decided to try the new vegetarian restaurant near the cinema. We chose this place because it serves vegetarian food. There used to be an old bookshop on that street. I was curious about the place, and Sam was excited. When we arrived, the restaurant was almost full.</p><p>The waiter who took our order was very friendly. The menu included starters, main meals and desserts. “I'm ordering the tomato soup,” Sam said. “Do you?” I asked. “Yes, it's my favourite,” he said. “You've tried their desserts, have you?” I asked. “Yes, I have,” Sam said. “The apple cake is delicious.”</p><p>Sam doesn't eat meat, and I don't too. “I'm not very hungry,” Sam said. “Neither do I,” I said. “What did you ordered for lunch?” I asked. “A big bowl of noodles,” he said. “Let's share the soup and a salad.” The soup arrived quickly, but my soup not was very hot. The waiter took it back to the kitchen. “I like this place,” Sam said. “It's open every day. Our old café doesn't opens on Mondays.”</p><p>We waited for our main meals. “Where the waiter gone?” Sam asked. “I want to order some drinks.” Twenty minutes later, the waiter came back and said sorry. The kitchen was very busy. “Why don't you tell us earlier?” Sam asked. “What did happen to our order?” I asked. “We lost your ticket,” the waiter said. “I'll bring your meals right now.”</p><p>After the main meals, we shared the apple cake. “Who made this cake?” Sam asked. “It's delicious.” “Our chef (主厨) creates all the desserts,” the waiter said. Sam ordered a coffee, and I ordered one too. “I like the starters here,” Sam said. “So do I,” I said.</p><p>“Who you meet at the cinema last week?” I asked Sam. “My cousin,” he said. “We saw a thriller, but he didn't enjoy it. He was afraid.” “What was he afraid?” I asked. “The dark,” Sam said.</p><p>Before we left, Sam looked at the cinema poster. “There's a new comedy next week,” he said. “How's it like?” he asked. “It's really funny,” I said. “I saw it last month.” “Let's come back next Friday,” Sam said. “Eating out on Friday is our tradition now.” We paid the bill and walked home.</p></div><section class="complex-guide"><h3>复杂句简讲｜先抓住主句，再看哪一段补充信息</h3><p>主句是拿出来也能说清主要意思的那一部分；从句就是嵌进来补充信息的小句。先找出谁做了什么，再看其他部分补的是时间、原因还是人物信息。</p>
+<ul class="complex-list">
+<li>When we arrived, the restaurant was almost full. <span>— 主句说餐馆几乎满了。开头的 When we arrived 补充时间：我们到的时候。</span></li>
+<li>We chose this place because it serves vegetarian food. <span>— 主句说我们选了这家店。because 引出的部分说明原因：它供应素食。</span></li>
+<li>The waiter who took our order was very friendly. <span>— 主句说那位服务员很友好。who took our order 补充是哪位服务员：给我们点单的那位。</span></li>
+<li>“Who made this cake?” Sam asked. <span>— 主句是 Sam asked，说萨姆问了一个问题。引号里是他问的原话：蛋糕是谁做的。</span></li>
+</ul></section></section><section class="answers"><div aria-live="polite"><article hidden><b>Unit 41 · A</b><p>原句：“Do you?” I asked.</p><p>可以改成：“Are you?” I asked.</p><p>对方的话是 I'm ordering the tomato soup，am 已经在帮忙构成现在进行时。接话要留下 be 并换人称：Are you? do 只替普通动作动词干活，这里用 Do you? 接错了句子。</p></article><article hidden><b>Unit 41 · B</b><p>原句：“You've tried their desserts, have you?” I asked.</p><p>可以改成：“You've tried their desserts, haven't you?” I asked.</p><p>前半句 You've tried their desserts 是肯定句，句尾的小问句要用否定式 haven't you。前肯后否；只有前面是否定句时才用 have you?。</p></article><article hidden><b>Unit 42 · A</b><p>原句：Sam doesn't eat meat, and I don't too.</p><p>可以改成：Sam doesn't eat meat, and I don't either.</p><p>后半句 I don't 是否定形式，句尾的「也不」要用 either。too 只跟在肯定形式后面，I don't too 把两条路线混在了一起。</p></article><article hidden><b>Unit 42 · B</b><p>原句：“Neither do I,” I said.</p><p>可以改成：“Neither am I,” I said.</p><p>前句是 I'm not very hungry，'m（am）在帮忙，附和要留下 am：Neither am I。do 只替普通动作动词干活，这里用 do 接错了句子。</p></article><article hidden><b>Unit 44 · B</b><p>原句：“What did you ordered for lunch?” I asked.</p><p>可以改成：“What did you order for lunch?” I asked.</p><p>did 已经承担了过去的时态，后面的动词要退回原形 order。动词再带 -ed，等于过去时标记了两遍。</p></article><article hidden><b>Unit 43 · A</b><p>原句：The soup arrived quickly, but my soup not was very hot.</p><p>可以改成：The soup arrived quickly, but my soup wasn't very hot.</p><p>be 的否定是在 was 后面加 not，缩写成 wasn't。not was 把 not 放到 be 前面，不符合英语否定的词序。</p></article><article hidden><b>Unit 43 · B</b><p>原句：Our old café doesn't opens on Mondays.</p><p>可以改成：Our old café doesn't open on Mondays.</p><p>doesn't 已经承担了第三人称单数的 -s，后面的动词退回原形 open。doesn't opens 把三单标记了两遍。</p></article><article hidden><b>Unit 44 · A</b><p>原句：“Where the waiter gone?” Sam asked.</p><p>可以改成：“Where has the waiter gone?” Sam asked.</p><p>问句要把第一个帮忙的词提到主语前面：Where has the waiter gone? 原句丢了 has，只剩主语和动词，没有构成问句。</p></article><article hidden><b>Unit 44 · C</b><p>原句：“Why don't you tell us earlier?” Sam asked.</p><p>可以改成：“Why didn't you tell us earlier?” Sam asked.</p><p>问的是刚才为什么没有早点告知，是已经发生的事，要用 didn't。don't 问现在或习惯，和 earlier 指向的过去对不上。</p></article><article hidden><b>Unit 45 · A</b><p>原句：“What did happen to our order?” I asked.</p><p>可以改成：“What happened to our order?” I asked.</p><p>这里 what 是主语，问「订单出了什么事」，保持陈述语序直接用过去式 happened。what 作主语时不需要请 did 帮忙。</p></article><article hidden><b>Unit 45 · B</b><p>原句：“Who you meet at the cinema last week?” I asked Sam.</p><p>可以改成：“Who did you meet at the cinema last week?” I asked Sam.</p><p>who 问的是宾语（被见到的人），主语是 you。普通动词 meet 要请 did 提到主语前帮忙：Who did you meet...? 原句少了 did，没有构成问句。</p></article><article hidden><b>Unit 46 · A</b><p>原句：“What was he afraid?” I asked.</p><p>可以改成：“What was he afraid of?” I asked.</p><p>「害怕某物」是 afraid of。用 what 问害怕的对象时，介词 of 留在句尾；丢了 of，意思就不完整。</p></article><article hidden><b>Unit 46 · B</b><p>原句：“How's it like?” he asked.</p><p>可以改成：“What's it like?” he asked.</p><p>问「它怎么样」用 What + be + 主语 + like。How's it like? 把 How's it? 和 What's it like? 两种结构混在了一起。</p></article></div><button id="next" type="button">查看下一处解析</button></section><div class="mode-switch"><p id="mode-instructions">看中文回忆英文，卡住时可逐词提示。</p><button id="switch-mode" type="button">练习</button></div></main><script>
+(() => {
+  const progress = document.querySelector('.reading-progress span');
+  function updateProgress() {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (total > 0 ? Math.min(100, Math.max(0, scrollY / total * 100)) : 0) + '%';
+  }
+  const practice = document.documentElement.classList.contains('practice');
+  const mode = document.querySelector('#switch-mode');
+  mode.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.hash = '';
+    if (practice) url.searchParams.delete('mode');
+    else url.searchParams.set('mode', 'practice');
+    location.assign(url.href);
+  });
+  if (practice) {
+    mode.textContent = '返回学习';
+    document.querySelector('#mode-instructions').textContent = '回到学习模式，查看全部双语例句。';
+    document.querySelectorAll('.examples li').forEach((line, index) => {
+      const en = line.querySelector('.en');
+      const answer = en.textContent;
+      const words = answer.split(' ');
+      en.textContent = '';
+      en.id = 'recall-' + (index + 1);
+      en.setAttribute('aria-live', 'polite');
+      const actions = document.createElement('div');
+      actions.className = 'example-actions';
+      let shown = 0;
+      function reveal(n) {
+        shown = Math.min(n, words.length);
+        const complete = shown === words.length;
+        en.textContent = complete ? answer : words.slice(0, shown).join(' ');
+        hint.disabled = full.disabled = complete;
+        updateProgress();
+      }
+      function control(name, label, onClick) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = name;
+        button.textContent = label;
+        button.setAttribute('aria-controls', en.id);
+        button.addEventListener('click', onClick);
+        actions.append(button);
+        return button;
+      }
+      const hint = control('hint', '提示', () => reveal(shown + 1));
+      const full = control('full', '完整', () => reveal(words.length));
+      line.append(actions);
+      line.classList.add('ready');
+    });
+  }
+  const next = document.querySelector('#next');
+  const rows = [...document.querySelectorAll('.answers article')];
+  let index = 0;
+  next.addEventListener('click', () => {
+    if (index >= rows.length) return;
+    const row = rows[index++];
+    row.hidden = false;
+    if (index === rows.length) {
+      next.disabled = true;
+      next.textContent = '解析已全部展开';
+    }
+    row.scrollIntoView({block:'nearest',behavior:'instant'});
+    updateProgress();
+  });
+  addEventListener('scroll', updateProgress, {passive:true});
+  addEventListener('resize', updateProgress);
+  updateProgress();
+})();
+</script></body></html>
