@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="《逻辑学导论》读书笔记：为什么要学习逻辑学？从演绎与归纳，到清楚地表达观点、给出理由，再看逻辑在不同学科中的作用。">
+<title>逻辑学导论 · 读书笔记</title>
+<script>
+const root = document.documentElement;
+let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+try { theme = localStorage.getItem('logic-notes-theme') || theme; } catch {}
+root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+</script>
+<style>
+:root{color-scheme:light;--paper:#fbfaf5;--ink:#1d332f;--muted:#516761;--rule:#d3dcd4;--green:#116456;--rust:#a54123;--mint:#e5f1e9;--tint:#f0f0e8;--gold:#f1c261;--bar:58px;--serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--paper:#142320;--ink:#edf4ee;--muted:#b0c4bc;--rule:#3c514a;--green:#90dcc4;--rust:#ffae88;--mint:#203d35;--tint:#202f2b;--gold:#e9b952}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--sans)}
+::selection{background:#e6b84c66}
+a{color:inherit;text-decoration:none}
+button{background:none;padding:0;border:0;color:inherit;cursor:pointer;font:inherit;min-width:44px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+button:hover,a:hover{color:var(--rust)}
+.frame{width:min(1090px,100% - 88px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar,.tools,.button,.cover,.nav-head,footer{display:flex;align-items:center}
+.bar,.cover,.nav-head,footer{justify-content:space-between}
+.bar{height:var(--bar);font-size:14px}
+.tools{gap:14px;margin-right:-9px}
+.button{min-height:44px;gap:8px;justify-content:center}
+.button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#menu,.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+#progress{position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--rust);transform:scaleX(0);transform-origin:left}
+.cover{gap:18px;padding:33px 0 35px;border-bottom:1px solid var(--rule)}
+.eyebrow{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--green);font-weight:600;letter-spacing:.12em}
+.eyebrow:before{content:"";width:27px;height:2px;background:var(--rust)}
+.eyebrow i{font:italic 18px Georgia,serif;color:var(--rust)}
+h1{margin:13px 0 0;font:700 clamp(54px,6.3vw,80px)/1.32 var(--serif);letter-spacing:.035em;white-space:nowrap}
+h1 span{color:var(--green)}
+.figure{width:28%;max-width:275px;height:auto;flex:none;margin-right:4%}
+.layout{display:grid;grid-template-columns:245px minmax(0,725px);gap:clamp(40px,7vw,100px);justify-content:space-between;align-items:start;padding-top:40px}
+aside{position:sticky;top:calc(var(--bar) + 22px);max-height:calc(100vh - var(--bar) - 44px);overflow:auto;scrollbar-width:thin}
+.nav-head{height:42px;letter-spacing:.18em;font-size:13px;color:var(--muted);font-weight:600}
+nav{font-size:15px;line-height:1.55}
+nav a{display:flex;align-items:baseline;padding:7px 0;color:var(--muted);gap:9px}
+nav .major{border-top:1px solid var(--rule);margin-top:12px;padding-top:16px;font-weight:600;color:var(--ink);text-wrap:balance}
+nav .start{border-top:1px solid var(--rule);padding-block:14px 4px;color:var(--ink);font-weight:600}
+.major:before,h3:before{content:attr(data-no);font:italic 18px/1.25 var(--serif);color:var(--rust)}
+nav .minor{padding-left:29px;font-size:14px}
+nav a[aria-current],nav a:hover{color:var(--rust)}
+nav a[aria-current]{font-weight:700}
+dialog{width:min(88vw,370px);height:100%;max-height:100%;margin:0 auto 0 0;max-width:none;color:var(--ink);background:var(--paper);border:none;padding:20px 23px 40px;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,28,24,.48)}
+body:has(dialog[open]){overflow:hidden}
+dialog .nav-head{height:50px}#close{margin-right:-9px}
+article{font-size:17px;line-height:1.95;overflow-wrap:anywhere;letter-spacing:.012em}
+h2,h3,h4{line-height:1.46;text-wrap:balance}
+h2{font:700 clamp(29px,3.1vw,37px)/1.4 var(--serif);letter-spacing:.015em;margin:0 0 28px}
+h3{display:flex;gap:15px;align-items:baseline;margin:50px 0 18px;padding-top:36px;border-top:1px solid var(--rule);font-size:24px;letter-spacing:.02em}
+h3:first-of-type{padding-top:0;border:0;margin-top:0}
+h3:before{font-size:26px}
+h4{font-size:19px;margin:32px 0 12px;color:var(--green);letter-spacing:.045em}
+h3+h4{margin-top:22px}
+p{margin:13px 0}
+strong{color:var(--green);font-weight:700}
+.key{margin:21px 0;padding:18px 22px;background:var(--mint);font:600 19px/1.85 var(--serif);color:var(--green);border-radius:4px}
+mark{background:none;color:var(--rust);font-weight:650}
+ol{padding-left:1.55em;margin:13px 0 19px}
+li{padding-left:.28em;margin:7px 0}li::marker{color:var(--rust);font:italic 600 1.08em var(--serif)}
+.result{margin:12px 0 28px;padding:19px 23px;background:var(--tint);border-radius:4px}
+.result p{margin:9px 0}.result p:first-child{margin-top:0;font-weight:600}.result p:last-child{margin-bottom:0}
+blockquote{margin:18px 0;padding:1px 22px;background:var(--tint);border-radius:4px;font-family:var(--serif);font-size:1.06em}
+blockquote p{margin:0;padding:13px .5em 13px 0;text-indent:-.5em;text-wrap:balance}
+blockquote p:first-child{color:var(--muted);border-bottom:1px dashed var(--rule)}
+blockquote p+p{font-weight:600;color:var(--green)}
+.fields li{margin:0;padding-block:13px;border-bottom:1px solid var(--rule)}
+.fields li:last-child{border:none}
+.closing{margin:23px 0 0;padding:25px 0;border-block:1px solid var(--green);color:var(--green);font:600 21px/1.88 var(--serif)}
+.sources{margin:46px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.sources dt{font-weight:650;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}.sources dd{margin:5px 0}
+footer{margin-top:44px;padding-block:20px 42px;border-top:1px solid var(--rule);color:var(--green);font-size:14px}
+@media(max-width:1000px){.frame{width:calc(100% - 60px)}.layout{grid-template-columns:207px minmax(0,1fr);gap:36px}}
+@media(max-width:860px){
+ .frame{width:min(705px,100% - 44px)}.layout{display:block;padding-top:30px}.figure{margin-right:0;width:30%}
+ aside{position:static;max-height:none;margin-bottom:28px}aside:empty{display:none}.with-menu #menu{display:flex}
+ nav a{min-height:44px;padding-block:10px}nav .major{margin-top:5px;padding-block:12px}nav .start{padding-block:13px}
+ .cover{padding:27px 0}h1{font-size:clamp(48px,8vw,60px)}
+}
+@media(max-width:600px){
+ :root{--bar:51px}.frame{width:calc(100% - 38px)}.bar{font-size:13px}.tools{gap:12px}
+ .cover{gap:6px;padding:26px 0}.eyebrow{font-size:11.5px;gap:8px;letter-spacing:.075em}.eyebrow:before{width:17px}
+ .eyebrow i{font-size:14px}h1{font-size:clamp(32px,10.1vw,52px);margin:8px 0 0;letter-spacing:.02em}
+ .figure{width:33%}.layout{padding-top:24px}article{font-size:16.5px;line-height:1.92}
+ h2{font-size:clamp(24px,6.65vw,30px);margin-bottom:23px}h3{gap:10px;font-size:21px;margin:36px 0 14px;padding-top:27px}h3:before{font-size:22px}
+ h4{font-size:18px;margin:26px 0 10px}h3+h4{margin-top:18px}p{margin:11px 0}
+ .key,.result{font-size:inherit;margin:16px 0;padding:14px 16px}.key{font-size:17.5px}blockquote{padding-inline:17px;font-size:1.02em}
+ .fields li{padding-block:10px}.closing{padding:19px 0;font-size:18.5px}.sources{margin-top:32px;font-size:13.5px}
+ footer{margin-top:30px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){.frame{width:calc(100% - 30px)}.figure{width:31%}h3{font-size:19px}article{font-size:16px}}
+@media print{
+ :root,:root[data-theme]{--paper:white;--ink:black;--green:#134238;--rust:#7d3418;--muted:#303030;--mint:#eef3ee;--tint:#f6f6f4;--rule:#aaa}
+ .top,aside,dialog,footer{display:none}.frame{width:100%}.cover{padding:0 0 16px}.figure{width:22%}h1{font-size:36pt}.layout{display:block;padding-top:22px}
+ article,.sources{font-size:12pt}h2,h3,h4{break-after:avoid}.key,blockquote,li,.result,.closing,.sources{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header class="top">
+  <div class="bar frame">
+    <a class="button" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>笔记首页</a>
+    <div class="tools">
+      <button class="button" id="menu" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>目录</button>
+      <button class="button" id="theme" aria-label="切换深浅色" title="切换深浅色">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+<main class="frame">
+  <div class="cover">
+    <div><div class="eyebrow">逻辑思维 <i aria-hidden="true">/</i> 读书笔记</div><h1>逻辑学<span>导论</span></h1></div>
+    <svg class="figure" viewBox="0 0 308 206" aria-hidden="true">
+      <path fill="var(--mint)" d="M128 34 36 173H274Z"/>
+      <g stroke="currentColor" fill="none" stroke-width="1.6" stroke-dasharray="5 6" opacity=".62">
+        <path d="M11 34H298M128 34V173M128 159H142V173"/>
+      </g>
+      <path fill="#e98151" d="M36 173h46a46 46 0 0 0-20.61-38.36ZM128 34H82a46 46 0 0 0 20.61 38.36Z"/>
+      <path fill="#258273" d="M274 173h-46a46 46 0 0 1 12.68-31.72ZM128 34h46a46 46 0 0 1-12.68 31.72Z"/>
+      <path fill="var(--gold)" d="M128 34l-25.39 38.36a46 46 0 0 0 58.71-6.64Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M128 34 36 173H274ZM10 173H298"/><path d="M207 27l8 7-8 7m0 125 8 7-8 7"/>
+      </g>
+      <g fill="currentColor"><circle cx="36" cy="173" r="5"/><circle cx="274" cy="173" r="5"/><circle cx="128" cy="34" r="5"/></g>
+    </svg>
+  </div>
+  <div class="layout">
+    <aside id="side"><div class="nav-head">本篇目录</div>
+      <nav aria-label="读书笔记目录">
+        <a class="start" href="#why">为什么要学习逻辑学</a>
+        <a class="major" data-no="01" href="#world">逻辑可以更好的认知世界</a>
+        <a class="minor" href="#deduction">演绎逻辑学</a>
+        <a class="minor" href="#induction">归纳逻辑学</a>
+        <a class="major" data-no="02" href="#reasoning">逻辑是表达思想和论证思想的工具</a>
+        <a class="minor" href="#expression">表达</a>
+        <a class="minor" href="#argument">论证</a>
+        <a class="major" data-no="03" href="#disciplines">逻辑是各学科的基础</a>
+      </nav>
+    </aside>
+    <div>
+      <article aria-labelledby="why">
+        <h2 id="why">为什么要学习逻辑学</h2>
+        <h3 id="world" data-no="01">逻辑可以更好的认知世界</h3>
+        <h4 id="deduction">演绎逻辑学</h4>
+        <p>欧几里得几何是一种典型的公理化演绎系统。它从少数公理出发，通过逻辑推理推出大量定理。</p>
+        <p class="key">演绎推理的特点是：只要前提成立，且推理有效，<mark>结论就一定成立。</mark></p>
+        <p>欧几里得的平行公设: 直线外一点，只能作一条与原直线平行的直线。</p>
+        <ol>
+          <li>接受这个前提 就得到欧几里得几何，比如三角形内角和 = 180°。</li>
+          <li>改变这个前提 也可以建立自洽的非欧几何，此时三角形内角和就不一定是 180°。</li>
+        </ol>
+        <p>所以：</p>
+        <div class="result">
+          <p>演绎逻辑只能保证“从前提到结论”的推理正确，不能保证前提本身符合现实。</p>
+          <p>演绎带有必然性，但是知识扩展有限...</p>
+          <p>必然：只要前提为真，而且推理形式有效，结论就不可能为假。</p>
+        </div>
+        <h4 id="induction">归纳逻辑学</h4>
+        <p>牛顿根据大量可观察现象，总结出万有引力定律，并成功解释了苹果落地、行星运动等现象。后来爱因斯坦发现，在高速、强引力等条件下，牛顿理论不再足够准确，需要用广义相对论描述。</p>
+        <p class="key">这说明了归纳推理具有<mark>或然性</mark>：它是根据已经观察到的有限事实，总结出一般规律。</p>
+        <p>但人类能观察到的永远只是世界的一部分，因此：</p>
+        <div class="result">
+          <p>过去观察到的都符合规律 <mark>≠</mark> 这个规律在所有情况下必然成立。</p>
+          <p>新的观察和证据，可能会让原来的规律被修正、扩展，或者明确它的适用范围。</p>
+          <p>归纳带有或然性，但是会缺失必然性</p>
+          <p>不具有逻辑必然性，只具有不同程度的或然性</p>
+        </div>
+        <h3 id="reasoning" data-no="02">逻辑是表达思想和论证思想的工具</h3>
+        <p>逻辑学研究思维的形式、规律与方法，作用主要落在两处：</p>
+        <ol>
+          <li><strong>表达</strong>：使概念明确、判断恰当、推理有条理。</li>
+          <li><strong>论证</strong>：使观点得到理由支持，并能经受检验与反驳。</li>
+        </ol>
+        <h4 id="expression">表达</h4>
+        <p>逻辑让我们把模糊的想法说清楚。</p>
+        <blockquote>
+          <p>“这个方案有问题。”</p>
+          <p>“这个方案无法同时满足零漏报和零误报。”</p>
+        </blockquote>
+        <p>前者比较模糊，后者变成了一个<strong>明确、可以继续讨论的判断</strong>。</p>
+        <h4 id="argument">论证</h4>
+        <p>同一个观点，给不给理由，效果完全不同：</p>
+        <blockquote>
+          <p>“这个不行。”</p>
+          <p>“这个不行，因为它同时要求零漏报和零误报，这两个目标无法同时满足。”</p>
+        </blockquote>
+        <p>前者只有结论；后者给出了理由，因此别人可以<strong>理解、检验、反驳或接受</strong>。</p>
+        <p>逻辑也可以通过检查矛盾来反驳观点：</p>
+        <ol>
+          <li><strong>自相矛盾</strong>：无物不陷 vs 无物不破</li>
+          <li><strong>上帝全能</strong>：能否造出自己举不动的石头</li>
+        </ol>
+        <p>即使结论是错的，只要理由被表达出来，也更容易知道<strong>错在哪里，并进行纠正</strong>。也更容易让人接受。</p>
+        <h3 id="disciplines" data-no="03">逻辑是各学科的基础</h3>
+        <p>逻辑学并不直接研究“世界具体是什么”，而是提供<strong>思考、推理和论证的基本规则</strong>。</p>
+        <p>任何学科要形成知识体系，都离不开概念、判断、推理和论证。</p>
+        <p>它在各科中的分量不同：</p>
+        <ol class="fields">
+          <li><strong>数学</strong>——对逻辑依赖极强。定理不能只靠直观成立，而要从定义、公理严格推出。“三角形内角和 180°”就是欧氏几何公理体系下的结论。</li>
+          <li><strong>计算机</strong>——大量逻辑被形式化、工程化。条件判断、算法、形式化验证乃至数字电路，都包含明确的逻辑结构。</li>
+          <li><strong>法律</strong>——高度依赖论证。推理的形式即判决的效力。从条文与证据推出责任是否成立,推理有漏洞,结论就站不住。</li>
+          <li><strong>自然科学</strong>——逻辑与经验缺一不可。逻辑负责理论自洽和推导预测，观察与实验负责检验理论是否符合现实。</li>
+          <li><strong>经济学、统计学、社会科学</strong>——需要也最容易失守。概念不清、推理跳跃、因果混淆,结论就是错的。</li>
+        </ol>
+        <p>因此，逻辑学可以看作各门学科的<strong>基础设施</strong></p>
+        <p class="closing">任何学科要形成系统知识,都必须回答"根据什么推出结论"; 逻辑学就是研究这个问题的学问。</p>
+      </article>
+      <dl class="sources">
+        <dt>笔记来源</dt>
+        <dd>陈晓平教授《逻辑学》（Bilibili.com）、《自然演绎逻辑导论》</dd>
+        <dd>《逻辑学导论》（第 15 版）<time datetime="2022-11-15">2022-11-15</time></dd>
+      </dl>
+      <footer><a class="button" href="../index.html">← 笔记首页</a><a class="button" href="#top">回到顶部 ↑</a></footer>
+    </div>
+  </div>
+</main>
+<dialog id="drawer" aria-label="本篇目录">
+  <div class="nav-head">本篇目录<button class="button" id="close" aria-label="关闭目录" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+</dialog>
+<script>
+const byId = id => document.getElementById(id);
+const nav = document.querySelector('nav');
+const links = [...nav.querySelectorAll('a')];
+const headings = links.map(a => byId(a.hash.slice(1)));
+const menu = byId('menu'), drawer = byId('drawer'), bar = document.querySelector('.top');
+const small = matchMedia('(max-width: 860px)');
+function placeContents() {
+  if (drawer.open) drawer.close();
+  (small.matches ? drawer : byId('side')).append(nav);
+  byId('side').hidden = small.matches;
+}
+if (typeof drawer.showModal === 'function') {
+  root.classList.add('with-menu');
+  placeContents();
+  small.addEventListener('change', placeContents);
+  menu.addEventListener('click', () => {
+    drawer.showModal();
+    menu.setAttribute('aria-expanded','true');
+    const current = nav.querySelector('[aria-current]');
+    drawer.scrollTop = current ? Math.max(0, current.offsetTop - 115) : 0;
+  });
+  byId('close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('close', () => menu.setAttribute('aria-expanded','false'));
+  drawer.addEventListener('click', e => {
+    if (e.target.closest('a') || (e.target === drawer && e.clientX >= drawer.getBoundingClientRect().right)) drawer.close();
+  });
+}
+byId('theme').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('logic-notes-theme',root.dataset.theme); } catch {}
+});
+let active = -1, queued = false;
+function update() {
+  queued = false;
+  const end = Math.max(1, root.scrollHeight - innerHeight);
+  const fraction = Math.max(0, Math.min(scrollY / end, 1));
+  byId('progress').style.transform = `scaleX(${fraction})`;
+  const limit = bar.offsetHeight + 25;
+  let index = 0;
+  while (index + 1 < headings.length && headings[index + 1].getBoundingClientRect().top <= limit) index++;
+  if (end - scrollY < 2) index = headings.length - 1;
+  if (active === index) return;
+  if (active >= 0) links[active].removeAttribute('aria-current');
+  links[index].setAttribute('aria-current','location');
+  active = index;
+}
+addEventListener('scroll', () => {
+  if (!queued) { queued = true; requestAnimationFrame(update); }
+}, {passive:true});
+addEventListener('resize',update);
+addEventListener('load',update);
+update();
+</script>
+</body>
+</html>
