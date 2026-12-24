@@ -169,7 +169,7 @@
   .rel-zh{font-size:13px;color:var(--ink-soft)}
   .rel-diff{font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
 
-  /* ---- 英/美 双音标 ---- */
+  /* ---- 音标（仅美音） ---- */
   .ipa-line{flex-wrap:wrap;gap:14px}
   .ipa-grp{display:inline-flex;align-items:center;gap:6px}
   .ipa-tag{font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;flex-shrink:0}
@@ -303,15 +303,10 @@
 
   <div class="ttsbar" id="ttsbar" hidden>
     <div class="tts-row">
-      <span class="tts-label">口音</span>
-      <button class="mini tscope on" data-s="gb">英音</button>
-      <button class="mini tscope" data-s="us">美音</button>
-    </div>
-    <div class="tts-row">
       <span class="tts-label">单词</span>
       <button class="mini on" id="ttsLoop">循环：开</button>
     </div>
-    <div class="tts-hint">有道词典真人发音。音标旁边的英/美小喇叭固定口音；点击例句里的单词也可发音。</div>
+    <div class="tts-hint">有道词典真人发音（美音）。点击音标旁喇叭或例句里的单词即可发音。</div>
   </div>
 
   <div class="card" id="card"></div>
@@ -8851,7 +8846,7 @@ const DAY_KEY = (location.pathname.match(/Day\d+/i) || ['dayX'])[0].toLowerCase(
 
 
 /* ---------- 发音：有道词典真人发音（单词） ---------- */
-const TTS={scope:'gb',loop:true};
+const TTS={scope:'us',loop:true};
 let curBtn=null, repTimer=null, repeating=false, audioEl=null;
 
 function stopAll(){
@@ -8883,8 +8878,7 @@ function playWord(word, btn, acc){
   curBtn=btn; btn.classList.add('playing'); repeating=TTS.loop;
   const go=()=>{
     if(curBtn!==btn) return;
-    const actual = acc || TTS.scope;
-    const type = (actual==='gb') ? 1 : 2;
+    const type = 2; // 仅美音
     const url = 'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(word)+'&type='+type;
     const au = new Audio(url);
     audioEl = au;
@@ -8923,12 +8917,6 @@ function wrapWords(el){
     if(hidden){ bar.removeAttribute('hidden'); } else { bar.setAttribute('hidden',''); }
     btn.classList.toggle('on',hidden);
   });
-  document.querySelectorAll('#ttsbar .tscope').forEach(b=>{
-    b.addEventListener('click',()=>{
-      document.querySelectorAll('#ttsbar .tscope').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on'); TTS.scope=b.dataset.s; stopAll();
-    });
-  });
   const lp=document.getElementById('ttsLoop');
   if(lp) lp.addEventListener('click',()=>{ TTS.loop=!TTS.loop; lp.textContent='循环：'+(TTS.loop?'开':'关'); lp.classList.toggle('on',TTS.loop); if(!TTS.loop) repeating=false; });
 })();
@@ -8959,7 +8947,7 @@ function buildStruct(d){
   const T='\t';
   const L=[];
   // 1) 单词  音标
-  L.push(d.word + '  ' + (d.ipaUS ? '英 '+d.ipa+'  美 '+d.ipaUS : d.ipa));
+  L.push(d.word + '  ' + (d.ipaUS || d.ipa));
   // 2..) 词性  释义（逐条）
   d.defs.forEach(x=> L.push(x.pos + (x.trans?'  '+x.trans:'') + '  ' + x.zh));
   // 语块  词性  释义
@@ -8967,7 +8955,7 @@ function buildStruct(d){
   // 近义/反义：两行制 —— 第1行: 符号 词 音标 词性 释义；第2行: 差异说明
   d.relations.forEach(r=>{
     L.push('');                                                  // 空行
-    L.push(r.sym + ' ' + r.word + '  ' + (r.ipaUS ? '英 '+r.ipa+' 美 '+r.ipaUS : r.ipa) + '  ' + r.pos + '  ' + (r.zh||''));
+    L.push(r.sym + ' ' + r.word + '  ' + (r.ipaUS || r.ipa) + '  ' + r.pos + '  ' + (r.zh||''));
     L.push(r.diff);                                              // 差异说明
   });
   // 同台对比（若有）
@@ -9194,23 +9182,21 @@ function renderMeaning(){
 }
 
 function spk(word, acc){
-  const t = acc==='us' ? '美音发音' : (acc==='gb' ? '英音发音' : '点击发音');
+  const t = '美音发音';
   return '<button class="spk" title="'+t+'" data-spk="'+esc(word)+'"'+(acc?' data-acc="'+acc+'"':'')+'>'+SVG_SPK+'</button>';
 }
 
-/* 词头：英 / 美 两个音标，各带各的喇叭 */
+/* 词头：仅美音，单个音标 + 喇叭 */
 function ipaPair(word, gb, us){
+  const ipa = us || gb;
   let h='';
-  if(gb) h+='<span class="ipa-grp"><span class="ipa-tag gb">英</span><span class="ipa">'+esc(gb)+'</span>'+spk(word,'gb')+'</span>';
-  if(us) h+='<span class="ipa-grp"><span class="ipa-tag us">美</span><span class="ipa">'+esc(us)+'</span>'+spk(word,'us')+'</span>';
-  if(!gb && !us) h+=spk(word);
+  if(ipa) h+='<span class="ipa-grp"><span class="ipa">'+esc(ipa)+'</span>'+spk(word,'us')+'</span>';
+  else h+=spk(word,'us');
   return h;
 }
-/* 近反义词：ipaUS 有就一起显示 */
+/* 近反义词：仅美音 */
 function relIpa(r){
-  let h='<span class="rel-ipa gb"><span class="rt">英</span>'+esc(r.ipa)+'</span>'+spk(r.word,'gb');
-  if(r.ipaUS) h+='<span class="rel-ipa us"><span class="rt">美</span>'+esc(r.ipaUS)+'</span>'+spk(r.word,'us');
-  return h;
+  return '<span class="rel-ipa us">'+esc(r.ipaUS || r.ipa)+'</span>'+spk(r.word,'us');
 }
 
 function renderGrammar(g){
