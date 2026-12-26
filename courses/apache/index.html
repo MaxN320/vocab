@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apache 笔记｜原理版与服务版</title>
+<meta name="description" content="Apache 网站部署、虚拟主机、目录权限、HTTPS、PHP 与排障。按原理版和服务版选读 ChatGPT、Claude 四篇笔记。">
+<script>(()=>{
+ const root=document.documentElement;
+ let tone=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ try{const t=localStorage.getItem('course-apache-theme');if(t==='light'||t==='dark')tone=t}catch{}
+ root.dataset.theme=tone;
+ document.addEventListener('DOMContentLoaded',()=>{
+   const b=document.querySelector('button.tone');
+   const label=()=>{b.textContent=root.dataset.theme==='dark'?'日间':'夜间'};
+   label();b.addEventListener('click',()=>{
+      root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';label();
+      try{localStorage.setItem('course-apache-theme',root.dataset.theme)}catch{}
+   });
+ });
+})();</script>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--surface:#fffefa;--ink:#1c302e;--muted:#526561;--line:#cfd9d3;--teal:#106457;--wash:#e8f2ed;--rust:#9a401f;--warn:#fbefe4;--mark:#f9e5a5;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--height:56px;--gutter:clamp(16px,4vw,44px)}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#15211f;--surface:#1b2a27;--ink:#edf3eb;--muted:#b3c7c0;--line:#3a514c;--teal:#8bdac5;--wash:#203b35;--rust:#ffb390;--warn:#3c2c24;--mark:#574826}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--height) + 18px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.82 var(--sans)}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+button,summary{cursor:pointer}button{appearance:none;background:transparent;font:inherit;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+::selection{background:#d4a73861}
+.shell{max-width:1160px;width:calc(100% - var(--gutter) * 2);margin:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar,.controls,.back,.recall{display:flex;align-items:center;gap:clamp(6px,2vw,16px)}
+.bar{height:var(--height);justify-content:space-between;font-size:14px;line-height:1.4}
+.bar a{min-height:44px}.back{font-weight:600;color:var(--teal)}
+.bar button:hover,.bar a:hover,footer a:hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.edition{color:var(--teal);font:600 14px/1.55 var(--mono)}
+@media(max-width:360px){.bar{font-size:13px}.controls{gap:3px}.recall{justify-content:center;min-width:40px}}
+
+.shell{max-width:860px}
+.library{padding:clamp(32px,6.5vh,76px) 0 70px}
+.library h1{font:700 clamp(31px,5vw,46px)/1.25 var(--serif);margin:8px 0 0;letter-spacing:-.03em}
+.library section{margin-top:clamp(28px,5vh,48px)}
+.library h2{font-size:18px;margin:0;border-bottom:2px solid var(--teal);padding:0 0 9px;color:var(--teal)}
+.entry{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 24px;border-bottom:1px solid var(--line)}
+.entry>a:first-child{display:grid;grid-template-columns:80px 1fr 18px;align-items:baseline;gap:4px 10px;padding:19px 0;line-height:1.55}
+.author{font:600 14px var(--mono);color:var(--teal)}
+.itemtitle{font-size:17px;font-weight:700;text-wrap:pretty}
+.desc{grid-column:2/-1;font-size:14px;color:var(--muted);line-height:1.75}
+.arr{font:18px var(--sans);color:var(--teal)}
+.quick{font-size:14px;white-space:nowrap;color:var(--rust);display:flex;align-items:center;min-height:44px}
+.entry>a:hover .itemtitle,.quick:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){
+ .library{padding-top:28px}.entry{position:relative;display:block}.entry>a:first-child{display:grid;grid-template-columns:1fr 20px;padding:8px 0 14px;gap:3px 6px}
+ .entry .author{grid-column:1/-1;line-height:34px;max-width:50%}.desc{grid-column:1/-1;font-size:14px}.quick{position:absolute;top:3px;right:0;font-size:13px}
+ .library h2{font-size:17px;padding-bottom:6px}.library section{margin-top:26px}.itemtitle{font-size:16px}
+}
+</style></head>
+<body><header class="top"><div class="bar shell"><a class="back" href="../../index.html">← 网站首页</a><button class="tone" type="button">夜间</button></div></header>
+<main class="library shell"><div class="edition">Linux 运维　/　Web 服务</div><h1>Apache 笔记</h1>
+<section><h2>原理版</h2>
+<div class="entry"><a href="chatgpt-principles.html"><span class="author">ChatGPT</span><span class="itemtitle">第14天｜Apache 网站部署与排障</span><span class="arr" aria-hidden="true">↗</span><span class="desc">配置何时生效、域名如何选站，以及 403 和 404 怎么查。</span></a><a class="quick" href="chatgpt-principles.html#recall">主动回忆 · 8 题</a></div>
+<div class="entry"><a href="claude-principles.html"><span class="author">Claude</span><span class="itemtitle">第14天 Apache 服务</span><span class="arr" aria-hidden="true">↗</span><span class="desc">沿请求路径看权限、HTTPS 和 PHP-FPM，附 WordPress 实验与课件勘误。</span></a><a class="quick" href="claude-principles.html#recall">主动回忆 · 8 题</a></div>
+</section>
+<section><h2>服务版</h2>
+<div class="entry"><a href="chatgpt-service.html"><span class="author">ChatGPT</span><span class="itemtitle">Apache 服务｜从一个首页到三个独立网站</span><span class="arr" aria-hidden="true">↗</span><span class="desc">保留原站，让三个域名共用 81 端口，再用访问日志逐站验收。</span></a><a class="quick" href="chatgpt-service.html#recall">主动回忆 · 7 题</a></div>
+<div class="entry"><a href="claude-service.html"><span class="author">Claude</span><span class="itemtitle">Apache 服务（短版）</span><span class="arr" aria-hidden="true">↗</span><span class="desc">用配置表和故障表速查多站点、目录权限、HTTPS 与 PHP。</span></a><a class="quick" href="claude-service.html#recall">主动回忆 · 6 题</a></div>
+</section>
+</main></body></html>

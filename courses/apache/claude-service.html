@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apache 服务（短版） ｜ Claude · 服务版</title>
+<script>(()=>{
+ const root=document.documentElement;
+ let tone=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ try{const t=localStorage.getItem('course-apache-theme');if(t==='light'||t==='dark')tone=t}catch{}
+ root.dataset.theme=tone;
+ document.addEventListener('DOMContentLoaded',()=>{
+   const b=document.querySelector('button.tone');
+   const label=()=>{b.textContent=root.dataset.theme==='dark'?'日间':'夜间'};
+   label();b.addEventListener('click',()=>{
+      root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';label();
+      try{localStorage.setItem('course-apache-theme',root.dataset.theme)}catch{}
+   });
+ });
+})();</script>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--surface:#fffefa;--ink:#1c302e;--muted:#526561;--line:#cfd9d3;--teal:#106457;--wash:#e8f2ed;--rust:#9a401f;--warn:#fbefe4;--mark:#f9e5a5;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--height:56px;--gutter:clamp(16px,4vw,44px)}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#15211f;--surface:#1b2a27;--ink:#edf3eb;--muted:#b3c7c0;--line:#3a514c;--teal:#8bdac5;--wash:#203b35;--rust:#ffb390;--warn:#3c2c24;--mark:#574826}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--height) + 18px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.82 var(--sans)}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+button,summary{cursor:pointer}button{appearance:none;background:transparent;font:inherit;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+::selection{background:#d4a73861}
+.shell{max-width:1160px;width:calc(100% - var(--gutter) * 2);margin:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar,.controls,.back,.recall{display:flex;align-items:center;gap:clamp(6px,2vw,16px)}
+.bar{height:var(--height);justify-content:space-between;font-size:14px;line-height:1.4}
+.bar a{min-height:44px}.back{font-weight:600;color:var(--teal)}
+.bar button:hover,.bar a:hover,footer a:hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.edition{color:var(--teal);font:600 14px/1.55 var(--mono)}
+@media(max-width:360px){.bar{font-size:13px}.controls{gap:3px}.recall{justify-content:center;min-width:40px}}
+/* READER */
+.progress{position:absolute;bottom:-1px;width:100%;height:2px;transform-origin:left center;transform:scaleX(0);background:var(--teal)}
+.reader{display:grid;grid-template-columns:clamp(230px,23vw,272px) minmax(0,1fr);gap:clamp(40px,5.3vw,78px);align-items:start;padding:38px 0 66px}
+.reading{min-width:0;max-width:812px;overflow-wrap:anywhere}
+#guide{position:sticky;top:calc(var(--height) + 24px);background:var(--paper);max-height:calc(100vh - var(--height) - 44px);display:flex;flex-direction:column;font-size:14px}
+.navhead{font-weight:700;display:flex;justify-content:space-between;align-items:center;color:var(--teal);padding:0 4px 9px;border-bottom:1px solid var(--line)}
+.chapterlist{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:7px 8px 14px 0}
+.chapterlist a{display:block;padding:7px 6px;line-height:1.55;border-radius:5px;overflow-wrap:anywhere}
+.chapterlist a:focus-visible{outline-offset:-2px}.chapterlist .h2{font-weight:600;margin-top:5px}
+.chapterlist .h3,.chapterlist .h4{font-size:13px;color:var(--muted);padding:5px 5px 5px 20px}.chapterlist .h4{padding-left:32px}
+.chapterlist a:hover,.chapterlist a[aria-current]{color:var(--teal);background:var(--wash)}
+.showtoc,.dismiss{display:none}
+article{line-height:1.9;font-size:16.5px;letter-spacing:.006em}
+article h1,article h2,article h3,article h4{color:var(--ink);text-wrap:pretty;letter-spacing:0;line-height:1.46;margin:0}
+article h1{font:700 clamp(26px,3.1vw,36px)/1.4 var(--serif);text-wrap:balance;margin:8px 0 22px;letter-spacing:-.02em}
+article h2{margin:50px 0 16px;padding-top:19px;border-top:1px solid var(--line);font-size:clamp(22px,2.2vw,26px);color:var(--teal)}
+h1+h2{margin-top:26px}
+article h3{margin:34px 0 13px;font-size:20px}
+article h4{font-size:17px;margin:25px 0 10px}
+article p,article ul,article ol{margin:12px 0}article ul,article ol{padding-left:1.5em}article li{margin:.38em 0}
+article li::marker,article strong{color:var(--teal)}
+article a,.ref a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+article a:hover{color:var(--rust)}article hr{border:none;height:0;margin:0}
+article mark{color:inherit;background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+article :not(pre)>code{font:.89em/1.55 var(--mono);background:var(--wash);color:var(--teal);padding:2px 4px;border-radius:4px;box-decoration-break:slice;-webkit-box-decoration-break:slice;letter-spacing:0;overflow-wrap:anywhere}
+.ref{font-size:14px;color:var(--muted);margin-top:28px}footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--teal);font-size:14px}footer a{display:flex;align-items:center;min-height:44px}
+/* 提示、折叠答案 */
+.callout{margin:20px 0;background:var(--wash);padding:15px 19px;border-radius:9px;font-size:15.5px;line-height:1.8}
+.callout>:first-child{margin-top:0}.callout>:last-child,.callout>ul>li:last-child{margin-bottom:0}.callout p,.callout ul,.callout ol{margin-top:6px}
+.call-title{color:var(--teal);font-weight:650;text-wrap:pretty}.callout :not(pre)>code{background:var(--surface)}
+.danger,.warning,.bug{background:var(--warn)}.danger>.call-title,.warning>.call-title,.bug>.call-title{color:var(--rust)}
+.callout.question{border-top:1px solid var(--line);background:transparent;padding:20px 0 12px;border-radius:0;margin:0;counter-increment:problem}
+article{counter-reset:problem}h2+.question,h3+.question{border-top:0;padding-top:4px}.question>.call-title{font-size:17px;line-height:1.75;color:var(--ink)}
+.question>.call-title:before{content:'Q' counter(problem,decimal-leading-zero);font:600 14px var(--mono);margin-right:10px;color:var(--teal)}
+.callout[open]>.call-title{margin-bottom:8px}.callout.success,.callout.faq{padding:0 14px;margin:12px 0 5px}.callout[open]{padding-bottom:14px}
+summary{display:list-item;min-height:44px;line-height:1.6;padding:10px 0;font-size:15px}summary::marker{color:var(--teal)}
+/* 表格 */
+.sheet{width:100%;margin:20px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.72;letter-spacing:0}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal;border-bottom:1px solid var(--line)}
+th{background:var(--wash);color:var(--teal);font-weight:650}th:first-child{border-top-left-radius:8px}th:last-child{border-top-right-radius:8px}
+td+td,th+th{border-left:1px solid var(--line)}tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{font-weight:600}tbody tr:hover{background:var(--wash)}
+.sheet :not(pre)>code{padding:0 1px;background:none;font-size:.92em}
+.cols-2 th:first-child{width:29%}.cols-3 th:first-child{width:23%}
+@media(min-width:741px){.cols-4 td,.cols-4 th,.cols-5 td,.cols-5 th{padding:10px 8px}}
+@media(max-width:740px){
+ .sheet{position:relative;margin:16px 0}
+ .sheet:not(.cols-2) :is(table,tbody,tr){display:block}
+ .sheet:not(.cols-2) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ .sheet:not(.cols-2) tr+tr{border-top:1px solid var(--line)}
+ .sheet:not(.cols-2) td{display:block;border:0;padding:6px 12px}
+ .sheet:not(.cols-2) td:first-child{background:var(--wash);color:var(--teal);padding:9px 12px}
+ .sheet:not(.cols-2) td:last-child{padding-bottom:14px}
+ .sheet:not(.cols-2) td:before{content:attr(data-col) '：';color:var(--muted);font-size:13px;font-weight:600}
+ .sheet:not(.cols-2) tr:first-child td:first-child{border-radius:8px 8px 0 0}
+ .cols-2 td,.cols-2 th{padding:8px}.cols-2 th:first-child{width:32%}
+}
+/* 命令与图解 */
+.listing,.flow,#viewer{color-scheme:dark;background:#142426;color:#ebf6f3;letter-spacing:0;--teal:#91dbbf}
+.listing,.flow{margin:20px 0 23px;border:1px solid #314948;border-radius:10px}
+.tools,.figbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 9px 0 16px;min-height:44px;border-bottom:1px solid #345054;color:#cadee0;font-size:13px;line-height:1.5}
+.tools>span{font-weight:600}.listing .tools>span{font:600 13px/1.5 var(--mono)}
+.tools button,.figbar button{padding:0 7px;color:#96e7cf;font-size:14px;white-space:nowrap}.tools button:hover,.figbar button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.tools .done{color:#fdce8b}
+pre{display:block;min-width:0;margin:0;white-space:pre;overflow:auto;padding:15px 17px 19px;line-height:1.7;font:14px/1.76 var(--mono);tab-size:4;scrollbar-color:#53706e transparent}
+pre>code{font:inherit;color:inherit;letter-spacing:0}
+.listing :is(.c,.c1,.cm,.cs,.ch,.cpf){color:#aac2be}.listing :is(.s,.s1,.s2,.sh,.si,.sr,.sx,.sa,.sd,.sc){color:#e9d6a0}.listing :is(.k,.kc,.kd,.kn,.kp,.kr,.nt,.ow){color:#9ae4cf}.listing :is(.nb,.nf,.nc,.na,.nn,.nv,.vg,.vi,.bp,.vc){color:#a8d4ff}.listing :is(.m,.mi,.mh,.mo,.mf,.o){color:#ffb697}
+.flow{--graph:#122225}.canvas,.viewport{background-color:#122225;background-image:radial-gradient(#294041 .7px,transparent .8px);background-size:19px 19px}
+.canvas{cursor:zoom-in;padding:8px 0}.canvas svg,.viewport svg{display:block;margin:auto;height:auto;max-width:100%;font:16px/1.3 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:normal}
+.map .node .label-container,.map .node>path,.map .node>polygon{fill:#193d39;stroke:#79d3b8;stroke-width:1.6px}
+.map .node>polygon,.map .node .label-container polygon,.map .node polygon{fill:#443622;stroke:#f2c67d;stroke-width:1.6px}
+.map .node text{text-anchor:middle;fill:#f1fbf9}.map .edgeLabel .background{fill:#122225}.map .edgeLabel text{fill:#cddfdf}.map text{white-space:pre}
+.map .flowchart-link{fill:none;stroke:#99b9b6;stroke-width:1.7px}.map .arrowMarkerPath{stroke:#a1c5c0;fill:#a1c5c0}.map .edge-pattern-dotted{stroke-dasharray:5 4;stroke:#ffbc8e}
+.source{border-top:1px solid #345054}.source summary{font:13px/1.8 var(--mono);padding:10px 16px;color:#c1d4d1}
+#viewer{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;margin:0}
+#viewer[open]{display:flex;flex-direction:column}body:has(dialog[open]){overflow:hidden}
+.figbar{padding:6px 8px 6px 16px;min-height:56px;flex-shrink:0}.figbar>div{display:flex}.figbar button{font-size:15px}.figbar #minus,.figbar #plus{font-size:20px}
+.viewport{overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}.viewport svg{max-width:none;max-height:none}
+@media(max-width:959px){
+ .reader{display:block;max-width:770px;padding-top:28px}.showtoc,.dismiss{display:block}.showtoc{font-weight:600;color:var(--teal)}
+ #guide{position:fixed;z-index:4;top:calc(var(--height) + 1px);right:0;left:auto;bottom:0;width:min(92%,400px);display:none;padding:8px 14px 10px 16px;max-height:none;box-shadow:-5px 12px 28px #09211e1f;border-left:1px solid var(--line)}
+ #guide.open{display:flex}.navhead{padding-bottom:4px}.chapterlist{padding-right:0}.chapterlist a,.chapterlist a.h3,.chapterlist a.h4{min-height:44px;line-height:1.65;padding-top:10px;padding-bottom:10px;font-size:14px}
+}
+@media(max-width:580px){
+ .reader{padding:22px 0 54px}article{font-size:16px;line-height:1.84}article h1{margin-top:8px;font-size:clamp(24px,6.5vw,29px)}article h2{margin-top:32px;font-size:21px;padding-top:14px}article h3{font-size:18px;margin-top:25px}
+ .callout{font-size:15px;padding:12px 14px}.question>.call-title{font-size:16px}.callout.success{padding-left:12px;padding-right:12px}
+ .edition{font-size:13px}pre{font-size:13px;padding:13px 12px 16px}.tools{padding-left:12px}.figbar{padding:6px 5px 6px 11px}.figbar button{padding:0 4px}.figbar>span{font-size:13px}
+}
+@media print{
+ :root,:root[data-theme="dark"]{color-scheme:light;--ink:#111;--paper:white;--muted:#222;--teal:#145547;--line:#ccc;--surface:white;--warn:#fff8f0;--rust:#78320e;--wash:#eee}
+ .reader,.reading{display:block;max-width:none;width:100%;padding:0}.top,#guide,.tools>button,.source,footer,dialog{display:none!important}
+ .listing,.flow{print-color-adjust:exact;break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}.canvas svg{max-height:84vh}article h2,article h3{break-after:avoid}tr,.callout{break-inside:avoid}
+}
+</style></head>
+<body><header class="top"><div class="bar shell"><a class="back" href="index.html">← Apache 笔记</a><div class="controls"><a class="recall" href="#recall">自测</a><button class="tone" type="button">夜间</button><button class="showtoc" type="button" aria-expanded="false" aria-controls="guide">目录</button></div></div><div class="progress" aria-hidden="true"></div></header>
+<main class="shell reader">
+<nav id="guide" aria-label="本篇目录"><div class="navhead"><a href="#start">本篇目录</a><button type="button" class="dismiss">关闭</button></div><div class="chapterlist"><a class="h2" href="#s1">1. 简介</a>
+<a class="h2" href="#s2">2. 工作原理</a>
+<a class="h2" href="#s3">3. 环境与部署</a>
+<a class="h3" href="#s3-1">实验环境</a>
+<a class="h3" href="#s3-2">安装与启动</a>
+<a class="h3" href="#s3-3">速览表</a>
+<a class="h2" href="#s4">4. 核心配置</a>
+<a class="h3" href="#s4-1">会动手改的 10 个选项</a>
+<a class="h3" href="#s4-2">改配置的固定流程</a>
+<a class="h2" href="#s5">5. 常用场景</a>
+<a class="h3" href="#s5-1">5.1 一台服务器放多个网站</a>
+<a class="h3" href="#s5-2">5.2 限制某个目录谁能看</a>
+<a class="h3" href="#s5-3">5.3 上 HTTPS，并把 HTTP 跳过去</a>
+<a class="h3" href="#s5-4">5.4 让 Apache 运行 PHP 网站</a>
+<a class="h2" href="#s6">6. 故障排查</a>
+<a class="h2" href="#s7">7. 边缘知识速查</a>
+<a class="h2" href="#recall">8. 主动回忆与迁移</a></div></nav>
+<div class="reading"><div class="edition">Claude · 服务版</div><article><h1 id="start">Apache 服务（短版）</h1>
+<div class="callout info"><div class="call-title">说明</div>
+<p>命令默认在 Ubuntu <code>10.0.0.13</code> 上用 root 执行。【补充】= 课件没讲但必须知道，【课件有误】= 已改正。<br>
+WordPress 完整安装、自建 CA、课件勘误在长版里查：<a href="claude-principles.html">第14天 Apache 服务</a></p>
+</div>
+<h2 id="s1">1. 简介</h2>
+<ul>
+<li><strong>解决什么</strong>：守着 80 / 443 端口，把服务器上的网页交给浏览器。公司官网、内部站点、PHP 网站都用得到。</li>
+<li><strong>优劣</strong>：功能模块多、老项目用得多；大量并发访问静态文件时，比 Nginx 更耗资源。</li>
+<li><strong>先要会</strong>：<mark>systemctl 启停服务</mark>、<mark>端口监听</mark>、<mark>软链接</mark>、<mark>文件属主和权限</mark>。</li>
+<li><strong>知道大概</strong>：hosts 解析、证书和私钥。</li>
+</ul>
+<hr>
+<h2 id="s2">2. 工作原理</h2>
+<figure class="flow"><figcaption class="tools"><span>从客户端到响应</span><button type="button" class="zoom">放大查看</button></figcaption>
+<div class="canvas"><svg id="graph7" width="647.6875" xmlns="http://www.w3.org/2000/svg" class="map" height="1147.9998779296875" viewBox="-10 -8 647.6875 1147.9998779296875" role="img" aria-label="从客户端到响应" aria-roledescription="flowchart-v2"><g>
+<marker id="graph7_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker>
+<marker id="graph7_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker>
+<marker id="graph7_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker>
+<marker id="graph7_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker>
+<marker id="graph7_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker>
+<marker id="graph7_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker>
+<g class="root">
+<g class="clusters"></g>
+<g class="edgePaths">
+<path d="M267.82,51.663L247.337,60.052C226.853,68.442,185.885,85.221,165.402,100.61C144.918,116,144.918,130,144.918,137L144.918,144" id="graph7-L_C_L_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M118.503,213.6L112.328,221.267C106.154,228.933,93.806,244.267,87.631,263.6C81.457,282.933,81.457,306.267,81.457,329.6C81.457,352.933,81.457,376.267,87.213,395.081C92.969,413.895,104.482,428.19,110.238,435.337L115.994,442.485" id="graph7-L_L_V_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M194.723,193.518L237.853,204.532C280.984,215.545,367.246,237.573,410.377,255.586C453.507,273.6,453.507,287.6,453.507,294.6L453.507,301.6" id="graph7-L_L_S_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M453.507,353.6L453.507,361.267C453.507,368.933,453.507,384.267,422.762,399.784C392.017,415.302,330.527,431.004,299.782,438.855L269.037,446.706" id="graph7-L_S_V_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M181.094,511.2L189.549,518.867C198.005,526.533,214.917,541.867,223.372,556.533C231.828,571.2,231.828,585.2,231.828,592.2L231.828,599.2" id="graph7-L_V_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M108.742,511.2L100.286,518.867C91.831,526.533,74.919,541.867,66.464,562.667C58.008,583.467,58.008,609.733,58.008,636C58.008,662.267,58.008,688.533,58.008,714.8C58.008,741.067,58.008,767.333,58.008,793.6C58.008,819.867,58.008,846.133,58.008,870.933C58.008,895.733,58.008,919.067,58.008,942.4C58.008,965.733,58.008,989.067,84.476,1009.865C110.944,1030.664,163.879,1048.928,190.347,1058.06L216.815,1067.192" id="graph7-L_V_O_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M231.828,668.8L231.828,676.467C231.828,684.133,231.828,699.467,231.828,714.133C231.828,728.8,231.828,742.8,231.828,749.8L231.828,756.8" id="graph7-L_P_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M231.828,826.4L231.828,834.067C231.828,841.733,231.828,857.067,231.828,871.733C231.828,886.4,231.828,900.4,231.828,907.4L231.828,914.4" id="graph7-L_A_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M319.994,826.4L340.602,834.067C361.209,841.733,402.425,857.067,423.033,871.733C443.641,886.4,443.641,900.4,443.641,907.4L443.641,914.4" id="graph7-L_A_H_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M178.627,826.4L166.192,834.067C153.757,841.733,128.886,857.067,116.451,876.4C104.016,895.733,104.016,919.067,104.016,942.4C104.016,965.733,104.016,989.067,122.834,1008.864C141.652,1028.661,179.288,1044.922,198.106,1053.052L216.924,1061.182" id="graph7-L_A_O_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M231.828,966.4L231.828,974.067C231.828,981.733,231.828,997.067,236.758,1011.852C241.688,1026.637,251.548,1040.874,256.478,1047.993L261.408,1055.112" id="graph7-L_F_O_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M443.641,966.4L443.641,974.067C443.641,981.733,443.641,997.067,428.938,1012.101C414.236,1027.136,384.832,1041.872,370.129,1049.24L355.427,1056.608" id="graph7-L_H_O_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path>
+<path d="M352.206,1073.148L389.113,1063.023C426.02,1052.899,499.834,1032.649,536.741,1010.858C573.648,989.067,573.648,965.733,573.648,942.4C573.648,919.067,573.648,895.733,573.648,870.933C573.648,846.133,573.648,819.867,573.648,793.6C573.648,767.333,573.648,741.067,573.648,714.8C573.648,688.533,573.648,662.267,573.648,636C573.648,609.733,573.648,583.467,573.648,557.2C573.648,530.933,573.648,504.667,573.648,478.4C573.648,452.133,573.648,425.867,573.648,401.067C573.648,376.267,573.648,352.933,573.648,329.6C573.648,306.267,573.648,282.933,573.648,258.133C573.648,233.333,573.648,207.067,573.648,180.8C573.648,154.533,573.648,128.267,539.323,105.814C504.998,83.361,436.347,64.722,402.022,55.402L367.696,46.083" id="graph7-L_O_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#graph7_flowchart-v2-pointEnd)"></path></g>
+<g class="edgeLabels">
+<g class="edgeLabel" transform="translate(144.91796875, 102)">
+<g class="label" transform="translate(-34.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="68.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">发起请求</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(81.45703125, 329.5999984741211)">
+<g class="label" transform="translate(-34.8828125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="69.765625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">80：明文</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(453.5074272155762, 259.5999984741211)">
+<g class="label" transform="translate(-63.3203125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="126.640625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">443：先加密握手</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(453.5074272155762, 399.5999984741211)">
+<g class="label" transform="translate(-50.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="100.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">解密后的请求</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(231.828125, 557.1999969482422)">
+<g class="label" transform="translate(-74.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="148.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">按域名选中一个网站</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(58.0078125, 793.5999946594238)">
+<g class="label" transform="translate(-50.0078125, -22.799999237060547)"><g><rect class="background" style="" x="-2" y="-5" width="100.015625" height="45.599998474121094"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">配了跳转：</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">直接给新网址</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(231.828125, 714.7999954223633)">
+<g class="label" transform="translate(-66.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="132.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">网址换成磁盘路径</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(231.828125, 872.3999938964844)">
+<g class="label" transform="translate(-58.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="116.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">放行，普通文件</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(443.640625, 872.3999938964844)">
+<g class="label" transform="translate(-60.8046875, -14)"><g><rect class="background" style="" x="-2" y="-5" width="121.609375" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">放行，.php</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 结尾</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(104.015625, 942.3999938964844)">
+<g class="label" transform="translate(-26.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="52.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">不放行</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(231.828125, 1012.3999938964844)">
+<g class="label" transform="translate(-34.0078125, -14)"><g><rect class="background" style="" x="-2" y="-5" width="68.015625" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">文件内容</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(443.640625, 1012.3999938964844)">
+<g class="label" transform="translate(-49.41184997558594, -14)"><g><rect class="background" style="" x="-2" y="-5" width="98.82369995117188" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">算好的</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> HTML</tspan></tspan></text></g></g></g>
+<g class="edgeLabel" transform="translate(573.6484375, 557.1999969482422)">
+<g class="label" transform="translate(-50.0390625, -14)"><g><rect class="background" style="" x="-2" y="-5" width="100.078125" height="28"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">状态码</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 内容</tspan></tspan></text></g></g></g></g>
+<g class="nodes">
+<g class="node default" id="graph7-flowchart-C-0" transform="translate(315.828125, 32)"><rect class="basic label-container" style="" x="-48.0078125" y="-24" width="96.015625" height="48" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -12)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">客户端</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-L-1" transform="translate(144.91796875, 180.79999923706055)"><rect class="basic label-container" style="" x="-49.8046875" y="-32.79999923706055" width="99.609375" height="65.5999984741211" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -20.799999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">①</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 端口</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Listen</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-S-2" transform="translate(453.5074272155762, 329.5999984741211)"><rect class="basic label-container" style="" x="-64.0390625" y="-24" width="128.078125" height="48" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -12)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">证书</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 私钥</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-V-3" transform="translate(144.91796875, 478.39999771118164)"><rect class="basic label-container" style="" x="-120.24295806884766" y="-32.79999923706055" width="240.4859161376953" height="65.5999984741211" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -20.799999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">②</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 选网站</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">VirtualHost</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ServerName</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-P-4" transform="translate(231.828125, 635.9999961853027)"><rect class="basic label-container" style="" x="-80.578125" y="-32.79999923706055" width="161.15625" height="65.5999984741211" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -20.799999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">③</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 找路径</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">DocumentRoot</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-A-5" transform="translate(231.828125, 793.5999946594238)"><rect class="basic label-container" style="" x="-95.38086700439453" y="-32.79999923706055" width="190.76173400878906" height="65.5999984741211" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -20.799999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">④</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 查权限</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Directory</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Require</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-F-6" transform="translate(231.828125, 942.3999938964844)"><rect class="basic label-container" style="" x="-73.8046875" y="-24" width="147.609375" height="48" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -12)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">⑤</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 读静态文件</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-H-7" transform="translate(443.640625, 942.3999938964844)"><rect class="basic label-container" style="" x="-102.0078125" y="-24" width="204.015625" height="48" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -12)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">⑤</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> PHP-FPM</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 运行代码</tspan></tspan></text></g></g></g>
+<g class="node default" id="graph7-flowchart-O-8" transform="translate(286.40098571777344, 1091.199993133545)"><rect class="basic label-container" style="" x="-65.8046875" y="-32.79999923706055" width="131.609375" height="65.5999984741211" rx="7"></rect>
+<g class="label" style="" transform="translate(0, -20.799999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">⑥</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 返回响应</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">写日志</tspan></tspan></text></g></g></g></g></g></g></svg></div>
+<details class="source"><summary>Mermaid 源码</summary><pre tabindex="0"><code>flowchart TD
+    C["客户端"]
+    L["① 端口&lt;br/&gt;Listen"]
+    S["证书 + 私钥"]
+    V["② 选网站&lt;br/&gt;VirtualHost + ServerName"]
+    P["③ 找路径&lt;br/&gt;DocumentRoot"]
+    A["④ 查权限&lt;br/&gt;Directory + Require"]
+    F["⑤ 读静态文件"]
+    H["⑤ PHP-FPM 运行代码"]
+    O["⑥ 返回响应&lt;br/&gt;写日志"]
+
+    C --&gt;|"发起请求"| L
+    L --&gt;|"80：明文"| V
+    L --&gt;|"443：先加密握手"| S
+    S --&gt;|"解密后的请求"| V
+    V --&gt;|"按域名选中一个网站"| P
+    V -.-&gt;|"配了跳转：直接给新网址"| O
+    P --&gt;|"网址换成磁盘路径"| A
+    A --&gt;|"放行，普通文件"| F
+    A --&gt;|"放行，.php 结尾"| H
+    A -.-&gt;|"不放行"| O
+    F --&gt;|"文件内容"| O
+    H --&gt;|"算好的 HTML"| O
+    O --&gt;|"状态码 + 内容"| C
+</code></pre></details></figure>
+<div class="sheet cols-2" role="region" aria-label="断在哪一步表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">断在哪一步</th>
+<th scope="col">用户会看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="断在哪一步">① 端口</td>
+<td data-col="用户会看到什么">拒绝连接，或一直转圈后超时</td>
+</tr>
+<tr><td data-col="断在哪一步">② 选网站</td>
+<td data-col="用户会看到什么">打开了，但是别的网站</td>
+</tr>
+<tr><td data-col="断在哪一步">③ 找路径</td>
+<td data-col="用户会看到什么">404</td>
+</tr>
+<tr><td data-col="断在哪一步">④ 查权限</td>
+<td data-col="用户会看到什么">403，或要求登录（401）</td>
+</tr>
+<tr><td data-col="断在哪一步">⑤ PHP-FPM</td>
+<td data-col="用户会看到什么">图片正常，PHP 页面 503</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout important"><div class="call-title">域名谁都不匹配时</div>
+<p>端口对上了、域名没对上，请求交给<strong>最先加载的网站</strong>。Ubuntu 按文件名排序，所以 <code>000-default.conf</code> 负责兜底。</p>
+</div>
+<hr>
+<h2 id="s3">3. 环境与部署</h2>
+<h3 id="s3-1">实验环境</h3>
+<div class="sheet cols-3" role="region" aria-label="主机表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">主机</th>
+<th scope="col">IP</th>
+<th scope="col">版本</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="主机"><code>ubuntu24-13</code>（主力）</td>
+<td data-col="IP"><code>10.0.0.13</code></td>
+<td data-col="版本">Ubuntu 24.04，Apache 2.4.58，PHP 8.3.6</td>
+</tr>
+<tr><td data-col="主机"><code>rocky10-12</code>（对照）</td>
+<td data-col="IP"><code>10.0.0.12</code></td>
+<td data-col="版本">httpd 2.4.63；系统是 9 还是 10【待核实】，用 <code>cat /etc/os-release</code> 看</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3-2">安装与启动</h3>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash"><span class="c1"># Ubuntu：装完自动启动</span>
+apt<span class="w"> </span>install<span class="w"> </span>apache2<span class="w"> </span>-y
+
+<span class="c1"># Rocky：要自己启动；课件直接关防火墙，这里改为只放行 web 端口【补充】</span>
+yum<span class="w"> </span>install<span class="w"> </span>httpd<span class="w"> </span>-y
+systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>httpd
+firewall-cmd<span class="w"> </span>--permanent<span class="w"> </span>--add-service<span class="o">=</span>http<span class="w"> </span>--add-service<span class="o">=</span>https
+firewall-cmd<span class="w"> </span>--reload
+</code></pre></div>
+<p>验证：<code>systemctl is-active apache2</code> 显示 <code>active</code>，再从<strong>另一台机器</strong>的浏览器打开 <code>http://10.0.0.13</code>。</p>
+<h3 id="s3-3">速览表</h3>
+<div class="sheet cols-3" role="region" aria-label="项目表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">项目</th>
+<th scope="col">Ubuntu</th>
+<th scope="col">Rocky</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="项目">包名 / 服务名</td>
+<td data-col="Ubuntu"><code>apache2</code></td>
+<td data-col="Rocky"><code>httpd</code></td>
+</tr>
+<tr><td data-col="项目">端口</td>
+<td data-col="Ubuntu">80，启用 ssl 后加 443</td>
+<td data-col="Rocky">同</td>
+</tr>
+<tr><td data-col="项目">运行用户</td>
+<td data-col="Ubuntu"><code>www-data</code></td>
+<td data-col="Rocky"><code>apache</code></td>
+</tr>
+<tr><td data-col="项目">主配置</td>
+<td data-col="Ubuntu"><code>/etc/apache2/apache2.conf</code></td>
+<td data-col="Rocky"><code>/etc/httpd/conf/httpd.conf</code></td>
+</tr>
+<tr><td data-col="项目">网站配置</td>
+<td data-col="Ubuntu"><code>sites-available/</code> 写，<code>sites-enabled/</code> 生效</td>
+<td data-col="Rocky"><code>/etc/httpd/conf.d/*.conf</code>，放进去就生效</td>
+</tr>
+<tr><td data-col="项目">网站文件</td>
+<td data-col="Ubuntu"><code>/var/www/html</code></td>
+<td data-col="Rocky"><code>/var/www/html</code></td>
+</tr>
+<tr><td data-col="项目">日志</td>
+<td data-col="Ubuntu"><code>/var/log/apache2/</code></td>
+<td data-col="Rocky"><code>/var/log/httpd/</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="s4">4. 核心配置</h2>
+<h3 id="s4-1">会动手改的 10 个选项</h3>
+<div class="sheet cols-4" role="region" aria-label="选项表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">选项</th>
+<th scope="col">作用</th>
+<th scope="col">默认值（Ubuntu）</th>
+<th scope="col">改错会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="选项"><code>Listen</code></td>
+<td data-col="作用">开哪个端口</td>
+<td data-col="默认值（Ubuntu）">80</td>
+<td data-col="改错会怎样">连不上；端口被占用则起不来</td>
+</tr>
+<tr><td data-col="选项"><code>&lt;VirtualHost *:80&gt;</code></td>
+<td data-col="作用">一段就是一个网站</td>
+<td data-col="默认值（Ubuntu）">只有 <code>000-default</code></td>
+<td data-col="改错会怎样">端口和 <code>Listen</code> 对不上就不生效</td>
+</tr>
+<tr><td data-col="选项"><code>ServerName</code></td>
+<td data-col="作用">这个网站认领的域名</td>
+<td data-col="默认值（Ubuntu）">没设</td>
+<td data-col="改错会怎样">用户看到别的网站</td>
+</tr>
+<tr><td data-col="选项"><code>DocumentRoot</code></td>
+<td data-col="作用">网站文件在哪</td>
+<td data-col="默认值（Ubuntu）"><code>/var/www/html</code></td>
+<td data-col="改错会怎样">404</td>
+</tr>
+<tr><td data-col="选项"><code>&lt;Directory 路径&gt;</code></td>
+<td data-col="作用">对哪个目录设权限</td>
+<td data-col="默认值（Ubuntu）"><code>/var/www/</code> 已放行</td>
+<td data-col="改错会怎样">路径写错，权限等于没设</td>
+</tr>
+<tr><td data-col="选项"><code>Require</code></td>
+<td data-col="作用">谁能访问</td>
+<td data-col="默认值（Ubuntu）">其他目录全部禁止</td>
+<td data-col="改错会怎样">403，或者不该看的人看到了</td>
+</tr>
+<tr><td data-col="选项"><code>Options</code></td>
+<td data-col="作用">目录功能，<code>-Indexes</code> 表示不列文件</td>
+<td data-col="默认值（Ubuntu）"><code>/var/www/</code> 会列出文件</td>
+<td data-col="改错会怎样">暴露目录里有什么文件</td>
+</tr>
+<tr><td data-col="选项"><code>DirectoryIndex</code></td>
+<td data-col="作用">默认首页文件名</td>
+<td data-col="默认值（Ubuntu）"><code>index.html</code> 等</td>
+<td data-col="改错会怎样">403，或列出目录</td>
+</tr>
+<tr><td data-col="选项"><code>ErrorLog</code> / <code>CustomLog</code></td>
+<td data-col="作用">日志写到哪</td>
+<td data-col="默认值（Ubuntu）"><code>/var/log/apache2/</code></td>
+<td data-col="改错会怎样">出故障时找不到记录</td>
+</tr>
+<tr><td data-col="选项"><code>Redirect</code></td>
+<td data-col="作用">跳到新网址</td>
+<td data-col="默认值（Ubuntu）">无；不写类型就是 302</td>
+<td data-col="改错会怎样">跳错地址，或循环跳转</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4-2">改配置的固定流程</h3>
+<div class="callout danger"><div class="call-title">线上用 reload，不要顺手 restart【补充】</div>
+<p>配置有错时，<code>reload</code> 会拒绝执行，网站照常；<code>restart</code> 会先停掉再启动失败，网站中断。只有加载新模块、换工作模式时才 restart。</p>
+</div>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">cp<span class="w"> </span>/etc/apache2/sites-available/web1.conf<span class="o">{</span>,.bak<span class="o">}</span><span class="w">    </span><span class="c1"># 1 备份</span>
+vim<span class="w"> </span>/etc/apache2/sites-available/web1.conf<span class="w">          </span><span class="c1"># 2 修改</span>
+apachectl<span class="w"> </span>-t<span class="w">                                        </span><span class="c1"># 3 必须看到 Syntax OK</span>
+systemctl<span class="w"> </span>reload<span class="w"> </span>apache2<span class="w">                            </span><span class="c1"># 4 生效</span>
+apachectl<span class="w"> </span>-S<span class="w">                                        </span><span class="c1"># 5 看哪些网站真的生效了【补充】</span>
+curl<span class="w"> </span>-I<span class="w"> </span>www.web1.com<span class="w">                                </span><span class="c1"># 6 验证</span>
+<span class="c1"># 撤销：把 .bak 拷回去，重复 3～6</span>
+</code></pre></div>
+<p>启用和停用【补充】（Rocky 没有这组命令）：</p>
+<div class="sheet cols-2" role="region" aria-label="我要表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">我要</th>
+<th scope="col">命令</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="我要">启用 / 停用网站</td>
+<td data-col="命令"><code>a2ensite web1</code> / <code>a2dissite web1</code></td>
+</tr>
+<tr><td data-col="我要">启用 / 停用模块</td>
+<td data-col="命令"><code>a2enmod ssl</code> / <code>a2dismod ssl</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout bug"><div class="call-title">【课件有误】不要对 <code>sites-enabled/</code> 里的文件用 <code>sed -i</code></div>
+<p>它会把软链接变成普通文件，以后改 <code>sites-available/</code> 里的原件就不生效了。永远改原件。</p>
+</div>
+<hr>
+<h2 id="s5">5. 常用场景</h2>
+<h3 id="s5-1">5.1 一台服务器放多个网站</h3>
+<p><strong>需求</strong>：两个域名，同一个 IP 和端口，看到不同内容。</p>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">mkdir<span class="w"> </span>-p<span class="w"> </span>/data/server/apache/web<span class="o">{</span><span class="m">1</span>,2<span class="o">}</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;web1 page&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/data/server/apache/web1/index.html
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;web2 page&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/data/server/apache/web2/index.html
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/apache2/sites-available/web1.conf<span class="w"> </span><span class="s">&lt;&lt;&#39;eof&#39;</span>
+<span class="s">&lt;VirtualHost *:80&gt;</span>
+<span class="s">    ServerName www.web1.com</span>
+<span class="s">    DocumentRoot /data/server/apache/web1</span>
+<span class="s">    &lt;Directory /data/server/apache/web1&gt;</span>
+<span class="s">        Options -Indexes</span>
+<span class="s">        Require all granted</span>
+<span class="s">    &lt;/Directory&gt;</span>
+<span class="s">    ErrorLog  ${APACHE_LOG_DIR}/web1_error.log</span>
+<span class="s">    CustomLog ${APACHE_LOG_DIR}/web1_access.log combined</span>
+<span class="s">&lt;/VirtualHost&gt;</span>
+<span class="s">eof</span>
+sed<span class="w"> </span><span class="s1">&#39;s/web1/web2/g&#39;</span><span class="w"> </span>/etc/apache2/sites-available/web1.conf<span class="w"> </span>&gt;<span class="w"> </span>/etc/apache2/sites-available/web2.conf
+
+a2ensite<span class="w"> </span>web1<span class="w"> </span>web2
+apachectl<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;10.0.0.13 www.web1.com www.web2.com&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/etc/hosts
+</code></pre></div>
+<ul>
+<li><strong>关键行</strong>：<code>ServerName</code> 区分网站；<code>Require all granted</code> 放行，<code>/var/www</code> 以外的目录<strong>不写必报 403</strong>；<code>&lt;&lt;'eof'</code> 的单引号防止 <code>${...}</code> 被 shell 提前替换。</li>
+<li><strong>验证</strong>：<code>curl www.web1.com</code> 和 <code>curl www.web2.com</code> 输出不同。</li>
+<li><strong>撤销</strong>：<code>a2dissite web1 web2 &amp;&amp; systemctl reload apache2</code>，再删掉 hosts 里那一行。</li>
+</ul>
+<h3 id="s5-2">5.2 限制某个目录谁能看</h3>
+<p><strong>需求</strong>：<code>www.web1.com/admin/</code> 不对所有人开放。</p>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">mkdir<span class="w"> </span>-p<span class="w"> </span>/data/server/apache/web1/admin
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;admin page&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/data/server/apache/web1/admin/index.html
+</code></pre></div>
+<p>在 <code>web1.conf</code> 的 <code>&lt;VirtualHost&gt;</code> 段里，<strong>二选一</strong>加入下面的配置，再走固定流程。</p>
+<p><strong>做法 A：只允许指定 IP</strong></p>
+<div class="listing"><div class="tools"><span>Apache 配置</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-apache"><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/data/server/apache/web1/admin</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nb">Require</span><span class="w"> </span>ip<span class="w"> </span><span class="m">10.0.0.12</span>
+<span class="nt">&lt;/Directory&gt;</span>
+</code></pre></div>
+<p><strong>做法 B：要账号密码</strong></p>
+<div class="callout danger"><div class="call-title"><code>htpasswd -c</code> 会清空已有的密码文件</div>
+<p>只有第一次新建时用 <code>-c</code>，以后加人不带它。</p>
+</div>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">htpasswd<span class="w"> </span>-c<span class="w"> </span>/usr/share/apache2/apache2-pwd<span class="w"> </span>tom
+</code></pre></div>
+<div class="listing"><div class="tools"><span>Apache 配置</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-apache"><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/data/server/apache/web1/admin</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nb">AuthType</span><span class="w"> </span>Basic
+<span class="w">    </span><span class="nb">AuthName</span><span class="w"> </span><span class="s2">&quot;Please login&quot;</span>
+<span class="w">    </span><span class="nb">AuthUserFile</span><span class="w"> </span><span class="s2">&quot;/usr/share/apache2/apache2-pwd&quot;</span>
+<span class="w">    </span><span class="nb">Require</span><span class="w"> </span>valid-user
+<span class="nt">&lt;/Directory&gt;</span>
+</code></pre></div>
+<ul>
+<li><strong>关键行</strong>：同一段里有多条 <code>Require</code> 时，<strong>满足任意一条就放行</strong>，所以不能同时留着 <code>Require all granted</code>。</li>
+<li><strong>验证 A</strong>：在 <code>10.0.0.13</code> 上 <code>curl -I www.web1.com/admin/</code> 是 403；在 <code>10.0.0.12</code> 上 <code>curl -I -H "Host: www.web1.com" 10.0.0.13/admin/</code> 是 200。</li>
+<li><strong>验证 B</strong>：<code>curl -I www.web1.com/admin/</code> 是 401，加上 <code>-u tom</code> 输入密码后是 200。</li>
+<li><strong>注意</strong>：这种密码没有加密，正式使用要配合 HTTPS。</li>
+<li><strong>撤销</strong>：删掉这段配置并 reload。</li>
+</ul>
+<h3 id="s5-3">5.3 上 HTTPS，并把 HTTP 跳过去</h3>
+<p><strong>需求</strong>：<code>www.web2.com</code> 改用 HTTPS，旧网址继续能用。实验直接用系统自带的测试证书，正式环境换成自己的两个文件。</p>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">cp<span class="w"> </span>/etc/apache2/sites-available/web2.conf<span class="o">{</span>,.bak<span class="o">}</span>
+a2enmod<span class="w"> </span>ssl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/apache2/sites-available/web2.conf<span class="w"> </span><span class="s">&lt;&lt;&#39;eof&#39;</span>
+<span class="s">&lt;VirtualHost *:80&gt;</span>
+<span class="s">    ServerName www.web2.com</span>
+<span class="s">    Redirect / https://www.web2.com/</span>
+<span class="s">&lt;/VirtualHost&gt;</span>
+<span class="s">&lt;VirtualHost *:443&gt;</span>
+<span class="s">    ServerName www.web2.com</span>
+<span class="s">    DocumentRoot /data/server/apache/web2</span>
+<span class="s">    SSLEngine on</span>
+<span class="s">    SSLCertificateFile    /etc/ssl/certs/ssl-cert-snakeoil.pem</span>
+<span class="s">    SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key</span>
+<span class="s">    &lt;Directory /data/server/apache/web2&gt;</span>
+<span class="s">        Options -Indexes</span>
+<span class="s">        Require all granted</span>
+<span class="s">    &lt;/Directory&gt;</span>
+<span class="s">&lt;/VirtualHost&gt;</span>
+<span class="s">eof</span>
+apachectl<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</code></pre></div>
+<ul>
+<li><strong>关键行</strong>：80 只负责跳转，443 才放网站。<code>Redirect</code> 目标<strong>结尾必须有 <code>/</code></strong>，否则 <code>/page.html</code> 会跳到 <code>www.web2.compage.html</code>（【课件有误】，课件漏了）。</li>
+<li><strong>验证</strong>：<ul>
+<li><code>curl -I http://www.web2.com/page.html</code>，看 Location 是不是 <code>https://www.web2.com/page.html</code>。</li>
+<li><code>curl -k https://www.web2.com/</code> 输出 <code>web2 page</code>，<code>-k</code> 表示不校验证书。</li>
+</ul>
+</li>
+<li><strong>注意</strong>：测通后再改成 <code>Redirect permanent</code>。浏览器会长时间记住永久跳转，写错了很难收回。</li>
+<li><strong>撤销</strong>：<code>cp /etc/apache2/sites-available/web2.conf{.bak,}</code>，检查语法后 reload。</li>
+</ul>
+<h3 id="s5-4">5.4 让 Apache 运行 PHP 网站</h3>
+<p><strong>需求</strong>：访问 <code>.php</code> 时看到运行结果，不是源码。</p>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>php-fpm
+a2enmod<span class="w"> </span>proxy_fcgi
+mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/html/blog.com
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;&lt;?php echo &quot;hello world&quot;; ?&gt;&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/var/www/html/blog.com/test.php
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/apache2/sites-available/blog.com.conf<span class="w"> </span><span class="s">&lt;&lt;&#39;eof&#39;</span>
+<span class="s">&lt;VirtualHost *:80&gt;</span>
+<span class="s">    ServerName blog.sswang.com</span>
+<span class="s">    DocumentRoot /var/www/html/blog.com</span>
+<span class="s">    &lt;FilesMatch \.php$&gt;</span>
+<span class="s">        SetHandler &quot;proxy:unix:/run/php/php8.3-fpm.sock|fcgi://localhost&quot;</span>
+<span class="s">    &lt;/FilesMatch&gt;</span>
+<span class="s">&lt;/VirtualHost&gt;</span>
+<span class="s">eof</span>
+a2ensite<span class="w"> </span>blog.com
+apachectl<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</code></pre></div>
+<ul>
+<li><strong>关键行</strong>：<code>SetHandler</code> 把 <code>.php</code> 请求经这个 socket 文件交给 PHP-FPM，路径要和 <code>ls /run/php/</code> 看到的一致。</li>
+<li><strong>验证</strong>：<code>curl -H "Host: blog.sswang.com" 10.0.0.13/test.php</code> 输出 <code>hello world</code>。</li>
+<li><strong>撤销</strong>：<code>a2dissite blog.com &amp;&amp; systemctl reload apache2</code>。</li>
+</ul>
+<hr>
+<h2 id="s6">6. 故障排查</h2>
+<p>顺序固定：<strong>服务在不在 → 端口开没开 → 状态码是多少 → 错误日志怎么说</strong>。</p>
+<div class="listing"><div class="tools"><span>Bash</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+<pre tabindex="0"><code class="language-bash">systemctl<span class="w"> </span>status<span class="w"> </span>apache2
+ss<span class="w"> </span>-tnlp
+curl<span class="w"> </span>-I<span class="w"> </span>http://域名/
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>/var/log/apache2/error.log<span class="w">        </span><span class="c1"># 网站单独配了日志，就看它自己的那个</span>
+</code></pre></div>
+<div class="sheet cols-4" role="region" aria-label="现象表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">现象</th>
+<th scope="col">断在哪一步</th>
+<th scope="col">确认命令</th>
+<th scope="col">解决方法</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="现象">服务起不来</td>
+<td data-col="断在哪一步">启动之前</td>
+<td data-col="确认命令"><code>apachectl -t</code><br><code>journalctl -xeu apache2</code></td>
+<td data-col="解决方法">按提示的行号改；端口被占就停掉占用者</td>
+</tr>
+<tr><td data-col="现象">拒绝连接</td>
+<td data-col="断在哪一步">①</td>
+<td data-col="确认命令"><code>ss -tnlp</code></td>
+<td data-col="解决方法">启动服务，或补上 <code>Listen</code></td>
+</tr>
+<tr><td data-col="现象">本机能开，别的机器打不开</td>
+<td data-col="断在哪一步">① 之前</td>
+<td data-col="确认命令">Rocky：<code>firewall-cmd --list-all</code></td>
+<td data-col="解决方法">放行端口；云主机再查安全组【补充】</td>
+</tr>
+<tr><td data-col="现象">打开的是别的网站</td>
+<td data-col="断在哪一步">②</td>
+<td data-col="确认命令"><code>apachectl -S</code></td>
+<td data-col="解决方法">改 <code>ServerName</code>，或忘了 <code>a2ensite</code> / reload</td>
+</tr>
+<tr><td data-col="现象">404</td>
+<td data-col="断在哪一步">③</td>
+<td data-col="确认命令"><code>ls</code> 一下 <code>DocumentRoot</code> 里有没有这个文件</td>
+<td data-col="解决方法">改路径或补文件</td>
+</tr>
+<tr><td data-col="现象">403，日志有 <code>client denied by server configuration</code></td>
+<td data-col="断在哪一步">④</td>
+<td data-col="确认命令">看错误日志</td>
+<td data-col="解决方法">改 <code>Require</code></td>
+</tr>
+<tr><td data-col="现象">403，日志有 <code>No matching DirectoryIndex</code></td>
+<td data-col="断在哪一步">④</td>
+<td data-col="确认命令">看错误日志</td>
+<td data-col="解决方法">放一个首页文件</td>
+</tr>
+<tr><td data-col="现象">403，日志有 <code>Permission denied</code></td>
+<td data-col="断在哪一步">④</td>
+<td data-col="确认命令"><code>namei -l 文件路径</code></td>
+<td data-col="解决方法">改文件权限，<strong>不要直接 777</strong>；Rocky 再查 SELinux【补充】</td>
+</tr>
+<tr><td data-col="现象">密码对了还是 401</td>
+<td data-col="断在哪一步">④</td>
+<td data-col="确认命令"><code>htpasswd -v 密码文件 用户名</code></td>
+<td data-col="解决方法">重设密码，或改 <code>Require</code> 里的用户</td>
+</tr>
+<tr><td data-col="现象">PHP 报 503</td>
+<td data-col="断在哪一步">⑤</td>
+<td data-col="确认命令"><code>systemctl status php8.3-fpm</code></td>
+<td data-col="解决方法">启动它，或改对 socket 路径</td>
+</tr>
+<tr><td data-col="现象">PHP 显示源码</td>
+<td data-col="断在哪一步">⑤</td>
+<td data-col="确认命令"><code>apachectl -M</code> 看有没有 <code>proxy_fcgi</code></td>
+<td data-col="解决方法">启用模块，补上 <code>SetHandler</code></td>
+</tr>
+<tr><td data-col="现象">提示重定向次数过多</td>
+<td data-col="断在哪一步">②</td>
+<td data-col="确认命令"><code>curl -ILk 网址</code></td>
+<td data-col="解决方法">443 那段里不要再写跳转</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="s7">7. 边缘知识速查</h2>
+<div class="sheet cols-3" role="region" aria-label="名称表" tabindex="0"><table>
+<thead>
+<tr><th scope="col">名称</th>
+<th scope="col">什么时候用</th>
+<th scope="col">怎么写</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-col="名称">别名</td>
+<td data-col="什么时候用">文件不在站点目录里，又不想搬</td>
+<td data-col="怎么写"><code>Alias "/apache" "/data/server/apache/www"</code>，并放行该目录</td>
+</tr>
+<tr><td data-col="名称">状态页</td>
+<td data-col="什么时候用">接监控</td>
+<td data-col="怎么写"><code>curl -s "127.0.0.1/server-status?auto"</code></td>
+</tr>
+<tr><td data-col="名称">自定义错误页</td>
+<td data-col="什么时候用">出错页要有公司样式</td>
+<td data-col="怎么写"><code>ErrorDocument 404 /404.html</code></td>
+</tr>
+<tr><td data-col="名称">隐藏版本号</td>
+<td data-col="什么时候用">安全扫描要求整改</td>
+<td data-col="怎么写"><code>conf-available/security.conf</code> 里写 <code>ServerTokens Prod</code></td>
+</tr>
+<tr><td data-col="名称">JSON 日志</td>
+<td data-col="什么时候用">日志送进 ELK</td>
+<td data-col="怎么写"><code>LogFormat</code> 自定义格式，<code>CustomLog</code> 引用</td>
+</tr>
+<tr><td data-col="名称">.htaccess</td>
+<td data-col="什么时候用">没有主配置权限</td>
+<td data-col="怎么写">目录设 <code>AllowOverride All</code>；影响性能，能不用就不用</td>
+</tr>
+<tr><td data-col="名称">工作模式</td>
+<td data-col="什么时候用">排查并发能力</td>
+<td data-col="怎么写"><code>apachectl -M</code> 看 <code>mpm_</code> 开头的那行，Ubuntu 默认 event</td>
+</tr>
+<tr><td data-col="名称">Rewrite</td>
+<td data-col="什么时候用">跳转要带条件</td>
+<td data-col="怎么写"><code>a2enmod rewrite</code>，先写 <code>RewriteEngine On</code></td>
+</tr>
+<tr><td data-col="名称">HSTS</td>
+<td data-col="什么时候用">要求浏览器只走 HTTPS</td>
+<td data-col="怎么写">写在 443 那段；生效后很难撤回</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="recall">8. 主动回忆与迁移</h2>
+<div class="callout question" id="q1"><div class="call-title">一台服务器要放两个域名不同的网站，你会想到用什么？大致分几步做成？</div>
+<details class="callout success"><summary class="call-title">点开看答案</summary>
+<ul>
+<li>基于域名的虚拟主机，共用 IP 和端口，靠请求里的域名区分</li>
+<li>域名都解析到这台服务器，各准备一个站点目录</li>
+<li>每个网站写一段配置：域名、目录、放行、日志</li>
+<li>启用、检查语法、重载，再分别访问验证</li>
+<li>回看：第 5 节 5.1</li>
+</ul>
+</details>
+</div>
+<div class="callout question" id="q2"><div class="call-title">合上笔记，画出一次请求进入 Apache 再返回的过程。每一步断了，用户分别会看到什么？</div>
+<details class="callout success"><summary class="call-title">点开看答案</summary>
+<ul>
+<li>端口 → 选网站 → 找路径 → 查权限 → 读文件或交给 PHP-FPM → 返回并写日志</li>
+<li>端口断：连不上；选网站断：看到别的网站</li>
+<li>路径断：404；权限断：403 或 401</li>
+<li>PHP-FPM 断：静态正常，PHP 页面 503</li>
+<li>回看：第 2 节</li>
+</ul>
+</details>
+</div>
+<div class="callout question" id="q3"><div class="call-title">线上网站要改一处 Apache 配置，你按什么顺序做？为什么这样排？</div>
+<details class="callout success"><summary class="call-title">点开看答案</summary>
+<ul>
+<li>先备份，改坏了能立刻还原</li>
+<li>改完先检查语法，把最常见的错误挡在生效之前</li>
+<li>用重载，配置有错时旧配置还在工作</li>
+<li>自己访问验证，因为语法对不等于效果对</li>
+<li>回看：第 4 节 固定流程</li>
+</ul>
+</details>
+</div>
+<div class="callout question" id="q4"><div class="call-title">用户说网站打开是 403，你先查哪里？为什么？</div>
+<details class="callout success"><summary class="call-title">点开看答案</summary>
+<ul>
+<li>先看错误日志，403 在浏览器上都长一样，原因只写在日志里</li>
+<li>被配置拒绝：改 Require</li>
+<li>没有首页文件：补首页</li>
+<li>文件权限不足：只给运行用户补上读权限，不全部放开</li>
+<li>回看：第 6 节</li>
+</ul>
+</details>
+</div>
+<div class="callout question" id="q5"><div class="call-title">网站要从 HTTP 换成 HTTPS，用户收藏的旧网址还得能用，你会怎么做？</div>
+<details class="callout success"><summary class="call-title">点开看答案</summary>
+<ul>
+<li>准备和域名一致的证书、私钥，启用 ssl 模块</li>
+<li>443 放网站，80 只留跳转</li>
+<li>先用临时跳转测通，再改永久跳转</li>
+<li>验证时要测带路径的旧网址，不能只测首页</li>
+<li>回看：第 5 节 5.3</li>
+</ul>
+</details>
+</div>
+<p><strong>迁移</strong></p>
+<div class="callout question" id="q6"><div class="call-title">公司新增了一个域名 shop.example.com，打开后显示的却是公司官网首页，没有任何报错。同事说："DNS 还没生效，再等等。"你同意吗？接下来怎么做？</div>
+<details class="callout success"><summary class="call-title">点开看答案</summary>
+<ul>
+<li>不同意：能看到自家官网，说明域名已经指到这台服务器，请求也进了 Apache</li>
+<li>问题在选网站这一步：没有网站认领这个域名，请求落到了最先加载的官网</li>
+<li>先看哪些网站真的生效了，分清是没启用、没重载，还是域名写错</li>
+<li>改正后检查语法、重载，再访问验证</li>
+<li>回看：第 2 节 兜底规则，第 6 节 故障表</li>
+</ul>
+</details>
+</div>
+</article>
+<p class="ref">来源：《14-http协议和apache服务》PDF（v20260122）</p>
+<footer><a href="index.html">← 全部 Apache 笔记</a><a href="#start">回到开头 ↑</a></footer></div>
+</main>
+<dialog id="viewer" aria-labelledby="figtitle"><div class="figbar"><span id="figtitle"></span><div><button type="button" id="minus" aria-label="缩小">−</button><button type="button" id="fit">适宽</button><button type="button" id="plus" aria-label="放大">＋</button><button type="button" id="close">关闭</button></div></div><div class="viewport" tabindex="0"></div></dialog>
+<script>(()=>{
+  'use strict';
+  const $=s=>document.querySelector(s);
+  const nav=$('#guide'), show=$('.showtoc'), chapters=$('.chapterlist'), progress=$('.progress');
+  const small=matchMedia('(max-width:959px)');
+  function menu(open,focus=false){
+    nav.classList.toggle('open',open);show.setAttribute('aria-expanded',String(open));
+    if(open) $('.dismiss').focus({preventScroll:true});else if(focus) show.focus({preventScroll:true});
+  }
+  show.addEventListener('click',()=>menu(!nav.classList.contains('open')));
+  $('.dismiss').addEventListener('click',()=>menu(false,true));
+  document.addEventListener('click',e=>{
+    if(nav.classList.contains('open') && !show.contains(e.target) && (!nav.contains(e.target)||e.target.closest('a')))menu(false);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))menu(false,true)});
+  small.addEventListener('change',()=>menu(false));
+  const links=Array.from(chapters.querySelectorAll('a'));
+  const heads=links.map(x=>document.getElementById(x.hash.slice(1)));
+  let current=null,queued=false;
+  function indicate(){
+    queued=false;
+    let top=document.scrollingElement,dist=top.scrollHeight-top.clientHeight;
+    let fraction=dist>0?Math.min(1,Math.max(0,top.scrollTop/dist)):0;
+    progress.style.transform=`scaleX(${fraction})`;
+    const idx=heads.findIndex(h=>h.getBoundingClientRect().top>100);
+    const next=links[idx<0||fraction>.9999?links.length-1:Math.max(0,idx-1)];
+    if(next===current)return;
+    if(current)current.removeAttribute('aria-current');
+    current=next;next.setAttribute('aria-current','location');
+    if(!small.matches&&!nav.matches(':hover')&&!nav.contains(document.activeElement)){
+      const a=current.getBoundingClientRect(),b=chapters.getBoundingClientRect();
+      if(a.bottom>b.bottom||a.top<b.top)chapters.scrollTop+=a.top-b.top-b.height*.35;
+    }
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(indicate)}}
+  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+  document.addEventListener('toggle',queue,true);addEventListener('pageshow',queue);queue();
+  const timers=new WeakMap();
+  document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+    const src=btn.closest('.listing').querySelector('pre code');
+    clearTimeout(timers.get(btn));
+    try{await navigator.clipboard.writeText(src.textContent);btn.textContent='已复制';btn.classList.add('done')}
+    catch{const range=document.createRange();range.selectNodeContents(src);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);btn.textContent='已选中，请手动复制'}
+    timers.set(btn,setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done')},1900));
+  }));
+  const modal=$('#viewer'),port=$('.viewport');
+  let map,frame,natural;
+  function scale(px,center=true){
+    const w=map.getBoundingClientRect().width||natural;
+    const fx=(port.scrollLeft+port.clientWidth/2)/w;
+    const fy=(port.scrollTop+port.clientHeight/2)/w;
+    const width=Math.min(natural*4,Math.max(Math.min(port.clientWidth,natural)*.55,px));
+    map.style.width=width+'px';
+    port.scrollLeft=center?fx*width-port.clientWidth/2:(width-port.clientWidth)/2;
+    port.scrollTop=center?fy*width-port.clientHeight/2:0;
+  }
+  function expand(fig){
+    frame=fig.querySelector('.canvas');map=frame.querySelector('svg');
+    natural=map.viewBox.baseVal.width;
+    frame.style.height=frame.getBoundingClientRect().height+'px';
+    $('#figtitle').textContent=fig.querySelector('figcaption span').textContent;
+    port.append(map);modal.showModal();scale(natural,false);$('#close').focus();
+  }
+  document.querySelectorAll('figure.flow').forEach(fig=>{
+    fig.querySelector('.zoom').addEventListener('click',()=>expand(fig));
+    fig.querySelector('.canvas').addEventListener('click',()=>expand(fig));
+  });
+  $('#minus').addEventListener('click',()=>scale(map.getBoundingClientRect().width/1.3));
+  $('#plus').addEventListener('click',()=>scale(map.getBoundingClientRect().width*1.3));
+  $('#fit').addEventListener('click',()=>scale(port.clientWidth,false));
+  function restoreDiagram(){
+    if(!map)return;
+    map.style.removeProperty('width');frame.append(map);frame.style.removeProperty('height');
+    map=null;queue();
+  }
+  $('#close').addEventListener('click',()=>{restoreDiagram();modal.close()});
+  modal.addEventListener('cancel',restoreDiagram);
+  modal.addEventListener('close',()=>{if(!modal.open)restoreDiagram()});
+  let folded=[];
+  addEventListener('beforeprint',()=>{folded=Array.from(document.querySelectorAll('details.callout:not([open])'));folded.forEach(d=>d.open=true)});
+  addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]});
+})();</script>
+</body></html>
