@@ -102,9 +102,14 @@ mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid var(-
 .opts button[aria-pressed=true]{border-color:var(--red);background:var(--red-t);color:var(--ink)}
 .opts button[aria-pressed=true] .l{border-color:var(--red);background:var(--red);color:var(--sheet)}
 .opts .right button[aria-pressed=true] .l{border-color:var(--green);background:var(--green)}
-.answer-state{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:space-between;color:var(--red)}
+.answer-state{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;color:var(--red)}
 .answer-state.ok{color:var(--green)}
-.answer-state strong:not(:empty),.answer-state button{margin-bottom:10px}
+.answer-state strong:not(:empty),.answer-tools{margin-bottom:10px}
+.answer-tools{display:none;flex-wrap:wrap;gap:8px;margin-left:auto}
+.opts.answered + .answer-state .answer-tools,.qb:has(.ans[open]) .answer-tools{display:flex}
+.return-to{color:var(--blue);background:var(--blue-t);border-color:var(--blue);min-height:40px}
+.return-to:hover{border-color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.rf:focus,#tips a[href^="#q"]:focus,.go:focus{background:var(--blue-t);outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
 .ans>summary{display:inline-block;border:1px solid var(--c);color:var(--c);padding:4px 14px;border-radius:4px;font-size:15px}
 .ans[open]>summary{border-color:var(--line);color:var(--soft);font-size:0}.ans[open]>summary::after{content:"收起答案";font-size:15px}
 .ab{margin-top:12px}.ab p{margin-bottom:8px}
@@ -275,8 +280,10 @@ function prog(){$('[data-prog]').forEach(function(el){var q=D.q.filter(function(
   el.textContent=g===q.length?'已全部练熟':g?'练熟 '+g+' 题':'还没练熟'})}
 
 /* ---- 页签 ---- */
-var tabs=[['t-study','study'],['t-prac','prac'],['t-tips','tips']],cur='study',pos={};
-function show(p,keep){pos[cur]=scrollY;cur=p;tabs.forEach(function(t){var on=t[1]===p,b=id(t[0]);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;id(t[1]).hidden=!on});
+var tabs=[['t-study','study'],['t-prac','prac'],['t-tips','tips']],cur='study',pos={},practiceFrom;
+function show(p,keep,source){
+  if(p==='prac'&&cur!=='prac'&&(source||!state))practiceFrom=rememberPlace(source);
+  pos[cur]=scrollY;cur=p;tabs.forEach(function(t){var on=t[1]===p,b=id(t[0]);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;id(t[1]).hidden=!on});
   id('flt').hidden=p!=='study';if(!keep)scrollTo(0,pos[p]||0);if(p==='prac')hideBack()}
 tabs.forEach(function(t,i){var b=id(t[0]);b.onclick=function(){show(t[1])};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+3)%3];show(n[1]);id(n[0]).focus()}}});
 
@@ -287,9 +294,11 @@ $('.q .opts').forEach(function(opts){
   var letter=right.querySelector('.l').textContent;
   var result=document.createElement('div');
   result.className='answer-state';
-  result.innerHTML='<strong role="status"></strong><button type="button" hidden>重做</button>';
+  result.innerHTML='<strong role="status"></strong><span class="answer-tools"><button type="button" hidden>重做</button><button type="button" class="return-to">← 返回考点</button></span>';
   opts.after(result);
-  var status=result.firstElementChild,retry=result.lastElementChild;
+  var status=result.firstElementChild,retry=result.querySelector('button'),q=opts.closest('.q');
+  setQuestionReturn(q);
+  q.addEventListener('toggle',function(){if(!q.open)setQuestionReturn(q)});
   $('.ah span',ans).forEach(function(s){
     if(s.textContent.includes('选了'))s.textContent='原卷记录：'+s.textContent;
   });
@@ -333,10 +342,50 @@ id('tMask').onclick=function(){var on=!B.classList.contains('mask');B.classList.
   $('.k').forEach(function(k){k.classList.remove('peek');lab(k,on);if(on){k.tabIndex=0;k.setAttribute('role','button')}else{k.removeAttribute('tabindex');k.removeAttribute('role')}})};
 function peek(k){lab(k,!k.classList.toggle('peek'))}
 document.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.k');if(k&&B.classList.contains('mask'))peek(k)});
-function jump(h){var t=id(h);if(!t||!id('study').contains(t))return false;show('study',true);
+// 记录链接在屏幕中的位置，题目展开改变文档高度后仍能回到原来那一行。
+function rememberPlace(link){
+  return {panel:cur,link:link,top:link&&link.getBoundingClientRect().top,y:scrollY,hash:location.hash,view:view,wrong:wrong};
+}
+function setHash(hash){try{history.replaceState(history.state,'',hash||location.href.split('#')[0])}catch(e){}}
+function restorePlace(place){
+  show(place.panel,true);
+  if(view!==place.view||wrong!==place.wrong){setView(place.view);setWrong(place.wrong);apply()}
+  setHash(place.hash);
+  var link=place.link;
+  if(link&&link.getClientRects().length){
+    var top=Math.max(document.querySelector('.bar').offsetHeight+8,Math.min(place.top,innerHeight-link.offsetHeight-8));
+    link.focus({preventScroll:true});
+    scrollBy(0,link.getBoundingClientRect().top-top);
+  }else{
+    scrollTo(0,place.y);
+    id('t-'+place.panel).focus({preventScroll:true});
+  }
+}
+function setQuestionReturn(q,place){
+  var back=q.querySelector('.return-to');
+  back.textContent=!place?'← 返回考点':place.panel==='tips'?'← 返回提醒':'← 返回原处';
+  back.onclick=function(){
+    if(place){restorePlace(place);return}
+    var point=q.closest('.pt');
+    jump(point.id);setHash('#'+point.id);
+    var title=point.querySelector('h3');
+    title.tabIndex=-1;title.focus({preventScroll:true});
+  };
+}
+function jump(h,link){var t=id(h);if(!t||!id('study').contains(t))return false;
+  if(t.classList.contains('q'))setQuestionReturn(t,link&&rememberPlace(link));
+  show('study',true);
   if(t.closest('[hidden]')||t.hidden){setView('all');setWrong(false);apply()}
-  if(t.classList.contains('q'))t.open=true;t.scrollIntoView();return true}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;if(jump(a.getAttribute('href').slice(1))){e.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'))}catch(x){}}});
+  if(t.classList.contains('q'))t.open=true;
+  t.scrollIntoView();
+  var gap=t.getBoundingClientRect().top-document.querySelector('.bar').offsetHeight-10;
+  if(gap<0)scrollBy(0,gap);
+  return true}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(jump(a.hash.slice(1),a)){e.preventDefault();setHash(a.hash)}
+});
 if(location.hash)jump(location.hash.slice(1));
 
 /* ---- 练习：设置 ---- */
@@ -363,7 +412,7 @@ id('reset').onclick=function(){id('resetAsk').hidden=false;id('resetNo').focus()
 id('resetNo').onclick=function(){id('resetAsk').hidden=true;id('reset').focus()};
 id('resetYes').onclick=function(){S={};save();prog();draw();id('resetAsk').hidden=true;id('reset').focus()};
 $('.go').forEach(function(b){b.onclick=function(){kind='q';range='all';type='';id('topic').value=b.dataset.topic;num=0;draw();
-  begin(D.q.filter(function(d){return d.k===b.dataset.topic&&!d.v}));show('prac',true);scrollTo(0,0)}});
+  show('prac',true,b);begin(D.q.filter(function(d){return d.k===b.dataset.topic&&!d.v}))}});
 
 /* ---- 练习：进行 ---- */
 var list=[],at=0,log=[],run=id('run'),state='',btn;
@@ -415,8 +464,10 @@ function finish(){
   run.innerHTML='<div class="sheet"><h2>练完了</h2><p class="score">'+g+' / '+n+'</p><p class="meta">'+(q?'同一题连续答对两次，就算练熟。':'没记住的卡已经在这一组里又出现过一次。')+'</p>'+
     '<h3>按知识点看</h3><ul class="res">'+ks.map(function(k){return '<li><span>'+D.t[k]+'</span><span>'+by[k][0]+' / '+by[k][1]+'</span></li>'}).join('')+'</ul>'+
     (bad.length?'<h3 style="margin-top:20px">'+(q?'这次答错的':'这次没记住的')+'</h3><ul class="res">'+bad.map(function(x){return '<li><span>'+(q?(x.d.v?'变式题：':x.d.l+'　')+x.d.t:x.d.f)+'</span></li>'}).join('')+'</ul>':'')+
-    '<div class="act">'+(bad.length?'<button class="main" id="ag">再练这 '+bad.length+(q?' 题':' 张')+'</button>':'')+'<button id="mo"'+(bad.length?'':' class="main"')+'>换一组</button></div></div>';
+    '<div class="act">'+(bad.length?'<button class="main" id="ag">再练这 '+bad.length+(q?' 题':' 张')+'</button>':'')+'<button id="mo"'+(bad.length?'':' class="main"')+'>换一组</button><button id="returnAfterPractice" class="return-to">← 返回学习</button></div></div>';
   if(bad.length)id('ag').onclick=function(){begin(bad.map(function(x){return x.d}),true)};
+  if(practiceFrom&&practiceFrom.panel==='tips')id('returnAfterPractice').textContent='← 返回提醒';
+  id('returnAfterPractice').onclick=function(){if(practiceFrom)restorePlace(practiceFrom);else show('study')};
   id('mo').onclick=quit;(id('ag')||id('mo')).focus({preventScroll:true});
 }
 document.addEventListener('keydown',function(e){
