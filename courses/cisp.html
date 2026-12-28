@@ -83,7 +83,8 @@ button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:va
 .stats-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;background:var(--wash);color:var(--text)}
 .stats-btn:hover{color:var(--accent)}
 main{min-width:0}
-.topic+.topic{margin-top:42px}
+.study-empty{margin-top:18px;padding:28px 18px;text-align:center;color:var(--soft);border:1px solid var(--line);border-radius:16px;background:var(--sheet)}
+.study-empty button{color:var(--accent);background:var(--accent-t);border-color:var(--accent-line)}
 .topic>header{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 20%,#0e605c66,transparent 58%),linear-gradient(114deg,#102636 4%,#143548 53%,#0c3f46);border:1px solid #30606670;border-radius:19px;padding:26px 32px 28px;color:#fff}
 .chapter-art{position:absolute;z-index:-1;right:0;top:0;height:100%;width:44%;pointer-events:none}
 .chapter-index{display:flex;align-items:center;gap:10px;font-size:13px;color:#83ebd4;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
@@ -97,6 +98,14 @@ main{min-width:0}
 .outline-btn{background:#ffffff08;color:#f1fffc;border-color:#ffffff47}
 .outline-btn:hover{background:#ffffff18;border-color:#ffffff85}
 .chapter-actions .ic{width:17px;height:17px}
+.chapter-end{display:flex;align-items:center;gap:12px;margin-top:24px;color:var(--soft)}
+.chapter-label{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:15px;font-weight:600}
+.chapter-label .ic{color:var(--accent)}
+.chapter-end .go,#chapter-top{min-height:42px;gap:7px;padding:8px 14px;font-size:14px;border-radius:9px}
+.chapter-end .go{color:var(--accent);background:var(--accent-t);border-color:var(--accent-line)}
+#chapter-top{display:flex;align-items:center;color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--sheet)}
+.chapter-end .go:hover,#chapter-top:hover{border-color:var(--accent);color:var(--accent)}
+.chapter-end .ic{width:17px;height:17px}
 .big,.pt{color:var(--text);padding:26px 30px;margin-top:18px;line-height:1.93;overflow-wrap:anywhere}
 .big>:last-child,.exp>:last-child,.big>.tw:last-child,.exp>.tw:last-child{margin-bottom:0}
 .big h3,.pt h3{color:var(--ink);display:flex;gap:11px;align-items:flex-start;margin:0 0 15px;font-size:20px;line-height:1.55;text-wrap:pretty}
@@ -318,6 +327,10 @@ body:has(#study-popup[open]){overflow:hidden}
  .chapter-index{font-size:12px}.topic>header h2{font-size:25px;max-width:75%}
  .topic>header p{font-size:14px;max-width:68%;line-height:1.6}
  .chapter-actions{margin-top:14px;gap:8px}.go,.outline-btn{font-size:14px;min-height:40px;padding:8px 12px;gap:6px}
+ .chapter-end{flex-wrap:wrap;justify-content:center;gap:14px 10px}
+ .chapter-label{width:100%;justify-content:center;font-size:14px}
+ .chapter-label::before,.chapter-label::after{content:"";height:1px;flex:1;background:var(--line)}
+ .chapter-end .go,#chapter-top{padding-inline:11px}
  .big,.pt{padding:18px 16px;margin-top:13px;line-height:1.85;border-radius:14px}
  .big h3,.pt h3{gap:8px;font-size:18px;line-height:1.5;margin-bottom:12px}.big h3>.ic{width:28px;height:28px;padding:5px;border-radius:8px}
  .kd{font-size:12px;padding:2px 6px}.kd .ic{display:none}
@@ -357,7 +370,7 @@ body:has(#study-popup[open]){overflow:hidden}
  .chapter-art{opacity:.62;right:-6%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.bar,.toc,#back,.flt,.chapter-art,.chapter-actions{display:none}.body{display:block}body{background:#fff}.topic>header,.topic>header p,.chapter-index{background:none;color:#111}}
+@media print{.bar,.toc,#back,.flt,.chapter-art,.chapter-actions,.chapter-end{display:none}.body{display:block}body{background:#fff}.topic>header,.topic>header p,.chapter-index{background:none;color:#111}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -415,7 +428,7 @@ body:has(#study-popup[open]){overflow:hidden}
 <div id="study" role="tabpanel" aria-labelledby="t-study">
 <div class="flt" id="flt">
   <button class="menu-btn" id="show-directory" data-icon="list" aria-label="专题目录" aria-haspopup="dialog"><span>目录</span></button>
-  <div class="seg" role="group" aria-label="显示哪类内容"><button data-v="all" data-icon="grid" aria-pressed="true">全部</button><button data-v="u" data-icon="bulb" aria-pressed="false">理解</button><button data-v="m" data-icon="bookmark" aria-pressed="false">背诵</button></div>
+  <div class="seg" role="group" aria-label="筛选当前专题"><button data-v="all" data-icon="grid" aria-pressed="true">全部</button><button data-v="u" data-icon="bulb" aria-pressed="false">理解</button><button data-v="m" data-icon="bookmark" aria-pressed="false">背诵</button></div>
   <button class="tg" id="tWrong" aria-pressed="false" data-icon="error">只看错题</button>
   <button class="tg" id="tMask" aria-pressed="false" data-icon="hide" title="遮住关键词，点一下即可查看"><span>遮住关键词</span></button>
 </div>
@@ -579,7 +592,7 @@ function show(p,keep,source){
     b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;id(panel).hidden=!on;
   });
   id('flt').hidden=p!=='study';if(!keep)scrollTo(0,pos[p]||0);if(p==='prac')hideBack();
-  if(p==='study')scheduleChapter();
+  if(p==='study')revealChapterLink();
 }
 tabs.forEach(function(b,i){
   b.onclick=function(){show(b.getAttribute('aria-controls'))};
@@ -610,6 +623,7 @@ var paths={
   list:'M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6',
   chart:'M4 20V10h3v10Zm6.5 0V4h3v16Zm6.5 0v-7h3v7Z',
   arrow:'M4 12h15m-6-6 6 6-6 6',
+  up:'M12 20V4m-6 6 6-6 6 6',
   check:'M4 12l5 5L20 6',
   lock:'M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3',
   net:'M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4m-6 4v-4h12v4',
@@ -638,7 +652,12 @@ id('theme').onclick=function(){
 var toc=document.querySelector('.toc'),tocLinks=$('a',toc),chapters=$('main .topic');
 var popup=id('study-popup'),popupBody=id('popup-body'),freq=id('freq');
 var statsButton='<button class="stats-btn" aria-haspopup="dialog">'+icon('chart')+'题量与错题分布</button>';
-document.querySelector('main').prepend(id('flt'));
+var studyMain=document.querySelector('main');
+studyMain.prepend(id('flt'));
+studyMain.insertAdjacentHTML('beforeend',
+  '<div class="study-empty" id="study-empty" hidden><p role="status">当前专题没有符合筛选条件的内容。</p><button type="button">查看本专题全部内容</button></div>'+
+  '<footer class="chapter-end" id="chapter-end"><span class="chapter-label">'+icon('book')+'<span></span></span>'+
+  '<a id="chapter-top">'+icon('up')+'回到章首</a><button type="button" class="go"></button></footer>');
 toc.insertAdjacentHTML('afterbegin','<div class="toc-title">'+icon('list')+'专题目录<small>题数</small></div>');
 toc.insertAdjacentHTML('beforeend','<div class="toc-footer"><div class="toc-stats"><span class="mastery-ring" aria-hidden="true" id="mastery-ring">'+icon('check')+'</span><div><strong id="mastery"></strong><small>练习中连续答对两次计入</small></div></div>'+statsButton+'</div>');
 freq.hidden=true;
@@ -724,6 +743,8 @@ id('show-directory').onclick=function(){
   popupBody.innerHTML='<p class="meta">'+id('mastery').textContent+'。学习时点选答案可查看解析，练习中连续答对两次计为练熟。</p>'+statsButton;
   popupBody.querySelector('button').onclick=showFrequency;
   popupBody.appendChild(directory);
+  var active=directory.querySelector('[aria-current]');
+  if(active)popup.scrollTop=Math.max(0,active.getBoundingClientRect().bottom-popup.getBoundingClientRect().bottom+14);
 };
 id('find-study').onclick=function(){
   showPopup('search','搜索学习内容');
@@ -759,23 +780,30 @@ document.addEventListener('keydown',function(e){
 });
 
 function stickyHeight(){return document.querySelector('.bar').offsetHeight+id('flt').offsetHeight}
-var currentChapter,scrollFrame=0;
-function syncChapter(){
-  scrollFrame=0;if(cur!=='study')return;
-  var threshold=stickyHeight()+38,active;
-  chapters.forEach(function(t,i){
-    if(!t.hidden&&(!active||t.getBoundingClientRect().top<=threshold))active=tocLinks[i];
-  });
-  if(!active||active===currentChapter)return;
-  if(currentChapter)currentChapter.removeAttribute('aria-current');
-  currentChapter=active;active.setAttribute('aria-current','location');
+// 每次只展示一个专题；保留其他专题的 DOM，以便切换回来时仍可查看已选答案。
+var currentChapter;
+function revealChapterLink(){
+  var active=toc.querySelector('[aria-current]');
+  if(!active||!toc.offsetWidth)return;
   var list=active.closest('ol'),box=list.getBoundingClientRect(),link=active.getBoundingClientRect();
   if(link.top<box.top||link.bottom>box.bottom)list.scrollTop+=link.top-box.top-list.clientHeight/2+link.height/2;
 }
-function scheduleChapter(){if(!scrollFrame)scrollFrame=requestAnimationFrame(syncChapter)}
-window.addEventListener('scroll',scheduleChapter,{passive:true});
-window.addEventListener('resize',scheduleChapter);
-scheduleChapter();
+function selectChapter(chapter){
+  currentChapter=chapter;
+  chapters.forEach(function(t){t.hidden=t!==chapter});
+  tocLinks.forEach(function(a){
+    if(a.hash==='#'+chapter.id)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  var footer=id('chapter-end'),practice=footer.querySelector('.go');
+  footer.querySelector('.chapter-label span').textContent=chapter.querySelector('h2').textContent;
+  id('chapter-top').href='#'+chapter.id;
+  practice.dataset.topic=chapter.id;
+  practice.innerHTML=chapter.querySelector('.go').innerHTML;
+  apply();
+  revealChapterLink();
+}
+window.addEventListener('resize',revealChapterLink);
 
 // 学习页随手试答，不改变原卷记录和练习进度。
 $('.q .opts').forEach(function(opts){
@@ -818,19 +846,24 @@ $('.q .opts').forEach(function(opts){
 });
 var view='all',wrong=false;
 function apply(){
-  $('.q').forEach(function(q){q.hidden=wrong&&q.dataset.wrong!=='1'});
-  $('.pt,.big').forEach(function(p){p.hidden=(view!=='all'&&p.dataset.k!==view)||(wrong&&(p.classList.contains('big')||!p.querySelector('.q:not([hidden])')))});
-  chapters.forEach(function(t){t.hidden=!t.querySelector('.pt:not([hidden]),.big:not([hidden])')});
-  scheduleChapter();
+  $('.q',currentChapter).forEach(function(q){q.hidden=wrong&&q.dataset.wrong!=='1'});
+  $('.pt,.big',currentChapter).forEach(function(p){
+    p.hidden=(view!=='all'&&p.dataset.k!==view)||(wrong&&(p.classList.contains('big')||!p.querySelector('.q:not([hidden])')));
+  });
+  var hasContent=!!currentChapter.querySelector('.pt:not([hidden]),.big:not([hidden])');
+  id('study-empty').hidden=hasContent;
+  id('chapter-end').hidden=!hasContent;
 }
 function setView(v){view=v;$('[data-v]').forEach(function(x){press(x,x.dataset.v===v)})}
 function setWrong(v){wrong=v;press(id('tWrong'),v)}
 function filterStudy(){
-  var current=currentChapter&&id(currentChapter.hash.slice(1));
   apply();
-  var target=current&&!current.hidden?current:chapters.find(function(t){return !t.hidden});
-  if(target)target.scrollIntoView();
+  setHash('#'+currentChapter.id);
+  scrollTo(0,0);
 }
+id('study-empty').querySelector('button').onclick=function(){
+  setView('all');setWrong(false);filterStudy();$('[data-v="all"]')[0].focus({preventScroll:true});
+};
 $('[data-v]').forEach(function(b){b.onclick=function(){setView(b.dataset.v);filterStudy()}});
 id('tWrong').onclick=function(){setWrong(!wrong);filterStudy()};
 function lab(k,on){if(on)k.setAttribute('aria-label','被盖住的词，点一下查看');else k.removeAttribute('aria-label')}
@@ -840,12 +873,18 @@ function peek(k){lab(k,!k.classList.toggle('peek'))}
 document.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.k');if(k&&B.classList.contains('mask'))peek(k)});
 // 记录链接在屏幕中的位置，题目展开改变文档高度后仍能回到原来那一行。
 function rememberPlace(link){
-  return {panel:cur,link:link,top:link&&link.getBoundingClientRect().top,y:scrollY,hash:location.hash,view:view,wrong:wrong};
+  return {panel:cur,chapter:currentChapter,studyY:pos.study,link:link,top:link&&link.getBoundingClientRect().top,y:scrollY,hash:location.hash,view:view,wrong:wrong};
 }
-function setHash(hash){try{history.replaceState(history.state,'',hash||location.href.split('#')[0])}catch(e){}}
+function setHash(hash,push){
+  try{
+    if(push&&hash!==location.hash)history.pushState(null,'',hash);
+    else history.replaceState(history.state,'',hash||location.href.split('#')[0]);
+  }catch(e){}
+}
 function restorePlace(place){
   show(place.panel,true);
-  if(view!==place.view||wrong!==place.wrong){setView(place.view);setWrong(place.wrong);apply()}
+  if(place.panel!=='study')pos.study=place.studyY;
+  setView(place.view);setWrong(place.wrong);selectChapter(place.chapter);
   setHash(place.hash);
   var link=place.link;
   if(link&&link.getClientRects().length){
@@ -870,8 +909,11 @@ function setQuestionReturn(q,place){
 }
 function jump(h,link){var t=id(h);if(!t||!id('study').contains(t))return false;
   if(t.classList.contains('q'))setQuestionReturn(t,link&&rememberPlace(link));
+  var chapter=t.closest('.topic');
   show('study',true);
-  if(t.closest('[hidden]')||t.hidden){setView('all');setWrong(false);apply()}
+  if(chapter&&chapter!==currentChapter){setView('all');setWrong(false);selectChapter(chapter)}
+  if(t.closest('[hidden]')||(t===chapter&&!id('study-empty').hidden)){setView('all');setWrong(false);apply()}
+  if(t===chapter){scrollTo(0,0);return true}
   if(t.classList.contains('q'))t.open=true;
   t.scrollIntoView();
   var gap=t.getBoundingClientRect().top-stickyHeight()-10;
@@ -880,12 +922,15 @@ function jump(h,link){var t=id(h);if(!t||!id('study').contains(t))return false;
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href^="#"]');
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  var fromPopup=popup.contains(a);
+  var fromPopup=popup.contains(a),destination=id(a.hash.slice(1));
+  var chapter=destination&&destination.closest('.topic');
+  var changeChapter=chapter&&chapter!==currentChapter;
   if(fromPopup)popup.close();
   if(jump(a.hash.slice(1),fromPopup?null:a)){
-    e.preventDefault();setHash(a.hash);
-    if(fromPopup){
-      var dest=id(a.hash.slice(1)),heading=dest.querySelector('summary,h2,h3')||dest;
+    // 目录和搜索切换专题时可以浏览器后退；正文中的题号用“返回原处”恢复阅读位置。
+    e.preventDefault();setHash(a.hash,changeChapter&&(fromPopup||!destination.classList.contains('q')));
+    if(fromPopup||a.id==='chapter-top'){
+      var heading=destination.querySelector('summary,h2,h3')||destination;
       if(heading.tagName!=='SUMMARY')heading.tabIndex=-1;
       heading.focus({preventScroll:true});
     }
@@ -899,9 +944,10 @@ function openFragment(){
   }
   else if(location.hash==='#freq')showFrequency();
   else if(location.hash)jump(location.hash.slice(1));
-  else if(cur==='records')show('study');
+  else jump(chapters[0].id);
 }
 window.addEventListener('hashchange',openFragment);
+selectChapter(chapters[0]);
 openFragment();
 
 /* ---- 练习：设置 ---- */
@@ -964,7 +1010,7 @@ function judge(d,o){
   id('fb').innerHTML=h;id('nx').onclick=function(){next(at+1)};id('ex').onclick=function(){look(d.b)};id('nx').focus({preventScroll:true});
   var r=id('nx').getBoundingClientRect();if(r.bottom>innerHeight)scrollBy(0,Math.min(r.bottom-innerHeight+24,run.querySelector('.pick .ok').getBoundingClientRect().top-90));
 }
-function look(b){jump(b);if(!btn){btn=document.createElement('button');btn.id='back';btn.textContent='回到练习';btn.onclick=function(){show('prac')};B.appendChild(btn)}btn.hidden=false}
+function look(b){if(jump(b))setHash('#'+b);if(!btn){btn=document.createElement('button');btn.id='back';btn.textContent='回到练习';btn.onclick=function(){show('prac')};B.appendChild(btn)}btn.hidden=false}
 function hideBack(){if(btn)btn.hidden=true}
 function flip(d){
   state='front';
