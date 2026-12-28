@@ -94,11 +94,17 @@ mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid var(-
 .proc rect{fill:var(--sheet);stroke:var(--soft);stroke-width:1.5}.proc>rect:first-of-type{fill:var(--blue-t)}
 .proc .ln path{fill:none;stroke:var(--soft);stroke-width:1.5;marker-end:var(--m)}.proc .db path{marker-start:var(--m)}.proc marker path{fill:var(--soft)}
 .proc text{fill:var(--ink);font:15px var(--sans);text-anchor:middle}
-.opts{list-style:none;margin:0 0 12px;padding:0}
-.opts li{display:grid;grid-template-columns:1.6em 1fr;padding:6px 10px;border-left:3px solid transparent;overflow-wrap:anywhere}
-.opts .l{font-weight:600;color:var(--soft)}
-.qb:has(.ans[open]) .right{border-color:var(--green);background:var(--green-t)}
-.qb:has(.ans[open]) .mine{border-color:var(--red);background:var(--red-t)}
+.opts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:9px 12px;text-align:left;font:inherit;line-height:1.65;overflow-wrap:anywhere}
+.opts .l{font:600 14px/24px var(--sans);color:var(--soft);border:1px solid var(--barl);border-radius:50%;text-align:center}
+@media(hover:hover){.opts button:hover{border-color:var(--blue);background:var(--blue-t)}}
+.qb:has(.ans[open]) .right button,.opts.answered .right button{border-color:var(--green);background:var(--green-t);color:var(--ink)}
+.opts button[aria-pressed=true]{border-color:var(--red);background:var(--red-t);color:var(--ink)}
+.opts button[aria-pressed=true] .l{border-color:var(--red);background:var(--red);color:var(--sheet)}
+.opts .right button[aria-pressed=true] .l{border-color:var(--green);background:var(--green)}
+.answer-state{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:space-between;color:var(--red)}
+.answer-state.ok{color:var(--green)}
+.answer-state strong:not(:empty),.answer-state button{margin-bottom:10px}
 .ans>summary{display:inline-block;border:1px solid var(--c);color:var(--c);padding:4px 14px;border-radius:4px;font-size:15px}
 .ans[open]>summary{border-color:var(--line);color:var(--soft);font-size:0}.ans[open]>summary::after{content:"收起答案";font-size:15px}
 .ab{margin-top:12px}.ab p{margin-bottom:8px}
@@ -170,7 +176,7 @@ dt{font:700 18px/1.5 var(--serif);margin-top:16px}dd{margin:2px 0 0}
 @media print{.bar,.toc,#back,.go{display:none}.body{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><div class="wrap"><h1>CISP 考点整理与练习</h1>
-<p class="lead">三份卷子的 120 道题，合并成 13 个知识点。考得多的排在前面，讲得也更细。</p></div></header>
+<p class="lead">三份卷子的 120 道题，合并成 13 个知识点。展开题目，点选答案就能看解析。只有在“练习”中作答才会记录进度。</p></div></header>
 <div class="bar"><div class="wrap">
 <div class="tabs" role="tablist"><button role="tab" id="t-study" aria-controls="study" aria-selected="true">学习</button><button role="tab" id="t-prac" aria-controls="prac" aria-selected="false" tabindex="-1">练习</button><button role="tab" id="t-tips" aria-controls="tips" aria-selected="false" tabindex="-1">提醒</button></div>
 <div class="flt" id="flt"><div class="seg" role="group" aria-label="显示哪类内容"><button data-v="all" aria-pressed="true">全部</button><button data-v="u" aria-pressed="false">理解</button><button data-v="m" aria-pressed="false">背诵</button></div>
@@ -275,6 +281,43 @@ function show(p,keep){pos[cur]=scrollY;cur=p;tabs.forEach(function(t){var on=t[1
 tabs.forEach(function(t,i){var b=id(t[0]);b.onclick=function(){show(t[1])};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+3)%3];show(n[1]);id(n[0]).focus()}}});
 
 /* ---- 学习 ---- */
+// 学习页随手试答，不改变原卷记录和练习进度。
+$('.q .opts').forEach(function(opts){
+  var box=opts.closest('.qb'),ans=box.querySelector('.ans'),right=opts.querySelector('.right');
+  var letter=right.querySelector('.l').textContent;
+  var result=document.createElement('div');
+  result.className='answer-state';
+  result.innerHTML='<strong role="status"></strong><button type="button" hidden>重做</button>';
+  opts.after(result);
+  var status=result.firstElementChild,retry=result.lastElementChild;
+  $('.ah span',ans).forEach(function(s){
+    if(s.textContent.includes('选了'))s.textContent='原卷记录：'+s.textContent;
+  });
+  $('.err b',ans).forEach(function(b){if(b.textContent==='错在哪')b.textContent='原卷错因'});
+  var choices=$('li',opts).map(function(li){
+    var b=document.createElement('button');
+    b.type='button';press(b,false);
+    while(li.firstChild)b.appendChild(li.firstChild);
+    li.appendChild(b);
+    b.onclick=function(){
+      choices.forEach(function(c){press(c,c===b)});
+      opts.classList.add('answered');
+      var ok=li===right,choice=b.querySelector('.l').textContent;
+      result.classList.toggle('ok',ok);
+      status.textContent=ok?'答对了！你选了 '+choice+'。':'你选了 '+choice+'，正确答案是 '+letter+'。';
+      retry.hidden=false;ans.open=true;
+      if(result.getBoundingClientRect().bottom>innerHeight)result.scrollIntoView({block:'nearest'});
+    };
+    return b;
+  });
+  retry.onclick=function(){
+    choices.forEach(function(c){press(c,false)});
+    opts.classList.remove('answered');
+    status.textContent='';retry.hidden=true;ans.open=false;
+    choices[0].focus({preventScroll:true});
+    box.querySelector('.stem').scrollIntoView({block:'nearest'});
+  };
+});
 var view='all',wrong=false;
 function apply(){
   $('.q').forEach(function(q){q.hidden=wrong&&q.dataset.wrong!=='1'});
